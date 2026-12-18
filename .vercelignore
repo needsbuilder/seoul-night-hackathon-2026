@@ -18,3 +18,5 @@ AGENTS.md
 *.tsbuildinfo
 .env*
 .DS_Store
+
+.sakana

@@ -11,3 +11,5 @@ tsconfig.tsbuildinfo
 
 .voucher-data/
 tmp/
+
+.sakana/
