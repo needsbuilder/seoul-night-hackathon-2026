@@ -4,4 +4,5 @@
 node_modules/
 .next/
 .vercel/
+.local-state.json
 data/reference/
