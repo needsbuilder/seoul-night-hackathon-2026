@@ -2,8 +2,6 @@ import { useState } from "react";
 import {
   ChevronRight,
   Send,
-  Ticket,
-  Check,
   QrCode,
   MapPin,
   ReceiptText,
@@ -11,21 +9,23 @@ import {
 import {
   accepted,
   amount,
+  balance,
   clock,
-  countAt,
   dealFor,
   issued,
+  paidAt,
   remaining,
   shopsFor,
   slots,
   span,
   status,
+  visitors,
   type Deal,
   type Shop,
 } from "@/lib/market";
 import { fields, useApp } from "./context";
 import { Identity, Badge } from "./Host";
-import { Night } from "./Art";
+import { Wallet } from "./Wallet";
 export function Details({ shop }: { shop: Shop }) {
   const { e } = useApp();
   const i = shop.info;
@@ -204,7 +204,7 @@ function Terms({ d }: { d?: Deal }) {
         />
       </label>
       <p>
-        모두 사용하면 <b>{amount(e.price * n)}</b> 정산 예정입니다.{" "}
+        모두 사용하면 최대 <b>{amount(e.price * n)}</b> 정산 예정입니다.{" "}
         {d && !approve && "제안 인원을 늘리면 운영진의 승인이 필요해요."}
       </p>
       <div className="row">
@@ -265,10 +265,10 @@ export function Owner() {
       {d?.status === "accepted" ? (
         <>
           <p>
-            {span(d.from, d.until)} · {countAt(e, d.id)}명 사용 / 한도 {d.count}
+            {span(d.from, d.until)} · {visitors(e, d.id)}명 사용 / 한도 {d.count}
             명
           </p>
-          <strong>{amount(e.price * countAt(e, d.id))}</strong>
+          <strong>{amount(paidAt(e, d.id))}</strong>
           <div className="row">
             <button className="btn primary" onClick={() => open("매장 QR")}>
               <QrCode />
@@ -311,35 +311,16 @@ export function Owner() {
 }
 export function Guest() {
   const { space, e, ticket, pick, open } = useApp();
-  const used = e.uses.find((u) => u.ticket === ticket);
-  const available = accepted(e)
-    .filter((d) => status(e, d) === "사용 가능")
-    .map((d) => ({ d, s: space.shops.find((x) => x.id === d.id)! }))
-    .sort((a, b) => a.s.distance - b.s.distance);
-  const upcoming = accepted(e)
-    .filter((d) => status(e, d) === "시작 예정")
-    .map((d) => ({ d, s: space.shops.find((x) => x.id === d.id)! }))
-    .sort((a, b) => a.d.from - b.d.from);
+  const left = balance(e, ticket);
+  const find = (state: string) =>
+    accepted(e)
+      .filter((d) => status(e, d) === state)
+      .map((d) => ({ d, s: space.shops.find((x) => x.id === d.id)! }));
+  const available = find("사용 가능").sort((a, b) => a.s.distance - b.s.distance);
+  const upcoming = find("시작 예정").sort((a, b) => a.d.from - b.d.from);
   return (
     <div className="stack">
-      <section className="panel stat balance voucher">
-        <Night />
-        <div>
-          <Ticket />
-          자유식권 #{ticket}
-        </div>
-        <strong>{amount(e.price)}</strong>
-        <span>
-          {used
-            ? "사용 완료 · " +
-              clock(used.time) +
-              " " +
-              space.shops.find((x) => x.id === used.shop)?.name
-            : e.now >= e.end
-              ? "사용 종료"
-              : span(e.start, e.end) + " 사용 가능"}
-        </span>
-      </section>
+      <Wallet />
       <label className="row">
         시연 참가자
         <select
@@ -347,41 +328,29 @@ export function Guest() {
           value={ticket}
           onChange={(ev) => pick(Number(ev.target.value))}
         >
-          {Array.from({ length: issued(e) }, (_, i) => (
-            <option key={i} value={i + 1}>
-              {i + 1}번 식권 ·{" "}
-              {e.uses.some((u) => u.ticket === i + 1) ? "사용 완료" : "미사용"}
+          {Array.from({ length: issued(e) }, (_, i) => i + 1).map((n) => (
+            <option key={n} value={n}>
+              {n}번 식권 ·{" "}
+              {balance(e, n) ? amount(balance(e, n)) + " 남음" : "모두 씀"}
             </option>
           ))}
         </select>
       </label>
-      {used ? (
-        <section className="panel inset stack">
-          <h2>
-            <Check />
-            식권을 사용했어요
-          </h2>
-          <p>
-            {space.shops.find((x) => x.id === used.shop)?.name} ·{" "}
-            {amount(e.price)}
-            <br />
-            식권 #{ticket} · {clock(used.time)}
-          </p>
-          {remaining(e) > 0 && (
-            <button
-              className="btn"
-              onClick={() =>
-                pick(
-                  Array.from({ length: issued(e) }, (_, i) => i + 1).find(
-                    (n) => !e.uses.some((u) => u.ticket === n),
-                  )!,
-                )
-              }
-            >
-              다음 참가자로 전환
-            </button>
-          )}
-        </section>
+      {!left ? (
+        remaining(e) > 0 && (
+          <button
+            className="btn"
+            onClick={() =>
+              pick(
+                Array.from({ length: issued(e) }, (_, i) => i + 1).find(
+                  (n) => !e.uses.some((u) => u.ticket === n),
+                )!,
+              )
+            }
+          >
+            다음 참가자로 전환
+          </button>
+        )
       ) : (
         <>
           <h2>지금 사용 가능한 매장 {available.length}곳</h2>
@@ -396,7 +365,7 @@ export function Guest() {
               <Details shop={s} />
               <div className="between">
                 <b>
-                  {clock(d.until)}까지 · {d.count - countAt(e, d.id)}명 남음
+                  {clock(d.until)}까지 · {d.count - visitors(e, d.id)}명 남음
                 </b>
                 <button
                   className="btn primary"

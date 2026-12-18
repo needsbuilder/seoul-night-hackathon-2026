@@ -22,13 +22,16 @@ import {
   gap,
   issued,
   mismatch,
+  paidAt,
   rank,
   relativeTime,
   remaining,
   settlement,
   shopsFor,
   slots,
+  spent,
   status,
+  visitors,
   type Shop,
 } from "@/lib/market";
 import { useApp } from "./context";
@@ -193,8 +196,8 @@ export function Auto() {
 export function Dashboard() {
   const { space, e, open, go } = useApp();
   const [filter, setFilter] = useState("전체");
-  const n = e.uses.length,
-    total = issued(e),
+  const total = issued(e),
+    n = total - remaining(e),
     pct = Math.floor((n / total) * 100);
   const rows = e.deals.filter(
     (d) =>
@@ -212,7 +215,7 @@ export function Dashboard() {
             <Wallet />
             남은 예산
           </div>
-          <strong>{amount(e.budget - n * e.price)}</strong>
+          <strong>{amount(e.budget - spent(e))}</strong>
           <span>전체 예산 {amount(e.budget)}</span>
         </section>
         <section className="panel stat">
@@ -285,7 +288,7 @@ export function Dashboard() {
                   {clock(d.from)} ~ {clock(d.until)}
                 </span>
                 <span>
-                  <b>{d.status === "accepted" ? countAt(e, d.id) : "-"}</b> /{" "}
+                  <b>{d.status === "accepted" ? visitors(e, d.id) : "-"}</b> /{" "}
                   {d.count}명
                 </span>
                 <ChevronRight />
@@ -439,6 +442,7 @@ export function Ledger() {
       d,
       s: space.shops.find((x) => x.id === d.id)!,
       n: countAt(e, d.id),
+      sum: paidAt(e, d.id),
     }))
     .sort((a, b) => Number(mismatch(e, b.d)) - Number(mismatch(e, a.d)));
   function download() {
@@ -446,18 +450,16 @@ export function Ledger() {
       [
         "매장",
         "QR 사용 건수",
-        "단가",
         "정산 예정액",
         "매장 기록",
         "대조 상태",
         "지급 주체",
         "정산 예정일",
       ],
-      ...rows.map(({ s, d, n }) => [
+      ...rows.map(({ s, d, n, sum }) => [
         s.name,
         n,
-        e.price,
-        n * e.price,
+        sum,
         d.expected ?? "",
         settlement(e, d),
         e.payer,
@@ -497,12 +499,12 @@ export function Ledger() {
           CSV 저장
         </button>
       </div>
-      <strong>{amount(e.uses.length * e.price)}</strong>
+      <strong>{amount(spent(e))}</strong>
       <p>
         {e.payer} · {e.due} 지급 예정
         <br />
-        {amount(e.price)} × {e.uses.length}건 · 잔여 예산{" "}
-        {amount(e.budget - e.uses.length * e.price)}
+        QR 사용 {e.uses.length}건 · 잔여 예산{" "}
+        {amount(e.budget - spent(e))}
       </p>
       <div className="notice">
         {rows.some((r) => mismatch(e, r.d))
@@ -510,7 +512,7 @@ export function Ledger() {
           : "매장별 QR 기록과 사장님이 입력한 건수를 대조합니다."}
       </div>
       <div>
-        {rows.map(({ d, s, n }) => (
+        {rows.map(({ d, s, n, sum }) => (
           <button
             className="tr ledger"
             key={s.id}
@@ -519,7 +521,7 @@ export function Ledger() {
             <Identity shop={s} />
             <Badge value={settlement(e, d)} />
             <span>{n}건</span>
-            <b>{amount(e.price * n)}</b>
+            <b>{amount(sum)}</b>
             <ChevronRight />
           </button>
         ))}

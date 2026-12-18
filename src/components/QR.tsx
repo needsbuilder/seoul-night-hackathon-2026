@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { Camera, Copy } from "lucide-react";
-import { amount } from "@/lib/market";
+import { amount, balance } from "@/lib/market";
 import { useApp } from "./context";
 export function QR({ value }: { value: string }) {
   const [url, set] = useState("");
@@ -73,7 +73,9 @@ export function codeFor(id: string, event: string, shop: string, code: string) {
 }
 export function Redeem() {
   const { s, space, e, ticket, busy, run } = useApp();
-  const [code, set] = useState(""),
+  const left = balance(e, ticket);
+  const [sum, setSum] = useState(0),
+    [code, set] = useState(""),
     [scan, start] = useState(false),
     [hint, warn] = useState("");
   const video = useRef<HTMLVideoElement>(null);
@@ -127,12 +129,46 @@ export function Redeem() {
   }, [scan, space.id, e.id, s.id, s.code]);
   return (
     <>
-      <h3>
-        {s.name} · {amount(e.price)}
-      </h3>
+      <div className="between">
+        <h3>{s.name}</h3>
+        <b>남은 금액 {amount(left)}</b>
+      </div>
+      <label>
+        쓸 금액
+        <input
+          name="amount"
+          inputMode="numeric"
+          autoComplete="off"
+          placeholder="매장에서 안내받은 금액"
+          value={sum ? sum.toLocaleString("ko-KR") : ""}
+          onChange={(ev) =>
+            setSum(Number(ev.target.value.replace(/\D/g, "").slice(0, 7)))
+          }
+        />
+      </label>
+      <div className="row examples">
+        {[5000, 10000]
+          .filter((x) => x < left)
+          .map((x) => (
+            <button
+              type="button"
+              className="btn"
+              key={x}
+              onClick={() => setSum(x)}
+            >
+              {amount(x)}
+            </button>
+          ))}
+        <button type="button" className="btn" onClick={() => setSum(left)}>
+          남은 금액 모두
+        </button>
+      </div>
       <p>
-        매장에서 QR을 스캔하거나 6자리 매장 코드를 입력하세요. 사용을 확정하면
-        취소할 수 없어요.
+        {sum > left
+          ? `남은 금액보다 ${amount(sum - left)} 많아요. 넘는 금액은 매장에서 직접 결제해 주세요.`
+          : sum
+            ? `쓰고 나면 ${amount(left - sum)} 남아요. 확정하면 취소할 수 없어요.`
+            : "금액을 넣고 매장 QR을 스캔하거나 6자리 매장 코드를 입력하세요."}
       </p>
       {scan && <video muted playsInline ref={video} />}
       <button className="btn" onClick={() => start(!scan)}>
@@ -144,7 +180,7 @@ export function Redeem() {
         className="stack"
         onSubmit={(ev) => {
           ev.preventDefault();
-          run("use", { ticket: String(ticket), code }, "사용을 기록했어요.");
+          run("use", { ticket: String(ticket), code, amount: String(sum) });
         }}
       >
         <input
@@ -162,8 +198,9 @@ export function Redeem() {
             시연용 코드 입력
           </button>
         </details>
-        <button className="btn primary" disabled={busy || code.length !== 6}>
-          #{ticket} 식권 사용 확정
+        <button className="btn primary" disabled={busy || code.length !== 6 || !sum || sum > left}
+        >
+          {sum ? amount(sum) + " 쓰기" : "금액을 입력해 주세요"}
         </button>
       </form>
     </>

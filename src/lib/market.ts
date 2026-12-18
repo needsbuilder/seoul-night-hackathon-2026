@@ -33,6 +33,13 @@ export type Deal = Terms & {
   draft?: Partial<Terms>;
   confirmed?: number;
 };
+/** amount 가 없는 기록은 식권 한 장을 모두 쓴 것 */
+export type Use = {
+  ticket: number;
+  shop: string;
+  time: number;
+  amount?: number;
+};
 export type EventData = {
   id: string;
   name: string;
@@ -57,7 +64,7 @@ export type EventData = {
   };
   auto: boolean;
   deals: Deal[];
-  uses: { ticket: number; shop: string; time: number }[];
+  uses: Use[];
   logs: { time: number; text: string; at?: number }[];
 };
 export type Space = {
@@ -105,10 +112,26 @@ export function minutes(s: string) {
 }
 export const align = (time: number, start: number) =>
   time < start ? time + 1440 : time;
-export const countAt = (e: EventData, id: string) =>
-  e.uses.filter((u) => u.shop === id).length;
+const tickets = (uses: Use[]) => new Set(uses.map((u) => u.ticket)).size;
+const usesAt = (e: EventData, id: string) =>
+  e.uses.filter((u) => u.shop === id);
+const total = (e: EventData, uses: Use[]) =>
+  uses.reduce((n, u) => n + paid(e, u), 0);
+export const paid = (e: EventData, u: Use) => u.amount ?? e.price;
+/** 매장의 QR 사용 건수 (정산 대조 기준) */
+export const countAt = (e: EventData, id: string) => usesAt(e, id).length;
+/** 매장에 다녀간 사람 수 (인원 한도 기준). 같은 식권으로 다시 써도 한 명 */
+export const visitors = (e: EventData, id: string) => tickets(usesAt(e, id));
+export const paidAt = (e: EventData, id: string) => total(e, usesAt(e, id));
+export const spent = (e: EventData) => total(e, e.uses);
+export const usesOf = (e: EventData, ticket: number) =>
+  e.uses.filter((u) => u.ticket === ticket);
+/** 식권 한 장에 남은 금액 */
+export const balance = (e: EventData, ticket: number) =>
+  e.price - total(e, usesOf(e, ticket));
 export const issued = (e: EventData) => Math.floor(e.budget / e.price);
-export const remaining = (e: EventData) => issued(e) - e.uses.length;
+/** 아직 한 번도 쓰지 않은 식권 수 */
+export const remaining = (e: EventData) => issued(e) - tickets(e.uses);
 export const accepted = (e: EventData) =>
   e.deals.filter((d) => d.status === "accepted");
 export const dealFor = (e: EventData, id: string) =>
@@ -122,8 +145,8 @@ export function status(e: EventData, d: Deal) {
   if (d.status === "invited") return "답변 대기";
   if (d.status === "declined") return "참여 거절";
   if (d.status === "applied") return "승인 대기";
-  if (countAt(e, d.id) >= d.count) return "인원 마감";
-  if (e.now >= d.until || !remaining(e)) return "종료";
+  if (visitors(e, d.id) >= d.count) return "인원 마감";
+  if (e.now >= d.until || spent(e) >= issued(e) * e.price) return "종료";
   return e.now < d.from ? "시작 예정" : "사용 가능";
 }
 export const gap = (e: EventData) =>
@@ -131,7 +154,7 @@ export const gap = (e: EventData) =>
     0,
     remaining(e) -
       accepted(e).reduce(
-        (n, d) => n + (d.until > e.now ? d.count - countAt(e, d.id) : 0),
+        (n, d) => n + (d.until > e.now ? d.count - visitors(e, d.id) : 0),
         0,
       ),
   );
@@ -243,7 +266,7 @@ export function proposal(e: EventData, t: Terms, s?: Shop) {
     t.count +
     "명까지 가능하실까요? 한 장에 " +
     amount(e.price) +
-    ", 전부 사용하면 " +
+    ", 전부 사용하면 최대 " +
     amount(t.count * e.price) +
     "입니다." +
     pitch +
@@ -256,7 +279,7 @@ export function payment(e: EventData) {
     e.payer +
     "에서 " +
     e.due +
-    "에 QR 사용 건수에 맞춰 정산해 드려요."
+    "에 QR로 쓴 금액에 맞춰 정산해 드려요."
   );
 }
 export function log(e: EventData, text: string) {

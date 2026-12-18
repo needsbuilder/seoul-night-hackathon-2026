@@ -8,6 +8,8 @@ import {
   dealFor,
   kinds,
   mismatch,
+  paid,
+  paidAt,
   proposal,
   rank,
   settlement,
@@ -283,7 +285,7 @@ function Statement() {
         <h3>{s.name}</h3>
         <Badge value={settlement(e, d)} />
       </div>
-      <strong>{amount(n * e.price)}</strong>
+      <strong>{amount(paidAt(e, s.id))}</strong>
       <Conditions />
       {mismatch(e, d) && (
         <div className="notice">
@@ -292,8 +294,7 @@ function Statement() {
           ) : (
             <>
               매장 {d.expected}건과 QR {n}건이 {Math.abs(n - d.expected!)}건
-              달라요. 차액은 {amount(Math.abs(n - d.expected!) * e.price)}
-              입니다.
+              달라요. 아래 기록의 시각과 금액을 대조해 주세요.
             </>
           )}
           <br />
@@ -305,12 +306,12 @@ function Statement() {
         <div className="receipts">
           {e.uses
             .filter((u) => u.shop === s.id)
-            .map((u) => (
-              <div key={u.ticket} className="between">
+            .map((u, i) => (
+              <div key={i} className="between">
                 <span>
                   #{u.ticket} · {clock(u.time)}
                 </span>
-                <b>{amount(e.price)}</b>
+                <b>{amount(paid(e, u))}</b>
               </div>
             ))}
         </div>
@@ -468,8 +469,8 @@ export function Sheet({ error }: { error: string }) {
                   AI가 조건을 정리하고 확정합니다.
                 </li>
                 <li>
-                  <b>참가자</b> · 사용 가능한 매장과 남은 인원을 보고 QR로
-                  식권을 사용합니다.
+                  <b>참가자</b> · 쓸 금액을 넣고 매장 QR로 확정하면
+                  남은 금액이 바로 줄어듭니다.
                 </li>
                 <li>
                   <b>정산</b> · 양측 QR 사용 기록을 대조하고 불일치 건만 따로

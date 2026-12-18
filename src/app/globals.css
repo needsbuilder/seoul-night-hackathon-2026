@@ -1488,3 +1488,115 @@ nav button {
     transition: none;
   }
 }
+.wallet {
+  padding: 22px 24px;
+}
+.walletNow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #e3f7ef;
+  color: #075f49;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.walletNow.off {
+  background: var(--bg);
+  color: var(--dim);
+}
+.wallet .dish {
+  flex: none;
+  width: 42px;
+  height: 42px;
+}
+.wallet small {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 560;
+  line-height: 1.45;
+}
+.walletNow small {
+  color: inherit;
+}
+.walletLabel {
+  display: block;
+  color: var(--dim);
+  font-weight: 650;
+}
+.wallet > strong {
+  display: block;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.05em;
+}
+.walletBar {
+  display: flex;
+  gap: 2px;
+  height: 22px;
+  margin: 16px 0 8px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #eef0f6;
+}
+.walletBar i {
+  flex: none;
+  background: #c9cede;
+}
+.walletBar i:nth-child(even) {
+  background: #dde1ec;
+}
+.walletBar i.rest {
+  flex: 0 1 auto;
+  background: var(--purple);
+}
+.walletEnds {
+  color: var(--dim);
+  font-size: 14px;
+}
+.walletEnds b {
+  color: var(--purple);
+}
+.wallet h3 {
+  margin: 24px 0 2px;
+}
+.walletLog {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.walletLog li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.walletLog li:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.walletLog b {
+  display: block;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.walletLog small {
+  color: var(--dim);
+}
+.walletLog li > div {
+  min-width: 0;
+}
+.walletLog li > div:last-child {
+  margin-left: auto;
+  flex: none;
+  text-align: right;
+}
+@media (max-width: 760px) {
+  .wallet {
+    padding: 18px 16px;
+  }
+}

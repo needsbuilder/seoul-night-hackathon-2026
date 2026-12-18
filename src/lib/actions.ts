@@ -2,6 +2,7 @@ import {
   amount,
   align,
   areas,
+  balance,
   check,
   clock,
   countAt,
@@ -11,11 +12,13 @@ import {
   kinds,
   log,
   minutes,
+  paidAt,
   rank,
   remaining,
   slots,
   span,
   status,
+  visitors,
   type Space,
   type EventData,
 } from "./market";
@@ -219,7 +222,7 @@ export async function mutate(space: Space, a: Payload) {
       s.name +
         (d.issue
           ? " 정산 차이 접수 · 매장 " + d.expected + "건 / QR " + n + "건"
-          : " 사용 기록 대조 완료 · " + amount(n * e.price)),
+          : " 사용 기록 대조 완료 · " + amount(paidAt(e, d.id))),
     );
     return;
   }
@@ -232,13 +235,17 @@ export async function mutate(space: Space, a: Payload) {
   }
   if (a.action === "use") {
     const ticket = num("ticket", issued(e));
-    check(!e.uses.some((u) => u.ticket === ticket), "이미 사용한 식권이에요.");
+    const left = balance(e, ticket);
+    check(left > 0, "이미 사용한 식권이에요.");
     check(
       d && status(e, d) === "사용 가능",
       "이 매장은 지금 사용할 수 없어요. 다른 가게를 선택해 주세요.",
     );
     check(str("code") === s.code, "매장 코드가 일치하지 않아요.");
-    e.uses.push({ ticket, shop: s.id, time: e.now });
+    // 금액을 보내지 않으면 남은 금액을 모두 쓴다
+    const sum = a.amount === undefined ? left : num("amount", e.price);
+    check(sum <= left, "남은 금액은 " + amount(left) + "이에요.");
+    e.uses.push({ ticket, shop: s.id, time: e.now, amount: sum });
     if (d.issue && countAt(e, d.id) === d.expected) {
       log(e, s.name + " 건수 일치 · 매장의 재확인 필요");
       d.messages.push({
@@ -250,8 +257,8 @@ export async function mutate(space: Space, a: Payload) {
       delete d.confirmed;
       delete d.expected;
     }
-    log(e, s.name + " 식권 사용 · " + amount(e.price));
-    if (countAt(e, s.id) === d.count)
+    log(e, s.name + " 식권 사용 · " + amount(sum));
+    if (visitors(e, s.id) === d.count)
       log(e, s.name + " 인원 마감 · 신규 안내 중단");
     recruit(space, e);
     return;
