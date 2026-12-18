@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Sparkles, Store, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { QrCodeBox } from "@/components/QrCodeBox";
 import { DataSourcesFooter } from "@/components/DataSourcesFooter";
-import { UiverseSpotlightCard } from "@/components/UiverseElements";
+import { LiveDot } from "@/components/ui/status-dot";
+import { btn } from "@/lib/ui";
+import { cn } from "@/lib/cn";
 import type { AppState, SeoulLivePayload } from "@/lib/types";
 
 export default function HomePage() {
@@ -29,193 +31,136 @@ export default function HomePage() {
     return () => clearInterval(id);
   }, []);
 
-  const acceptedSecondary =
-    state?.stores.filter((s) => s.role === "secondary" && s.status === "accepted").length ?? 3;
-  const completedTrips = state?.trips.filter((t) => t.stage === "redeemed_2nd").length ?? 6;
-  const seongsuPop = live?.seongsu?.population;
-  const quietCats =
+  const pop = live?.seongsu?.population;
+  const quiet =
     live?.seongsu?.commercial?.categories
       ?.filter((c) => c.level === "한산한")
       .map((c) => c.mid)
       .slice(0, 2)
-      .join(" · ") || "한식 · 일식/중식/양식";
-
-  const hasNegotiated = (state?.decisions || []).some((d) => d.phase === "negotiate" && !d.id.includes("init"));
-  const hasNewTrip = (state?.trips || []).some((t) => !t.id.includes("init"));
-  const hasJumped = state?.campaign.status === "adjusted_21h" || state?.campaign.simulatedTime === "21:00";
-  const hasSettled = Boolean(state?.settlement);
+      .join(", ") || "한식, 일식/중식/양식";
+  const trips = state?.trips.filter((t) => t.stage === "redeemed_2nd" || t.stage === "redeemed_3rd").length ?? 0;
+  const active = state?.stores.filter((s) => s.role === "secondary" && s.status === "accepted").length ?? 0;
+  const spent = state?.campaign.budgetSpentWon ?? 0;
+  const limit = state?.campaign.budgetLimitWon ?? 500000;
 
   const steps = [
-    { num: "01", title: "목표·예산 지시", sub: "상인회장 승인", href: "/chair", done: true },
-    { num: "02", title: "사장님 조건 협상", sub: "거절 시 대체 섭외", href: "/owner/store-5", done: hasNegotiated },
-    { num: "03", title: "손님 2차 QR 이동", sub: "막차·따릉이 안내", href: "/guest/store-1", done: hasNewTrip },
-    { num: "04", title: "21시 자율 타임점프", sub: "동선 변경·연장", href: "/stage", done: hasJumped },
-    { num: "05", title: "아침 순증 결산서", sub: "1원당 순증 추정", href: "/settlement", done: hasSettled },
+    { title: "목표와 예산 지시", sub: "상인회장 화면", href: "/chair", done: true },
+    {
+      title: "사장님과 조건 협상",
+      sub: "거절하면 대체 가게 섭외",
+      href: "/owner/store-5",
+      done: (state?.decisions || []).some((d) => d.phase === "negotiate" && !d.id.includes("init")),
+    },
+    {
+      title: "손님 2차·3차 이동",
+      sub: "QR 인증, 막차 안내",
+      href: "/guest/store-1",
+      done: (state?.trips || []).some((t) => !t.id.includes("init")),
+    },
+    {
+      title: "21시 상황 조정",
+      sub: "동선 변경, 연장",
+      href: "/stage",
+      done: state?.campaign.status === "adjusted_21h",
+    },
+    { title: "다음 날 결산", sub: "혜택비 1원당 순증", href: "/settlement", done: Boolean(state?.settlement) },
   ];
+  const doneCount = steps.filter((s) => s.done).length;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f7f6f2] text-[#111318]">
+    <div className="flex min-h-screen flex-col bg-paper">
       <TopNav />
 
-      <main className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center gap-5 px-4 py-6 sm:px-6 lg:py-8">
-        {/* Main Above-the-Fold Editorial Bento */}
-        <section className="grid gap-5 lg:grid-cols-12">
-          {/* Left Hero Anchor (7 cols) - Uiverse Rotating Ambient Spotlight Border */}
-          <UiverseSpotlightCard
-            className="shadow-2xl lg:col-span-7"
-            innerClassName="flex flex-col justify-between p-7 text-white sm:p-9"
-          >
-            <div>
-              {/* Live Seoul Telemetry Pill */}
-              <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.06] px-3.5 py-1.5 text-xs">
-                <span className="inline-flex items-center gap-2 font-bold text-amber-400">
-                  <span className="ui-radar-dot" />
-                  성수 LIVE
-                </span>
-                <span className="text-white/25">|</span>
-                <span className="text-zinc-200">
-                  {seongsuPop?.congestLevel || "약간 붐빔"}{" "}
-                  <span className="tabular-nums text-zinc-400">
-                    ({seongsuPop ? `${(seongsuPop.min / 1000).toFixed(0)}~${(seongsuPop.max / 1000).toFixed(0)}천명` : "38~40천명"})
-                  </span>
-                </span>
-                <span className="hidden text-white/25 sm:inline">|</span>
-                <span className="hidden text-amber-200/90 sm:inline">한산 업종: {quietCats}</span>
-              </div>
-
-              <h1 className="font-display mt-6 text-[34px] font-extrabold leading-[1.14] tracking-tight text-white sm:text-[46px]">
-                한가한 밤 골목,
-                <br />
-                <span className="text-amber-400">AI가 손님을 잇습니다</span>
-              </h1>
-
-              <p className="mt-4 max-w-lg text-sm leading-relaxed text-zinc-300 sm:text-[15.5px]">
-                상인회가 목표와 예산만 맡기면 서울 열린데이터로 약한 시간대를 찾고,
-                사장님과 대화해 조건을 조율하고, 손님을 2차 골목으로 연결한 뒤 다음 날 순증 매출로 결산합니다.
-              </p>
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8 lg:py-14">
+        <section className="grid gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="lg:col-span-7">
+            <p className="text-sm text-ink-3">2026 서울 야간경제 활성화 해커톤 · 주제 01 골목 연결</p>
+            <h1 className="mt-4 text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
+              한가한 밤 골목에
+              <br />
+              손님을 잇는 상권 운영 에이전트
+            </h1>
+            <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-2">
+              상인회는 목표와 예산만 정합니다. 골목 매니저가 서울 열린데이터로 약한 시간대를 찾고, 사장님과 조건을 맞추고,
+              손님을 2차·3차 가게로 이어 준 뒤 다음 날 순증 매출로 결산합니다.
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <Link href="/stage" className={btn.primary}>
+                관제 화면 열기
+                <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+              <Link href="/chair" className={btn.secondary}>
+                상인회장 화면
+              </Link>
             </div>
 
-            {/* Bottom Actions + Compact Live Numbers */}
-            <div className="mt-8 space-y-6">
-              <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  href="/stage"
-                  className="ui-shimmer-btn ui-shimmer-btn--amber px-6 py-3.5 text-sm"
-                >
-                  시연 큰 화면 관제 열기
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/chair"
-                  className="ui-shimmer-btn ui-shimmer-btn--obsidian px-5 py-3.5 text-sm"
-                >
-                  상인회장 대시보드
-                </Link>
+            <dl className="mt-12 grid grid-cols-3 border-t border-line pt-6">
+              <div className="pr-5">
+                <dt className="text-xs text-ink-3">성수카페거리 지금</dt>
+                <dd className="mt-1 text-lg font-semibold text-ink">{pop?.congestLevel || "불러오는 중"}</dd>
+                <dd className="text-xs tabular-nums text-ink-3">
+                  {pop ? `${pop.min.toLocaleString()}~${pop.max.toLocaleString()}명` : "-"}
+                </dd>
               </div>
-
-              <div className="grid grid-cols-3 gap-3 border-t border-white/10 pt-5">
-                <div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
-                    <Store className="h-3.5 w-3.5 text-amber-400" /> 2차 추천 활성
-                  </div>
-                  <div className="font-display mt-1 tabular-nums text-2xl font-extrabold text-white">
-                    {acceptedSecondary}곳
-                  </div>
-                </div>
-                <div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
-                    <Users className="h-3.5 w-3.5 text-amber-400" /> 2차 연결 완료
-                  </div>
-                  <div className="font-display mt-1 tabular-nums text-2xl font-extrabold text-amber-400">
-                    {completedTrips}팀
-                  </div>
-                </div>
-                <div>
-                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-400">
-                    <Sparkles className="h-3.5 w-3.5 text-amber-400" /> 예산 집행
-                  </div>
-                  <div className="font-display mt-1 tabular-nums text-2xl font-extrabold text-white">
-                    {((state?.campaign.budgetSpentWon ?? 38500) / 10000).toFixed(1)}
-                    <span className="text-sm font-semibold text-zinc-400">
-                      /{((state?.campaign.budgetLimitWon ?? 500000) / 10000).toFixed(0)}만
-                    </span>
-                  </div>
-                </div>
+              <div className="border-l border-line px-5">
+                <dt className="text-xs text-ink-3">2차 이상 연결</dt>
+                <dd className="mt-1 text-lg font-semibold tabular-nums text-ink">{trips}팀</dd>
+                <dd className="text-xs text-ink-3">추천 가게 {active}곳</dd>
               </div>
-            </div>
-          </UiverseSpotlightCard>
-
-          {/* Right Instant Phone QR Experience (5 cols) */}
-          <div className="card-paper flex flex-col justify-between rounded-[28px] p-6 sm:p-7 lg:col-span-5">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-amber-700">휴대폰 즉시 체험 · 앱 설치 없음</span>
-                <span className="rounded-full bg-zinc-100 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600">
-                  GPT-6.3 Astra
-                </span>
+              <div className="border-l border-line pl-5">
+                <dt className="text-xs text-ink-3">예산 집행</dt>
+                <dd className="mt-1 text-lg font-semibold tabular-nums text-ink">{(spent / 10000).toFixed(1)}만 원</dd>
+                <dd className="text-xs tabular-nums text-ink-3">한도 {(limit / 10000).toFixed(0)}만 원</dd>
               </div>
-              <h2 className="font-display mt-1.5 text-xl font-extrabold text-[#111318]">
-                지금 스캔하고 직접 참여해 보세요
-              </h2>
-              <p className="mt-1 text-xs leading-relaxed text-zinc-500">
-                QR에서 입력한 거절·조건이나 2차 인증이 큰 화면 성수 카카오맵에 2초 안에 반영됩니다.
-              </p>
-            </div>
-
-            <div className="mt-5 grid grid-cols-2 gap-3.5">
-              <QrCodeBox
-                path="/owner/store-5"
-                size={132}
-                label="사장님 채팅 체험"
-                sublabel="거절 · 22시 이후만 조건"
-              />
-              <QrCodeBox
-                path="/guest/store-1"
-                size={132}
-                label="손님 2차 패스"
-                sublabel="2차 추천 · 막차 · QR인증"
-              />
-            </div>
-
-            <div className="mt-4 flex items-center justify-between rounded-2xl bg-[#f7f6f2] px-4 py-3 text-xs">
-              <span className="font-medium text-zinc-600">PC에서 바로 눌러서 체험할 수도 있습니다</span>
-              <div className="flex gap-2 font-bold">
-                <Link href="/owner/store-5" className="text-amber-700 hover:underline">
-                  사장님 →
-                </Link>
-                <Link href="/guest/store-1" className="text-zinc-900 hover:underline">
-                  손님 →
-                </Link>
-              </div>
+            </dl>
+            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
+              <LiveDot label="서울 실시간 도시데이터" />
+              <span className="text-xs text-ink-3">
+                한산한 업종: {quiet} · {live?.fetchedAt ?? ""} 기준
+              </span>
             </div>
           </div>
+
+          <aside className="lg:col-span-5">
+            <div className="rounded-2xl border border-line bg-surface p-6">
+              <h2 className="text-base font-semibold text-ink">휴대폰으로 직접 해 보기</h2>
+              <p className="mt-1 text-sm leading-relaxed text-ink-2">
+                카메라로 스캔하면 앱 설치 없이 열립니다. 입력한 답장과 QR 인증은 관제 화면 지도에 바로 반영됩니다.
+              </p>
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                <QrCodeBox path="/owner/store-5" size={120} label="사장님 역할" sublabel="거절하거나 조건 달기" />
+                <QrCodeBox path="/guest/store-1" size={120} label="손님 역할" sublabel="2차·3차 가게 인증" />
+              </div>
+              <p className="mt-4 text-xs text-ink-3">
+                AI 엔진 GPT-6.3 Astra · 판단할 때마다 이유를 기록합니다
+              </p>
+            </div>
+          </aside>
         </section>
 
-        {/* Bottom 5-Step Interactive Demo Journey Strip */}
-        <section className="card-paper rounded-[24px] p-4 sm:p-5">
-          <div className="grid gap-2.5 sm:grid-cols-5">
+        <section className="mt-14 border-t border-line pt-8">
+          <div className="flex items-baseline justify-between">
+            <h2 className="text-base font-semibold text-ink">3분 시연 순서</h2>
+            <span className="text-sm tabular-nums text-ink-3">
+              {doneCount} / {steps.length} 진행
+            </span>
+          </div>
+          <div className="mt-3 flex gap-1" aria-hidden="true">
             {steps.map((s) => (
-              <Link
-                key={s.num}
-                href={s.href}
-                className="ui-lift-card group flex items-center gap-3 rounded-2xl px-3.5 py-3"
-              >
-                <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold transition ${
-                    s.done
-                      ? "bg-[#111318] text-amber-400"
-                      : "bg-white text-zinc-500 ring-1 ring-black/10 group-hover:bg-amber-500 group-hover:text-zinc-950"
-                  }`}
-                >
-                  {s.done ? <Check className="h-4 w-4" /> : s.num}
-                </span>
-                <div className="min-w-0">
-                  <div className="truncate text-[13px] font-extrabold text-[#111318]">{s.title}</div>
-                  <div className="truncate text-[11px] text-zinc-500">{s.sub}</div>
-                </div>
-              </Link>
+              <span key={s.title} className={cn("h-1 flex-1 rounded-full", s.done ? "bg-ink" : "bg-line")} />
             ))}
           </div>
+          <ol className="mt-5 grid gap-x-6 gap-y-2 sm:grid-cols-5">
+            {steps.map((s, i) => (
+              <li key={s.title}>
+                <Link href={s.href} className="group block py-2">
+                  <span className="text-xs tabular-nums text-ink-3">{i + 1}</span>
+                  <span className="mt-1 block text-sm font-semibold text-ink group-hover:underline">{s.title}</span>
+                  <span className="block text-xs text-ink-3">{s.sub}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </section>
       </main>
 

@@ -1,32 +1,45 @@
 @import "tailwindcss";
-@import "../styles/uiverse.css";
 
-@font-face {
-  font-family: "Paperlogy";
-  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-6SemiBold.woff2") format("woff2");
-  font-weight: 600;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Paperlogy";
-  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Paperlogy";
-  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2") format("woff2");
-  font-weight: 800;
-  font-display: swap;
-}
+/*
+  Design tokens. Every color and the one extra type step live here,
+  so pages use names (bg-paper, text-ink-2, border-line) instead of hex values.
+  One accent color only. Hierarchy comes from size, weight, spacing and 1px lines.
+*/
+@theme static {
+  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+    "Noto Sans KR", sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
-:root {
-  --bg-paper: #f7f6f2;
-  --bg-obsidian: #0a0d14;
-  --ink-primary: #111318;
-  --ink-secondary: #555b68;
-  --accent-amber: #f59e0b;
-  --accent-amber-deep: #b45309;
+  /* Light surfaces */
+  --color-paper: #f6f5f2;
+  --color-surface: #ffffff;
+  --color-sunken: #eeede8;
+  --color-ink: #17191d;
+  --color-ink-2: #4a4f58;
+  --color-ink-3: #80858e;
+  --color-line: #e2e0da;
+  --color-line-strong: #c8c5bd;
+
+  /* Single accent (lantern amber) */
+  --color-accent: #a85805;
+  --color-accent-soft: #f7eedf;
+  --color-accent-bright: #f2a43a;
+
+  /* Night surfaces for the big screen */
+  --color-night: #0e1013;
+  --color-night-2: #15181d;
+  --color-night-3: #1e2228;
+  --color-night-line: #2a2f37;
+  --color-night-ink: #eceef1;
+  --color-night-ink-2: #a6acb6;
+  --color-night-ink-3: #6c727c;
+
+  /* Functional only (full / rejected) */
+  --color-bad: #b9433b;
+  --color-bad-bright: #ef6b61;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
 }
 
 * {
@@ -37,69 +50,41 @@ html,
 body {
   margin: 0;
   padding: 0;
-  font-family: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-family: var(--font-sans);
   word-break: keep-all;
   overflow-wrap: break-word;
   -webkit-font-smoothing: antialiased;
-  background-color: var(--bg-paper);
-  color: var(--ink-primary);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
 }
 
-.font-display {
-  font-family: "Paperlogy", "Pretendard Variable", "Pretendard", sans-serif;
-  letter-spacing: -0.025em;
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-night-line);
+  border-radius: 999px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-/* Subtle tactile card elevation */
-.card-paper {
-  background: #ffffff;
-  border: 1px solid rgba(17, 19, 24, 0.075);
-  box-shadow: 0 1px 2px rgba(17, 19, 24, 0.03), 0 10px 28px -8px rgba(17, 19, 24, 0.06);
+/* Night filter applied only to KakaoMap raster tiles; HTML markers stay crisp */
+.kakao-night-map img[src*="daumcdn.net"],
+.kakao-night-map img[src*="kakaocdn.net"] {
+  filter: invert(91%) hue-rotate(192deg) brightness(88%) contrast(94%) saturate(55%);
 }
 
-.card-night {
-  background: linear-gradient(180deg, rgba(22, 27, 39, 0.96) 0%, rgba(15, 19, 29, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.085);
-  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55);
-}
-
-.night-glow {
-  background:
-    radial-gradient(680px 360px at 86% -6%, rgba(245, 158, 11, 0.14), transparent 65%),
-    radial-gradient(520px 320px at 8% 106%, rgba(245, 158, 11, 0.08), transparent 65%),
-    #0a0d14;
-}
-
-/* Ticket perforation divider */
-.ticket-divider {
-  position: relative;
-  border-top: 1.5px dashed rgba(17, 19, 24, 0.14);
-}
-.ticket-divider::before,
-.ticket-divider::after {
-  content: "";
-  position: absolute;
-  top: -10px;
-  width: 20px;
-  height: 20px;
-  border-radius: 9999px;
-  background: #f2f0ea;
-}
-.ticket-divider::before {
-  left: -10px;
-}
-.ticket-divider::after {
-  right: -10px;
-}
-
-@keyframes fadeUp {
+@keyframes fade-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
@@ -107,44 +92,12 @@ body {
   }
 }
 
-.animate-fade-up {
-  animation: fadeUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+.animate-fade-in {
+  animation: fade-in 0.25s ease-out both;
 }
 
-@keyframes stampPop {
-  0% {
-    opacity: 0;
-    transform: scale(1.25) rotate(-6deg);
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
   }
-  70% {
-    opacity: 1;
-    transform: scale(0.96) rotate(1deg);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-.animate-stamp {
-  animation: stampPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Clean subtle scrollbar */
-.thin-scroll::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
-}
-.thin-scroll::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.3);
-  border-radius: 999px;
-}
-.thin-scroll::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-/* Night-mode filter applied ONLY to KakaoMap raster tile images, keeping HTML markers crisp */
-.kakao-night-map img[src*="daumcdn.net"],
-.kakao-night-map img[src*="kakaocdn.net"] {
-  filter: invert(91%) hue-rotate(192deg) brightness(90%) contrast(96%) saturate(70%);
 }

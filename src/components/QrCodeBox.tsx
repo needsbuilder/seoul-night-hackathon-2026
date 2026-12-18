@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import QRCode from "qrcode";
+import { cn } from "@/lib/cn";
 
 export function QrCodeBox({
   path,
   label,
   sublabel,
-  size = 136,
+  size = 128,
   dark = false,
 }: {
   path: string;
@@ -16,44 +17,39 @@ export function QrCodeBox({
   size?: number;
   dark?: boolean;
 }) {
-  const [dataUrl, setDataUrl] = useState<string>("");
-  const [fullUrl, setFullUrl] = useState<string>(path);
+  const [dataUrl, setDataUrl] = useState("");
+  const [fullUrl, setFullUrl] = useState(path);
 
   useEffect(() => {
-    const origin = typeof window !== "undefined" ? window.location.origin : "";
-    const url = `${origin}${path}`;
+    const url = `${window.location.origin}${path}`;
     setFullUrl(url);
-    QRCode.toDataURL(url, {
-      width: size * 2,
-      margin: 1,
-      color: { dark: "#111827", light: "#FFFFFF" },
-    })
+    QRCode.toDataURL(url, { width: size * 2, margin: 1, color: { dark: "#17191d", light: "#ffffff" } })
       .then(setDataUrl)
       .catch(() => {});
   }, [path, size]);
 
   return (
     <div
-      className={`flex flex-col items-center rounded-2xl p-3.5 text-center ${
-        dark ? "border border-white/10 bg-white/[0.04]" : "ui-lift-card"
-      }`}
+      className={cn(
+        "flex flex-col items-center rounded-xl border p-4 text-center",
+        dark ? "border-night-line bg-night-2" : "border-line bg-surface"
+      )}
     >
-      <div className="overflow-hidden rounded-xl bg-white p-2 shadow-xs">
+      <div className="rounded-lg bg-surface p-2">
         {dataUrl ? (
-          <img src={dataUrl} alt={`${label} QR`} width={size} height={size} className="block" />
+          <img src={dataUrl} alt={`${label} QR 코드`} width={size} height={size} className="block" />
         ) : (
-          <div style={{ width: size, height: size }} className="animate-pulse rounded bg-zinc-100" />
+          <div style={{ width: size, height: size }} className="animate-pulse rounded bg-sunken" />
         )}
       </div>
-      <div className={`mt-2.5 text-sm font-bold ${dark ? "text-white" : "text-zinc-900"}`}>{label}</div>
-      {sublabel && (
-        <div className={`mt-0.5 text-xs ${dark ? "text-zinc-400" : "text-zinc-500"}`}>{sublabel}</div>
-      )}
+      <div className={cn("mt-3 text-sm font-semibold", dark ? "text-night-ink" : "text-ink")}>{label}</div>
+      {sublabel && <div className={cn("mt-0.5 text-xs", dark ? "text-night-ink-3" : "text-ink-3")}>{sublabel}</div>}
       <a
         href={fullUrl}
-        className={`mt-1.5 max-w-full truncate text-[11px] underline-offset-2 hover:underline ${
-          dark ? "text-amber-400" : "text-amber-700"
-        }`}
+        className={cn(
+          "mt-2 max-w-full truncate font-mono text-2xs underline-offset-2 hover:underline",
+          dark ? "text-night-ink-3" : "text-ink-3"
+        )}
       >
         {path}
       </a>

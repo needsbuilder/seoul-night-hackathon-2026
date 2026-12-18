@@ -3,28 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Bot, CheckCircle2, Send, Sparkles, Store as StoreIcon } from "lucide-react";
+import { ArrowLeft, Loader2, Send } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { QrCodeBox } from "@/components/QrCodeBox";
-import { UiverseLoader, UiverseSpotlightCard } from "@/components/UiverseElements";
+import { ActivityTimeline } from "@/components/ui/activity-timeline";
+import { StatusDot } from "@/components/ui/status-dot";
+import { decisionGroups } from "@/lib/decision-meta";
+import { field } from "@/lib/ui";
+import { cn } from "@/lib/cn";
 import type { AppState } from "@/lib/types";
 
 const QUICK_REPLIES = [
   "22시 이후, 테이블 2개까지만 가능해요",
   "오늘 재료 소진이라 참여 어려워요",
   "지금 만석이라 당분간 못 받아요",
-  "좋습니다! 지금 자리 여유 있어요",
+  "좋습니다, 지금 자리 여유 있어요",
 ];
 
 const CLOSING_BANDS = ["+20% 이상", "+10~20%", "평소와 비슷"];
-
-const STATUS_BADGE: Record<string, { label: string; cls: string }> = {
-  accepted: { label: "2차 추천 중", cls: "bg-emerald-500/20 text-emerald-300" },
-  negotiating: { label: "조건 협의 중", cls: "bg-amber-500/25 text-amber-300" },
-  standby: { label: "대기 후보", cls: "bg-white/10 text-zinc-300" },
-  full: { label: "만석 · 추천 제외", cls: "bg-rose-500/25 text-rose-300" },
-  rejected: { label: "거절 · 대체 섭외됨", cls: "bg-zinc-600/40 text-zinc-300" },
-};
 
 export default function OwnerChatPage() {
   const params = useParams<{ storeId: string }>();
@@ -34,7 +30,6 @@ export default function OwnerChatPage() {
   const [state, setState] = useState<AppState | null>(null);
   const [input, setInput] = useState("");
   const [sending, setSending] = useState(false);
-  const [lastModel, setLastModel] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
 
   async function fetchState() {
@@ -49,14 +44,14 @@ export default function OwnerChatPage() {
   }, []);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [state?.messages.length, storeId]);
+    endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [state?.messages.length, storeId, sending]);
 
-  const secondaryStores = state?.stores.filter((s) => s.role === "secondary") || [];
-  const store = state?.stores.find((s) => s.id === storeId) || secondaryStores[0];
-  const storeMessages = (state?.messages || []).filter((m) => m.storeId === (store?.id || storeId));
-  const latestNegotiation = (state?.decisions || []).find(
-    (d) => d.phase === "negotiate" && d.affectedStoreIds.includes(store?.id || storeId)
+  const secondaryStores = state?.stores.filter((s) => s.role === "secondary") ?? [];
+  const store = state?.stores.find((s) => s.id === storeId) ?? secondaryStores[0];
+  const messages = (state?.messages ?? []).filter((m) => m.storeId === (store?.id ?? storeId));
+  const relatedDecisions = (state?.decisions ?? []).filter(
+    (d) => d.phase === "negotiate" && d.affectedStoreIds.includes(store?.id ?? storeId)
   );
 
   async function sendMessage(text: string) {
@@ -72,7 +67,6 @@ export default function OwnerChatPage() {
       });
       const data = await res.json();
       if (data.state) setState(data.state);
-      if (data.modelUsed) setLastModel(data.modelUsed);
     } finally {
       setSending(false);
     }
@@ -89,154 +83,101 @@ export default function OwnerChatPage() {
     if (data.state) setState(data.state);
   }
 
-  const badge = store ? STATUS_BADGE[store.status] : STATUS_BADGE.negotiating;
-
   return (
-    <div className="flex min-h-screen flex-col bg-[#f2f0ea] text-[#111318]">
-      {/* Show TopNav on desktop only; keep mobile 100% immersive like a native messenger */}
+    <div className="flex min-h-screen flex-col bg-paper">
       <div className="hidden lg:block">
         <TopNav onReset={fetchState} />
       </div>
 
-      <main className="mx-auto flex w-full max-w-[1060px] flex-1 items-start justify-center gap-8 lg:px-6 lg:py-8">
-        {/* Mobile App Frame (Full-bleed on phone, sleek 410px iPhone shell on desktop) */}
-        <div className="flex min-h-screen w-full flex-col overflow-hidden bg-white lg:min-h-[740px] lg:max-h-[820px] lg:w-[410px] lg:shrink-0 lg:rounded-[34px] lg:border lg:border-black/10 lg:shadow-2xl">
-          {/* App Header */}
-          <div className="night-glow px-4 pt-4 pb-3.5 text-white">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2.5">
-                <Link
-                  href="/"
-                  className="flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-zinc-200 lg:hidden"
-                  aria-label="홈으로"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                </Link>
-                <div className="flex h-9 w-9 items-center justify-center rounded-2xl bg-amber-500 text-zinc-950 shadow-sm">
-                  <StoreIcon className="h-4.5 w-4.5" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-display text-[15px] font-extrabold">{store?.name || "미루성수"}</span>
-                    <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${badge.cls}`}>
-                      {badge.label}
-                    </span>
-                  </div>
-                  <div className="text-[11px] text-zinc-400">
-                    {store?.ownerName} · 상인회 지원 {store?.benefitCost.toLocaleString()}원/팀
-                  </div>
-                </div>
-              </div>
-              <Link
-                href="/stage"
-                className="rounded-full bg-white/10 px-2.5 py-1 text-[11px] font-bold text-amber-300 hover:bg-white/20"
-              >
-                큰 화면
-              </Link>
+      <main className="mx-auto flex w-full max-w-5xl flex-1 items-start justify-center gap-10 lg:px-8 lg:py-8">
+        {/* Phone: full-bleed on mobile, 9:19.5 frame on desktop */}
+        <div className="flex h-dvh w-full flex-col overflow-hidden bg-surface lg:aspect-[9/19.5] lg:h-auto lg:max-h-[820px] lg:w-[400px] lg:shrink-0 lg:rounded-[2rem] lg:border lg:border-line lg:shadow-xl">
+          <header className="flex items-center gap-3 border-b border-line px-4 py-3">
+            <Link href="/" className="text-ink-3 hover:text-ink lg:hidden" aria-label="처음 화면으로">
+              <ArrowLeft className="size-5" />
+            </Link>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-base font-semibold text-ink">{store?.name ?? "미루성수"}</p>
+              <p className="truncate text-xs text-ink-3">
+                {store?.ownerName} · 상인회 지원 {store?.benefitCost.toLocaleString()}원/팀
+              </p>
             </div>
+            {store && <StatusDot status={store.status} />}
+          </header>
 
-            {store?.conditions && (
-              <div className="mt-2.5 rounded-xl border border-amber-400/30 bg-amber-500/15 px-3 py-1.5 text-[11px] text-amber-100">
-                현재 반영 조건: <strong className="text-amber-300">{store.conditions}</strong>
-              </div>
-            )}
-          </div>
+          {store?.conditions && (
+            <p className="border-b border-line bg-sunken px-4 py-2 text-xs text-ink-2">
+              반영된 조건: <span className="text-ink">{store.conditions}</span>
+            </p>
+          )}
 
-          {/* Mobile-only compact store switcher */}
-          <div className="flex items-center gap-1.5 overflow-x-auto border-b border-black/[0.06] bg-[#faf9f6] px-3 py-2 lg:hidden">
-            {secondaryStores.slice(0, 5).map((s) => (
+          <div className="flex gap-1.5 overflow-x-auto border-b border-line px-3 py-2 lg:hidden">
+            {secondaryStores.slice(0, 6).map((s) => (
               <button
                 key={s.id}
                 type="button"
                 onClick={() => router.push(`/owner/${s.id}`)}
-                className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                  s.id === store?.id ? "bg-[#111318] text-white" : "bg-white text-zinc-600 ring-1 ring-black/8"
-                }`}
+                className={cn(
+                  "shrink-0 rounded-md px-2.5 py-1 text-xs",
+                  s.id === store?.id ? "bg-ink text-surface" : "text-ink-2 hover:bg-sunken"
+                )}
               >
                 {s.name}
               </button>
             ))}
           </div>
 
-          {/* Chat Thread */}
-          <div className="thin-scroll flex-1 space-y-3.5 overflow-y-auto bg-[#f3f1ec] px-4 py-4">
-            <div className="mx-auto w-fit rounded-full bg-black/[0.06] px-3 py-1 text-[10.5px] font-semibold text-zinc-600">
-              성수 상인회 공식 채널 · 사장님 조건 협상
-            </div>
+          <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
+            <p className="text-center text-xs text-ink-3">성수 상인회 채널 · 골목 매니저가 대신 연락드립니다</p>
 
-            {storeMessages.length === 0 && (
-              <div className="flex items-start gap-2">
-                <div className="mt-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#111318] text-amber-400">
-                  <Bot className="h-3.5 w-3.5" />
-                </div>
-                <div className="max-w-[82%] rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 text-[13.5px] leading-relaxed text-[#111318] shadow-2xs">
-                  {store?.ownerName} 안녕하세요! 오늘 밤 성수 2차 연결 캠페인 참여 가능하실까요?
-                  혜택비({store?.benefitCost.toLocaleString()}원/팀)는 상인회 예산에서 정산해 드립니다.
-                  가능한 시간이나 테이블 조건을 편하게 답장해 주세요.
-                </div>
+            {messages.length === 0 && store && (
+              <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-sunken px-3.5 py-2.5 text-sm leading-relaxed text-ink">
+                {store.ownerName} 안녕하세요. 오늘 밤 2차 손님 연결에 참여하실 수 있을까요? 혜택비(
+                {store.benefitCost.toLocaleString()}원/팀)는 상인회 예산에서 정산합니다. 가능한 시간이나 테이블 수를 편하게
+                알려 주세요.
               </div>
             )}
 
-            {storeMessages.map((m) => {
-              const isOwner = m.sender === "owner";
+            {messages.map((m) => {
+              const mine = m.sender === "owner";
               return (
-                <div key={m.id} className={`animate-fade-up flex flex-col ${isOwner ? "items-end" : "items-start"}`}>
-                  <div className={`flex items-end gap-2 ${isOwner ? "flex-row-reverse" : "flex-row"}`}>
-                    {!isOwner && (
-                      <div className="mb-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#111318] text-amber-400">
-                        <Bot className="h-3.5 w-3.5" />
-                      </div>
+                <div key={m.id} className={cn("animate-fade-in flex flex-col", mine ? "items-end" : "items-start")}>
+                  <div
+                    className={cn(
+                      "max-w-[85%] rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed",
+                      mine ? "rounded-tr-md bg-ink text-surface" : "rounded-tl-md bg-sunken text-ink"
                     )}
-                    <div
-                      className={`max-w-[275px] rounded-2xl px-3.5 py-2.5 text-[13.5px] leading-relaxed shadow-2xs ${
-                        isOwner
-                          ? "rounded-tr-sm bg-[#fee500] font-medium text-zinc-950"
-                          : "rounded-tl-sm bg-white text-[#111318]"
-                      }`}
-                    >
-                      <p className="whitespace-pre-wrap">{m.text}</p>
-                      {!isOwner && m.toolCalls && m.toolCalls.length > 0 && (
-                        <div className="mt-2 flex items-center gap-1.5 border-t border-black/[0.06] pt-1.5 text-[11px] font-semibold text-amber-800">
-                          <Sparkles className="h-3 w-3 shrink-0 text-amber-600" />
-                          <span className="line-clamp-2">{m.toolCalls[0].summary}</span>
-                        </div>
-                      )}
-                    </div>
-                    <span className="pb-0.5 text-[10px] text-zinc-400 tabular-nums">{m.timestamp}</span>
+                  >
+                    <p className="whitespace-pre-wrap">{m.text}</p>
+                  </div>
+                  <div className="mt-1 flex max-w-[85%] gap-2 px-1 text-2xs text-ink-3">
+                    <span className="tabular-nums">{m.timestamp}</span>
+                    {!mine && m.toolCalls?.[0] && <span className="truncate">AI 처리: {m.toolCalls[0].summary}</span>}
                   </div>
                 </div>
               );
             })}
 
             {sending && (
-              <div className="flex items-center gap-2">
-                <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#111318] text-amber-400">
-                  <Bot className="h-3.5 w-3.5" />
-                </div>
-                <div className="flex items-center gap-2.5 rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 text-xs font-semibold text-zinc-600 shadow-2xs">
-                  <UiverseLoader size={16} color="#f59e0b" />
-                  조건을 확인하고 대체 가게·동선을 계산 중...
-                </div>
+              <div className="flex items-center gap-2 text-xs text-ink-3">
+                <Loader2 className="size-3.5 animate-spin" aria-hidden="true" />
+                조건을 확인하고 대체 가게를 찾는 중
               </div>
             )}
             <div ref={endRef} />
           </div>
 
-          {/* Quick-Tap Judge Replies (2x2 clean tactile grid - zero scrollbar!) */}
-          <div className="border-t border-black/[0.06] bg-[#faf9f6] px-3.5 py-2.5">
-            <div className="mb-1.5 flex items-center justify-between text-[10.5px] font-bold text-zinc-500">
-              <span>원터치 답장 (직접 입력 가능)</span>
-              {lastModel && <span className="text-amber-700">{lastModel}</span>}
-            </div>
-            <div className="grid grid-cols-2 gap-1.5">
+          <div className="border-t border-line px-3 pt-2.5">
+            <p className="px-1 text-2xs text-ink-3">눌러서 바로 답장</p>
+            <div className="mt-1.5 grid grid-cols-2 gap-1.5">
               {QUICK_REPLIES.map((q) => (
                 <button
                   key={q}
                   type="button"
                   disabled={sending}
                   onClick={() => sendMessage(q)}
-                  className="ui-chip truncate px-2.5 py-1.5 text-left text-[11px] font-semibold text-zinc-800 disabled:opacity-40"
                   title={q}
+                  className="truncate rounded-lg border border-line px-2.5 py-1.5 text-left text-xs text-ink-2 transition-colors hover:border-line-strong hover:bg-sunken disabled:opacity-40"
                 >
                   {q}
                 </button>
@@ -244,39 +185,37 @@ export default function OwnerChatPage() {
             </div>
           </div>
 
-          {/* Input Bar */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               sendMessage(input);
             }}
-            className="flex items-center gap-2 border-t border-black/[0.06] bg-white px-3 py-2.5"
+            className="flex items-center gap-2 px-3 py-2.5"
           >
+            <label htmlFor="owner-input" className="sr-only">
+              답장 입력
+            </label>
             <input
-              type="text"
+              id="owner-input"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="사장님 입장에서 답장을 입력해 보세요..."
-              className="flex-1 rounded-full border border-black/12 bg-[#f7f6f2] px-4 py-2.5 text-[13px] focus:border-amber-500 focus:bg-white focus:outline-none"
+              placeholder="사장님 입장에서 직접 답장해 보세요"
+              className={field}
             />
             <button
               type="submit"
               disabled={sending || !input.trim()}
-              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#111318] text-amber-400 transition hover:bg-zinc-800 disabled:opacity-35"
+              aria-label="보내기"
+              className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-ink text-surface transition-colors hover:bg-ink-2 disabled:opacity-30"
             >
-              <Send className="h-4 w-4" />
+              <Send className="size-4" />
             </button>
           </form>
 
-          {/* Compact Closing Sales Input */}
-          <div className="border-t border-black/[0.06] bg-[#faf9f6] px-3.5 py-2.5">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="font-bold text-zinc-600">마감 매출 구간 입력</span>
-              {store?.closingSalesBand && (
-                <span className="inline-flex items-center gap-1 font-bold text-emerald-700">
-                  <CheckCircle2 className="h-3 w-3" /> {store.closingSalesBand}
-                </span>
-              )}
+          <div className="border-t border-line px-4 py-2.5">
+            <div className="flex items-baseline justify-between text-xs">
+              <span className="text-ink-2">오늘 마감 매출 (결산에 사용)</span>
+              {store?.closingSalesBand && <span className="text-ink">{store.closingSalesBand} 입력됨</span>}
             </div>
             <div className="mt-1.5 grid grid-cols-3 gap-1.5">
               {CLOSING_BANDS.map((b) => (
@@ -284,11 +223,12 @@ export default function OwnerChatPage() {
                   key={b}
                   type="button"
                   onClick={() => submitClosingBand(b)}
-                  className={`rounded-lg border py-1 text-[11px] font-semibold transition ${
+                  className={cn(
+                    "rounded-md border py-1 text-xs transition-colors",
                     store?.closingSalesBand === b
-                      ? "border-emerald-600 bg-emerald-50 text-emerald-800"
-                      : "border-black/8 bg-white text-zinc-600 hover:border-black/20"
-                  }`}
+                      ? "border-ink bg-ink text-surface"
+                      : "border-line text-ink-2 hover:bg-sunken"
+                  )}
                 >
                   {b}
                 </button>
@@ -297,67 +237,51 @@ export default function OwnerChatPage() {
           </div>
         </div>
 
-        {/* Desktop Companion Panel (Eliminates empty whitespace & explains AI live reaction!) */}
-        <aside className="hidden flex-1 space-y-5 lg:block">
-          <div className="card-paper rounded-[26px] p-6">
-            <span className="text-xs font-bold text-amber-700">사장님 역할 체험 가이드</span>
-            <h1 className="font-display mt-1 text-2xl font-extrabold text-[#111318]">
-              거절하거나 조건을 달아 보세요
-            </h1>
-            <p className="mt-2 text-xs leading-relaxed text-zinc-600">
-              고정 쿠폰 앱은 사장님이 빠지면 그날 행사가 구멍 납니다. 골목 매니저 AI는 사장님 답장을 읽고
-              예산 한도 안에서 <strong>조건을 잠그거나 대기 중인 대체 가게를 즉시 섭외</strong>해 큰 화면 지도를 다시 짭니다.
-            </p>
+        <aside className="hidden flex-1 lg:block">
+          <p className="text-sm text-ink-3">사장님 역할 체험</p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink">거절하거나 조건을 달아 보세요</h1>
+          <p className="mt-3 text-sm leading-relaxed text-ink-2">
+            고정 쿠폰은 가게 한 곳이 빠지면 그날 동선에 구멍이 납니다. 골목 매니저는 답장을 읽고 예산 안에서 조건을 맞추거나,
+            대기 중인 다른 가게를 바로 섭외해 지도를 다시 짭니다.
+          </p>
 
-            {/* Store Switcher */}
-            <div className="mt-4">
-              <div className="text-[11px] font-bold text-zinc-500">다른 2차 가게 사장님으로 전환</div>
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {secondaryStores.map((s) => (
-                  <button
-                    key={s.id}
-                    type="button"
-                    onClick={() => router.push(`/owner/${s.id}`)}
-                    className={`rounded-full border px-3 py-1 text-xs font-bold transition ${
-                      s.id === store?.id
-                        ? "border-[#111318] bg-[#111318] text-white"
-                        : "border-black/10 bg-[#f7f6f2] text-zinc-700 hover:border-black/25"
-                    }`}
-                  >
-                    {s.name}
-                  </button>
-                ))}
-              </div>
+          <div className="mt-6">
+            <p className="text-xs text-ink-3">다른 가게 사장님으로 바꾸기</p>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+              {secondaryStores.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => router.push(`/owner/${s.id}`)}
+                  className={cn(
+                    "text-sm",
+                    s.id === store?.id ? "font-semibold text-ink underline underline-offset-4" : "text-ink-2 hover:text-ink"
+                  )}
+                >
+                  {s.name}
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Live AI Decision Reflection Card */}
-          {latestNegotiation && (
-            <UiverseSpotlightCard className="shadow-xl" innerClassName="p-6 text-white">
-              <div className="flex items-center justify-between text-xs">
-                <span className="font-bold text-amber-400">방금 실행된 AI 에이전트 조치</span>
-                <span className="tabular-nums text-zinc-400">{latestNegotiation.simTime}</span>
-              </div>
-              <h2 className="font-display mt-2 text-base font-extrabold">{latestNegotiation.title}</h2>
-              <p className="mt-1.5 text-xs leading-relaxed text-zinc-300">{latestNegotiation.reasoning}</p>
-              <div className="mt-3 rounded-xl bg-white/8 px-3.5 py-2.5 text-xs font-bold text-amber-300">
-                {latestNegotiation.actionTaken}
-              </div>
-              <Link
-                href="/stage"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-amber-300"
-              >
-                큰 화면 카카오맵에서 바뀐 동선 확인하기 →
-              </Link>
-            </UiverseSpotlightCard>
-          )}
+          <div className="mt-8 border-t border-line pt-6">
+            <h2 className="text-sm font-semibold text-ink">이 가게에 대해 AI가 한 일</h2>
+            <div className="mt-4">
+              <ActivityTimeline
+                groups={decisionGroups(relatedDecisions, { withBody: true, limit: 3, emphasizeFirst: true })}
+                emptyText="아직 이 가게와 주고받은 협상이 없습니다. 왼쪽에서 답장을 보내 보세요."
+              />
+            </div>
+          </div>
 
-          <QrCodeBox
-            path={`/owner/${store?.id || "store-5"}`}
-            size={128}
-            label="내 휴대폰으로 이 채팅 열기"
-            sublabel="카메라로 스캔하면 앱 설치 없이 바로 열립니다"
-          />
+          <div className="mt-8 w-56">
+            <QrCodeBox
+              path={`/owner/${store?.id ?? "store-5"}`}
+              size={120}
+              label="내 휴대폰으로 열기"
+              sublabel="앱 설치 없이 바로 열립니다"
+            />
+          </div>
         </aside>
       </main>
     </div>
