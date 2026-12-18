@@ -27,9 +27,11 @@ import { preference, respond } from "./negotiation";
 import { newShopCode, shopId } from "./seed";
 import { resolveVenue } from "./location";
 import { sampleReplies } from "./demo";
+import { manage } from "./backoffice";
 import { VENUE } from "./seoul";
 export type Payload = Record<string, unknown>;
 export async function mutate(space: Space, a: Payload) {
+  if (manage(space, a)) return;
   const str = (key: string, max = 50) => {
     const v = a[key];
     check(

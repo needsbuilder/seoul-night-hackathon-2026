@@ -23,28 +23,13 @@ import {
   type Space,
   type Shop,
 } from "@/lib/market";
+import { api } from "@/lib/api";
 import { Context, SPACE_KEY, type Modal, type Page } from "@/components/context";
 import { Dashboard, Directory, Ledger } from "@/components/Host";
 import { Owner, Guest } from "@/components/People";
 import { Sheet } from "@/components/Sheet";
 const roles = ["운영진", "사장님", "참가자"] as const;
 const pages = ["운영 현황", "매장 찾기", "정산 관리"] as const;
-async function api(body?: object, id = "", v = 0) {
-  const r = await fetch(
-    body ? "/api/event" : "/api/event?id=" + id + "&v=" + v,
-    body
-      ? {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body),
-        }
-      : { cache: "no-store" },
-  );
-  if (r.status === 204) return;
-  const data = await r.json();
-  if (!r.ok) throw Error(data.error);
-  return data as Space;
-}
 export default function Home() {
   const [space, setSpace] = useState<Space>(),
     [eid, setEvent] = useState(""),

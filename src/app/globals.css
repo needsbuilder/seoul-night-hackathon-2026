@@ -1752,3 +1752,90 @@ nav button {
     animation: none;
   }
 }
+
+/* 관리자 페이지 */
+a.brand {
+  display: inline-flex;
+  align-items: center;
+  color: inherit;
+  text-decoration: none;
+}
+.manage {
+  max-width: 880px;
+  padding-bottom: 60px;
+}
+.manage .heading {
+  flex-wrap: wrap;
+}
+.manage .heading p {
+  margin-top: 6px;
+  color: var(--dim);
+}
+.manage .btn svg {
+  width: 16px;
+  height: 16px;
+}
+.manage .panel > h2,
+.manage .panel > p {
+  padding: 20px 24px;
+}
+.manage .panel > h2 + p {
+  padding-top: 0;
+}
+.manage ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.manage li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+}
+.manage li > div:first-child {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.manageActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.danger,
+.danger:hover {
+  color: #b3321c;
+  border-color: #efcfc7;
+}
+.danger:hover {
+  background: #fff4f1;
+}
+.manageAsk .danger {
+  background: #c2371f;
+  color: white;
+  border-color: transparent;
+}
+.manageAsk .danger:hover {
+  background: #a92d18;
+}
+.manageAsk .row > .btn {
+  justify-content: center;
+}
+@media (max-width: 600px) {
+  .manage li,
+  .manage .panel > h2,
+  .manage .panel > p {
+    padding: 16px;
+  }
+  .manageActions {
+    width: 100%;
+  }
+  .manageActions .btn {
+    flex: 1 1 auto;
+    padding-inline: 10px;
+  }
+}
