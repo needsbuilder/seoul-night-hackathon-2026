@@ -23,7 +23,7 @@ export function QrCodeBox({
   useEffect(() => {
     const url = `${window.location.origin}${path}`;
     setFullUrl(url);
-    QRCode.toDataURL(url, { width: size * 2, margin: 1, color: { dark: "#151515", light: "#ffffff" } })
+    QRCode.toDataURL(url, { width: size * 2, margin: 1, color: { dark: "#111318", light: "#ffffff" } })
       .then(setDataUrl)
       .catch(() => {});
   }, [path, size]);
@@ -31,13 +31,13 @@ export function QrCodeBox({
   return (
     <div
       className={cn(
-        "flex flex-col items-center rounded-2xl p-4 text-center transition-shadow",
+        "flex flex-col items-center rounded-2xl border p-4 text-center transition-shadow",
         dark
-          ? "border border-night-line bg-night-3/70"
-          : "border border-black/8 bg-paper/70"
+          ? "border-night-line bg-night-3/70"
+          : "border-line bg-white shadow-[0_8px_24px_rgba(17,24,39,0.06)]"
       )}
     >
-      <div className="rounded-xl bg-white p-2.5 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+      <div className="rounded-xl bg-white p-2.5 shadow-xs">
         {dataUrl ? (
           <img src={dataUrl} alt={`${label} QR 코드`} width={size} height={size} className="block" />
         ) : (
@@ -52,7 +52,7 @@ export function QrCodeBox({
           "mt-2 max-w-full truncate rounded-full px-2.5 py-0.5 font-mono text-2xs transition-colors",
           dark
             ? "bg-night-2 text-accent-bright hover:underline"
-            : "bg-white text-ink-2 shadow-[0_1px_2px_rgba(0,0,0,0.06)] hover:text-accent hover:underline"
+            : "bg-accent-soft text-accent hover:underline"
         )}
       >
         {path}

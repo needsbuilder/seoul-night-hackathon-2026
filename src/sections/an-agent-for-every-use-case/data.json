@@ -1,0 +1,170 @@
+{
+  "categories": [
+    {
+      "title": "수요 탐지 에이전트",
+      "description": "서울 열린데이터를 분석해 지금 비어 있는 시간대와 한산한 업종을 가장 먼저 찾아냅니다."
+    },
+    {
+      "title": "사장님 협상 에이전트",
+      "description": "QR 채팅으로 참여 조건을 조율하고, 거절이나 시간 제약이 생기면 대체 가게를 즉시 섭외합니다."
+    },
+    {
+      "title": "손님 릴레이 에이전트",
+      "description": "1차에서 2차·3차로 자연스럽게 이동하도록 추천 가게, 혜택, 막차와 따릉이 정보를 묶어 안내합니다."
+    },
+    {
+      "title": "21시 관제 에이전트",
+      "description": "현장 혼잡도와 만석 현황을 실시간 감시해 21시 이후 동선 변경과 행사 연장을 자동 판단합니다."
+    },
+    {
+      "title": "체류 페이백 에이전트",
+      "description": "당일 상권 누적 소비를 집계해 다른 상권으로 이탈하지 않고 성수 골목에 머물도록 리워드를 제어합니다."
+    },
+    {
+      "title": "순증 결산 에이전트",
+      "description": "다음 날 아침 버튼 하나로 집행 예산, 연결 팀 수, 혜택비 1원당 순증 매출 결산서를 완성합니다."
+    }
+  ],
+  "groups": [
+    [
+      {
+        "title": "한산 시간대 탐지기",
+        "description": "생활인구 250m와 실시간 도시데이터로 21시 이후 유입이 약한 업종과 골목을 즉시 포착합니다.",
+        "status": "한산 업종 2곳 실시간 포착",
+        "chips": ["생활인구 250m", "도시데이터"],
+        "href": "/chair",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5cc83_Market-Analyzer.avif"
+      },
+      {
+        "title": "참여 후보 스카우트",
+        "description": "성수카페거리·뚝섬역 인근 1차·2차·3차 적합 업소를 도보 거리와 업종 조합 기준으로 선별합니다.",
+        "status": "도보 5분 내 후보 10곳 선별",
+        "chips": ["성수 상권", "카카오맵"],
+        "href": "/chair",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5cc93_Vendor-Scout.avif"
+      },
+      {
+        "title": "예산 한도 설계기",
+        "description": "상인회장이 맡긴 50만 원 한도 안에서 혜택비와 체류 페이백 비중을 계산하고 근거 3줄을 작성합니다.",
+        "status": "예산 50만 원 최적 배분 완료",
+        "chips": ["예산 잠금", "근거 3줄"],
+        "href": "/chair",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5ccb0_Research-Agents.avif"
+      }
+    ],
+    [
+      {
+        "title": "조건 협상 매니저",
+        "description": "사장님이 \"22시 이후만 가능\"처럼 현장 조건을 달면 혜택 시간대를 즉시 조정해 합의를 이끌어 냅니다.",
+        "status": "22시 이후 조건 즉시 합의",
+        "chips": ["QR 채팅", "GPT-6.3 Astra"],
+        "href": "/owner/store-5",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5ccb8_Reporting-Agents.avif"
+      },
+      {
+        "title": "대체 가게 섭외기",
+        "description": "특정 가게가 거절하거나 만석이 되면 도보 3분 내 대체 후보 가게를 자동 제안하고 이유를 기록합니다.",
+        "status": "거절 감지 → 대체 가게 10초 매칭",
+        "chips": ["자동 대체", "판단 기록"],
+        "href": "/owner/store-5",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5ccbc_Status-Reporter.avif"
+      },
+      {
+        "title": "상인회 보고 브리퍼",
+        "description": "모든 가게의 수락·조건·거절 이력을 한 줄 요약으로 정리해 상인회장 승인 화면에 실시간 보고합니다.",
+        "status": "참여 확정 4곳 · 대체 1곳 보고",
+        "chips": ["상인회 승인", "이력 저장"],
+        "href": "/chair",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5cc97_Executive-Digest.avif"
+      }
+    ],
+    [
+      {
+        "title": "2차·3차 큐레이터",
+        "description": "1차 가게 QR을 스캔한 손님에게 지금 바로 입장 가능한 2차 추천 가게 2곳과 혜택을 제시합니다.",
+        "status": "도보 4분 추천 2곳 + 즉시 혜택",
+        "chips": ["QR 스캔", "2·3차 연계"],
+        "href": "/guest/store-1",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5cc8f_Goal-Tracker.avif"
+      },
+      {
+        "title": "막차·따릉이 가드",
+        "description": "성수역 막차까지 남은 시간과 인근 따릉이 잔여 대수를 함께 보여 줘 안심하고 한 번 더 머물게 합니다.",
+        "status": "막차 23:42 · 따릉이 8대 대기",
+        "chips": ["막차 카운트", "서울 따릉이"],
+        "href": "/guest/store-1",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5ccbc_Status-Reporter.avif"
+      },
+      {
+        "title": "QR 방문 인증기",
+        "description": "2차·3차 가게에서 QR 인증을 마치면 혜택이 즉시 적용되고 관제 지도에 이동 동선이 그려집니다.",
+        "status": "2차 인증 완료 · 이동선 실시간 반영",
+        "chips": ["무설치 웹", "지도 연동"],
+        "href": "/guest/store-1",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5cc9f_Anomaly-Detector.avif"
+      }
+    ],
+    [
+      {
+        "title": "21시 타임점프 관제기",
+        "description": "21시 기준 인구·혼잡도 변화에 따라 붐비는 가게를 빼고 여유 골목으로 동선을 즉시 재배치합니다.",
+        "status": "21시 기준 동선 재배치 완료",
+        "chips": ["타임점프", "카카오맵"],
+        "href": "/stage",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5cca8_Meeting-Assistants.avif"
+      },
+      {
+        "title": "판단 근거 기록기",
+        "description": "왜 이 가게를 추천했고 왜 동선을 바꿨는지 모든 의사결정 근거를 타임라인으로 투명하게 남깁니다.",
+        "status": "에이전트 판단 14건 근거 기록",
+        "chips": ["근거 로그", "감사 추적"],
+        "href": "/stage",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5ccb4_Transcript-Summarizer.avif"
+      },
+      {
+        "title": "금요일 밤 재생 엔진",
+        "description": "사전 수집한 금요일 밤 성수·뚝섬 시계열 스냅샷으로 시연 시간대와 무관하게 야간 상황을 재현합니다.",
+        "status": "금요일 밤 실측 시계열 재생 중",
+        "chips": ["5분 캐시", "시계열 재생"],
+        "href": "/stage",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5cc9b_Follow-Up-Tracker.avif"
+      }
+    ],
+    [
+      {
+        "title": "누적 소비 페이백기",
+        "description": "성수 상권 내 당일 누적 10만 원·20만 원 달성 시 단계별 페이백을 지급해 타 상권 이탈을 막습니다.",
+        "status": "10만 원 달성 → 5,000원 페이백 해금",
+        "chips": ["10만·20만 구간", "이탈 방지"],
+        "href": "/guest/store-1",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5cc87_Duplicates-Finder.avif"
+      },
+      {
+        "title": "무POS 영수증 검증기",
+        "description": "별도 결제 단말 연동 없이 QR 방문 인증과 영수증 금액 입력만으로 오늘 밤 즉시 페이백을 운영합니다.",
+        "status": "POS 연동 없이 QR+영수증 검증",
+        "chips": ["즉시 도입", "영수증 누적"],
+        "href": "/guest/store-1",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5cc8b_Process-Automator.avif"
+      },
+      {
+        "title": "예산 초과 방지 가드",
+        "description": "페이백과 혜택 집행액을 실시간 합산해 상인회 예산 50만 원 한도 도달 전 자동으로 리워드를 조절합니다.",
+        "status": "잔여 예산 실시간 보호 작동 중",
+        "chips": ["한도 잠금", "자동 제어"],
+        "href": "/chair",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5ccac_Drift-Detector.avif"
+      }
+    ],
+    [
+      {
+        "title": "다음 날 순증 결산기",
+        "description": "행사 종료 뒤 버튼 한 번으로 집행 혜택비, 2·3차 전환 팀 수, 혜택비 1원당 순증 매출 결산서를 생성합니다.",
+        "status": "상인회 제출용 순증 결산서 완성",
+        "chips": ["원클릭 결산", "순증 추정", "다음 회차 제안"],
+        "href": "/settlement",
+        "img": "https://assets.21st.dev/42nd/studio/839916d1e04c7b6eac681d5957f0b68bdf733e0ed91a741875fb7944a4a19114/assets/69f1ec67e45f069c1fb5cca3_Create-Your-Own-Agent.avif"
+      }
+    ]
+  ]
+}

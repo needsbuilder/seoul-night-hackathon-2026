@@ -7,33 +7,33 @@ const META: Record<
 > = {
   accepted: {
     label: "추천 중",
-    lightPill: "bg-[#e6f6ee] text-[#0e7c4f] border border-[#159960]/20",
-    nightPill: "bg-[#159960]/20 text-[#5ae0a4] border border-[#159960]/35",
-    dot: "bg-[#159960]",
+    lightPill: "bg-[#00ca72] text-white",
+    nightPill: "bg-[#00ca72]/20 text-[#3ae89a] border border-[#00ca72]/40",
+    dot: "bg-[#00ca72]",
   },
   negotiating: {
     label: "협상 중",
-    lightPill: "bg-[#eef0ff] text-[#444ce6] border border-[#555dff]/20",
-    nightPill: "bg-[#555dff]/22 text-[#aeb3ff] border border-[#555dff]/40",
-    dot: "bg-[#555dff]",
+    lightPill: "bg-[#6161ff] text-white",
+    nightPill: "bg-[#6161ff]/25 text-[#b3b3ff] border border-[#6161ff]/45",
+    dot: "bg-[#6161ff]",
   },
   standby: {
     label: "대기",
-    lightPill: "bg-[#fcf1df] text-[#9b5b0a] border border-[#d98218]/20",
-    nightPill: "bg-[#d98218]/20 text-[#f5bd6e] border border-[#d98218]/35",
-    dot: "bg-[#d98218]",
+    lightPill: "bg-[#fdab3d] text-white",
+    nightPill: "bg-[#fdab3d]/20 text-[#ffc978] border border-[#fdab3d]/40",
+    dot: "bg-[#fdab3d]",
   },
   full: {
     label: "만석",
-    lightPill: "bg-[#fdecee] text-[#be273d] border border-[#d9384e]/20",
-    nightPill: "bg-[#d9384e]/22 text-[#ff8799] border border-[#d9384e]/40",
-    dot: "bg-[#d9384e]",
+    lightPill: "bg-[#e2445c] text-white",
+    nightPill: "bg-[#e2445c]/25 text-[#ff8799] border border-[#e2445c]/45",
+    dot: "bg-[#e2445c]",
   },
   rejected: {
     label: "거절",
-    lightPill: "bg-[#ecebea] text-[#71717a] border border-black/8",
+    lightPill: "bg-[#e6e8f0] text-[#676879]",
     nightPill: "bg-night-3 text-night-ink-3 border border-night-line",
-    dot: "bg-[#8c8d99]",
+    dot: "bg-[#8c90a0]",
     strike: true,
   },
 };
@@ -58,13 +58,12 @@ export function StatusDot({
   return (
     <span
       className={cn(
-        "inline-flex items-center justify-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold whitespace-nowrap",
+        "inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap",
         night ? meta.nightPill : meta.lightPill,
         meta.strike && "line-through",
         className
       )}
     >
-      <span className={cn("size-1.5 shrink-0 rounded-full", meta.dot)} aria-hidden="true" />
       {label ?? meta.label}
     </span>
   );
@@ -74,10 +73,10 @@ export function LiveDot({ tone = "light", label }: { tone?: "light" | "night"; l
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold",
+        "inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium",
         tone === "night"
-          ? "border border-night-line bg-night-3 text-night-ink-2"
-          : "border border-[#159960]/20 bg-ok-soft text-[#0e7c4f]"
+          ? "bg-night-3 text-night-ink-2"
+          : "bg-ok-soft text-[#00854d]"
       )}
     >
       <span className="relative flex size-2">

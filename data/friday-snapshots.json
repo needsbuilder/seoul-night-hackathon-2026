@@ -2,7 +2,7 @@
   "meta": {
     "source": "서울 열린데이터광장 실시간 도시데이터(OA-21285), 지하철 첫차·막차(OA-15492)",
     "collectedFrom": "2026-12-18 16:12:07",
-    "lastUpdated": "2026-12-18 18:57:31"
+    "lastUpdated": "2026-12-18 19:12:31"
   },
   "lastTrains": [
     {
@@ -4921,6 +4921,405 @@
             "name": "3548.뚝섬역 6번출구",
             "id": "ST-2330",
             "available": 21,
+            "lat": 37.54695892,
+            "lng": 127.04766846
+          }
+        ],
+        "events": []
+      }
+    },
+    {
+      "capturedAt": "2026-12-18 19:12:31",
+      "iso": "2026-12-18T10:12:31.345Z",
+      "seongsu": {
+        "areaName": "성수카페거리",
+        "areaCode": "POI068",
+        "population": {
+          "time": "2026-12-18 18:40",
+          "congestLevel": "여유",
+          "congestMsg": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
+          "min": 28000,
+          "max": 30000,
+          "rate20s": 34.8,
+          "rate30s": 22.3,
+          "forecast": [
+            {
+              "time": "2026-12-18 20:00",
+              "level": "보통",
+              "min": 24000,
+              "max": 26000
+            },
+            {
+              "time": "2026-12-18 21:00",
+              "level": "보통",
+              "min": 20000,
+              "max": 22000
+            },
+            {
+              "time": "2026-12-18 22:00",
+              "level": "여유",
+              "min": 18000,
+              "max": 20000
+            },
+            {
+              "time": "2026-12-18 23:00",
+              "level": "여유",
+              "min": 14000,
+              "max": 16000
+            },
+            {
+              "time": "2026-12-19 00:00",
+              "level": "여유",
+              "min": 12000,
+              "max": 14000
+            },
+            {
+              "time": "2026-12-19 01:00",
+              "level": "여유",
+              "min": 8000,
+              "max": 8500
+            },
+            {
+              "time": "2026-12-19 02:00",
+              "level": "여유",
+              "min": 7500,
+              "max": 8000
+            },
+            {
+              "time": "2026-12-19 03:00",
+              "level": "여유",
+              "min": 5500,
+              "max": 6000
+            },
+            {
+              "time": "2026-12-19 04:00",
+              "level": "여유",
+              "min": 5000,
+              "max": 5500
+            },
+            {
+              "time": "2026-12-19 05:00",
+              "level": "여유",
+              "min": 5000,
+              "max": 5500
+            },
+            {
+              "time": "2026-12-19 06:00",
+              "level": "여유",
+              "min": 5000,
+              "max": 5500
+            },
+            {
+              "time": "2026-12-19 07:00",
+              "level": "여유",
+              "min": 6500,
+              "max": 7000
+            }
+          ]
+        },
+        "commercial": {
+          "time": "20261218 1850",
+          "level": "바쁜",
+          "paymentCount": 131,
+          "paymentMin": 3400000,
+          "paymentMax": 3500000,
+          "categories": [
+            {
+              "large": "음식·음료",
+              "mid": "한식",
+              "level": "바쁜",
+              "paymentCount": 21,
+              "merchantCount": 203
+            },
+            {
+              "large": "음식·음료",
+              "mid": "일식/중식/양식",
+              "level": "분주한",
+              "paymentCount": 13,
+              "merchantCount": 127
+            },
+            {
+              "large": "음식·음료",
+              "mid": "제과/커피/패스트푸드",
+              "level": "바쁜",
+              "paymentCount": 20,
+              "merchantCount": 80
+            },
+            {
+              "large": "음식·음료",
+              "mid": "기타요식",
+              "level": "보통",
+              "paymentCount": 16,
+              "merchantCount": 200
+            },
+            {
+              "large": "유통",
+              "mid": "할인점/슈퍼마켓",
+              "level": "바쁜",
+              "paymentCount": 8,
+              "merchantCount": 20
+            },
+            {
+              "large": "유통",
+              "mid": "편의점",
+              "level": "바쁜",
+              "paymentCount": 19,
+              "merchantCount": 34
+            },
+            {
+              "large": "패션·뷰티",
+              "mid": "의복/의류",
+              "level": "한산한",
+              "paymentCount": 5,
+              "merchantCount": 190
+            },
+            {
+              "large": "패션·뷰티",
+              "mid": "패션/잡화",
+              "level": "보통",
+              "paymentCount": 10,
+              "merchantCount": 110
+            },
+            {
+              "large": "여가·오락",
+              "mid": "스포츠/문화/레저",
+              "level": "보통",
+              "paymentCount": 14,
+              "merchantCount": 73
+            },
+            {
+              "large": "의료",
+              "mid": "약국",
+              "level": "한산한",
+              "paymentCount": 5,
+              "merchantCount": 26
+            }
+          ]
+        },
+        "weather": {
+          "time": "2026-12-18 19:10",
+          "temp": 0.7,
+          "sensibleTemp": 0,
+          "precipitation": "-",
+          "precptType": "없음",
+          "message": "비 또는 눈 소식이 없어요."
+        },
+        "bikes": [
+          {
+            "name": "513. 뚝섬역 5번 출구 정류소 옆",
+            "id": "ST-111",
+            "available": 26,
+            "lat": 37.54630661,
+            "lng": 127.04980469
+          },
+          {
+            "name": "514. 성수사거리 버스정류장 앞",
+            "id": "ST-112",
+            "available": 34,
+            "lat": 37.54257965,
+            "lng": 127.06330872
+          },
+          {
+            "name": "587. 유니베라 앞",
+            "id": "ST-482",
+            "available": 6,
+            "lat": 37.54541779,
+            "lng": 127.05264282
+          },
+          {
+            "name": "3548.뚝섬역 6번출구",
+            "id": "ST-2330",
+            "available": 23,
+            "lat": 37.54695892,
+            "lng": 127.04766846
+          },
+          {
+            "name": "4377. 우영테크노센터 앞",
+            "id": "ST-3003",
+            "available": 27,
+            "lat": 37.54332352,
+            "lng": 127.05971527
+          },
+          {
+            "name": "4399. 더리브 세종타워 앞",
+            "id": "ST-3326",
+            "available": 2,
+            "lat": 37.54378128,
+            "lng": 127.0580368
+          },
+          {
+            "name": "4387. 성수역 1번출구 주변",
+            "id": "ST-3121",
+            "available": 11,
+            "lat": 37.54555893,
+            "lng": 127.05336761
+          },
+          {
+            "name": "4398. 유원지식산업센터 앞",
+            "id": "ST-3325",
+            "available": 2,
+            "lat": 37.54436493,
+            "lng": 127.05593109
+          }
+        ],
+        "events": [
+          {
+            "name": "[성동문화재단] 성수아뜰리에 연말기획전시 《겨울， 서로의 온기가 되는 풍경》",
+            "period": "2026-12-10~2026-12-31",
+            "place": "스탈릿 성수 3층 성수아뜰리에 (성수역 4번 출구 외부 연결통로)"
+          }
+        ]
+      },
+      "ttukseom": {
+        "areaName": "뚝섬역",
+        "areaCode": "POI025",
+        "population": {
+          "time": "2026-12-18 18:40",
+          "congestLevel": "여유",
+          "congestMsg": "사람이 몰려있을 가능성이 낮고 붐빔은 거의 느껴지지 않아요. 도보 이동이 자유로워요.",
+          "min": 9000,
+          "max": 9500,
+          "rate20s": 27.7,
+          "rate30s": 24.8,
+          "forecast": [
+            {
+              "time": "2026-12-18 20:00",
+              "level": "여유",
+              "min": 7500,
+              "max": 8000
+            },
+            {
+              "time": "2026-12-18 21:00",
+              "level": "여유",
+              "min": 7000,
+              "max": 7500
+            },
+            {
+              "time": "2026-12-18 22:00",
+              "level": "여유",
+              "min": 6000,
+              "max": 6500
+            },
+            {
+              "time": "2026-12-18 23:00",
+              "level": "여유",
+              "min": 5500,
+              "max": 6000
+            },
+            {
+              "time": "2026-12-19 00:00",
+              "level": "여유",
+              "min": 5000,
+              "max": 5500
+            },
+            {
+              "time": "2026-12-19 01:00",
+              "level": "여유",
+              "min": 4500,
+              "max": 5000
+            },
+            {
+              "time": "2026-12-19 02:00",
+              "level": "여유",
+              "min": 4000,
+              "max": 4500
+            },
+            {
+              "time": "2026-12-19 03:00",
+              "level": "여유",
+              "min": 3500,
+              "max": 4000
+            },
+            {
+              "time": "2026-12-19 04:00",
+              "level": "여유",
+              "min": 3500,
+              "max": 4000
+            },
+            {
+              "time": "2026-12-19 05:00",
+              "level": "여유",
+              "min": 3500,
+              "max": 4000
+            },
+            {
+              "time": "2026-12-19 06:00",
+              "level": "여유",
+              "min": 3500,
+              "max": 4000
+            },
+            {
+              "time": "2026-12-19 07:00",
+              "level": "여유",
+              "min": 4000,
+              "max": 4500
+            }
+          ]
+        },
+        "commercial": {
+          "time": "20261218 1850",
+          "level": "분주한",
+          "paymentCount": 51,
+          "paymentMin": 1900000,
+          "paymentMax": 2000000,
+          "categories": [
+            {
+              "large": "음식·음료",
+              "mid": "한식",
+              "level": "바쁜",
+              "paymentCount": 11,
+              "merchantCount": 145
+            },
+            {
+              "large": "음식·음료",
+              "mid": "일식/중식/양식",
+              "level": "한산한",
+              "paymentCount": 6,
+              "merchantCount": 120
+            },
+            {
+              "large": "음식·음료",
+              "mid": "제과/커피/패스트푸드",
+              "level": "분주한",
+              "paymentCount": 10,
+              "merchantCount": 69
+            },
+            {
+              "large": "음식·음료",
+              "mid": "기타요식",
+              "level": "분주한",
+              "paymentCount": 14,
+              "merchantCount": 188
+            },
+            {
+              "large": "유통",
+              "mid": "할인점/슈퍼마켓",
+              "level": "한산한",
+              "paymentCount": 4,
+              "merchantCount": 16
+            },
+            {
+              "large": "유통",
+              "mid": "편의점",
+              "level": "바쁜",
+              "paymentCount": 6,
+              "merchantCount": 21
+            }
+          ]
+        },
+        "weather": {
+          "time": "2026-12-18 19:10",
+          "temp": 0.7,
+          "sensibleTemp": 0,
+          "precipitation": "-",
+          "precptType": "없음",
+          "message": "비 또는 눈 소식이 없어요."
+        },
+        "bikes": [
+          {
+            "name": "3548.뚝섬역 6번출구",
+            "id": "ST-2330",
+            "available": 23,
             "lat": 37.54695892,
             "lng": 127.04766846
           }

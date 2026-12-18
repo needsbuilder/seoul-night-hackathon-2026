@@ -1,0 +1,95 @@
+{
+  "columns": [
+    [
+      { "brand": true, "href": "/" },
+      { "text": "골목 매니저 소개", "href": "#hero" },
+      { "text": "3분 시연 런처", "href": "/demo" },
+      { "text": "상인회장 화면", "href": "/chair" },
+      { "text": "사장님 QR 협상", "href": "/owner/store-5" },
+      { "text": "손님 2·3차 릴레이", "href": "/guest/store-1" },
+      { "text": "21시 관제 큰 화면", "href": "/stage" },
+      { "text": "다음 날 결산서", "href": "/settlement" }
+    ],
+    [
+      { "text": "역할별 활용", "heading": true },
+      { "text": "상인회 캠페인 기획", "href": "/chair" },
+      { "text": "사장님 조건 협상", "href": "/owner/store-5" },
+      { "text": "손님 2차·3차 이동", "href": "/guest/store-1" },
+      { "text": "21시 혼잡도 관제", "href": "/stage" },
+      { "text": "체류 누적 페이백", "href": "/guest/store-1" },
+      { "text": "상인회 순증 결산", "href": "/settlement" }
+    ],
+    [
+      { "text": "AI 플랫폼 역량", "heading": true },
+      {
+        "text": "수요 탐지 에이전트",
+        "href": "#use-cases",
+        "img": "https://assets.21st.dev/42nd/studio/ff99ca0b28de22afecedc96356aafee34765349c4766f4b4d05dc5fc1f5e7edf/assets/icon-2-1.svg"
+      },
+      {
+        "text": "조건 협상 에이전트",
+        "href": "/owner/store-5",
+        "img": "https://assets.21st.dev/42nd/studio/ff99ca0b28de22afecedc96356aafee34765349c4766f4b4d05dc5fc1f5e7edf/assets/icon-2-2.svg"
+      },
+      {
+        "text": "21시 타임점프",
+        "href": "/stage",
+        "img": "https://assets.21st.dev/42nd/studio/ff99ca0b28de22afecedc96356aafee34765349c4766f4b4d05dc5fc1f5e7edf/assets/asset-2.svg"
+      },
+      {
+        "text": "판단 근거 3줄 로그",
+        "href": "#control",
+        "img": "https://assets.21st.dev/42nd/studio/ff99ca0b28de22afecedc96356aafee34765349c4766f4b4d05dc5fc1f5e7edf/assets/asset-1.svg"
+      },
+      {
+        "text": "열린데이터 서버 연동",
+        "href": "#trust",
+        "img": "https://assets.21st.dev/42nd/studio/ff99ca0b28de22afecedc96356aafee34765349c4766f4b4d05dc5fc1f5e7edf/assets/icon-2-6.svg"
+      },
+      {
+        "text": "순증 결산 대시보드",
+        "href": "/settlement",
+        "img": "https://assets.21st.dev/42nd/studio/ff99ca0b28de22afecedc96356aafee34765349c4766f4b4d05dc5fc1f5e7edf/assets/icon-2-8.svg"
+      }
+    ],
+    [
+      { "text": "라이브 MVP 화면", "heading": true },
+      {
+        "text": "관제 화면 지도",
+        "href": "/stage",
+        "img": "https://assets.21st.dev/42nd/studio/ff99ca0b28de22afecedc96356aafee34765349c4766f4b4d05dc5fc1f5e7edf/assets/asset-3.svg"
+      },
+      {
+        "text": "사장님 QR 채팅",
+        "href": "/owner/store-5",
+        "img": "https://assets.21st.dev/42nd/studio/ff99ca0b28de22afecedc96356aafee34765349c4766f4b4d05dc5fc1f5e7edf/assets/asset-4.svg"
+      },
+      {
+        "text": "손님 QR 릴레이",
+        "href": "/guest/store-1",
+        "img": "https://assets.21st.dev/42nd/studio/ff99ca0b28de22afecedc96356aafee34765349c4766f4b4d05dc5fc1f5e7edf/assets/asset-5.svg"
+      },
+      { "text": "시연 지원 도구", "heading": true },
+      { "text": "3분 시연 순서", "href": "/demo" },
+      { "text": "다음 날 결산서", "href": "/settlement" }
+    ],
+    [
+      { "text": "서울 열린데이터", "heading": true },
+      { "text": "생활인구 250m (OA-23016)", "href": "#trust" },
+      { "text": "실시간 도시데이터 (성수·뚝섬)", "href": "/stage" },
+      { "text": "상권분석 추정매출", "href": "/chair" },
+      { "text": "서울 따릉이 대여소", "href": "/guest/store-1" },
+      { "text": "지하철 막차 시간", "href": "/guest/store-1" },
+      { "text": "금요일 밤 스냅샷 재생", "href": "/stage" }
+    ],
+    [
+      { "text": "해커톤 정보", "heading": true },
+      { "text": "주제 01 골목 연결", "href": "#trust" },
+      { "text": "성수카페거리 실증", "href": "#outcomes" },
+      { "text": "오케스트레이션", "href": "#workflow" },
+      { "text": "투명한 통제권", "href": "#control" },
+      { "text": "팀 needslab", "href": "/demo" }
+    ]
+  ],
+  "globe": "https://assets.21st.dev/42nd/studio/ff99ca0b28de22afecedc96356aafee34765349c4766f4b4d05dc5fc1f5e7edf/assets/globe.svg"
+}

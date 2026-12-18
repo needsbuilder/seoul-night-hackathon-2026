@@ -1,60 +1,50 @@
 @import "tailwindcss";
 
-@font-face {
-  font-family: Reckless;
-  src: url("https://assets.21st.dev/42nd/studio/db0135da660c418e170b50bbb52e355c33dfd4d2b6e74a8ed50ee702d533f417/assets/reckless.woff2")
-    format("woff2");
-  font-weight: 500;
-  font-display: swap;
-}
-
 /*
-  Unified Alley Manager design tokens (Sketch editorial aesthetic).
-  #f5f5f5 cool stone canvas, floating #ffffff rounded-[20px] cards with soft 3-layer shadows,
-  serif display headings (Reckless + Noto Serif KR), glossy #151515 dark action buttons,
-  warm sand-rose badges, subtle #555dff cobalt focus/status accent, and obsidian #121215 /stage mode.
+  Unified Alley Manager design tokens (matching the 13-section landing aesthetic).
+  Pure white canvas, #f3f4f5 soft rounded bento surfaces, #6161ff vibrant indigo primary,
+  vivid semantic status colors (#00ca72 ok, #fdab3d warn, #e2445c bad), and sleek obsidian night mode.
 */
 @theme static {
-  --font-sans: "Inter", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+  --font-sans: "Poppins", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Noto Sans KR", sans-serif;
-  --font-display: "Reckless", "Noto Serif KR", Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Light surfaces */
-  --color-paper: #f5f5f5;
+  --color-paper: #ffffff;
   --color-surface: #ffffff;
-  --color-sunken: #ecebea;
-  --color-ink: #212123;
-  --color-ink-2: #4b4b52;
-  --color-ink-3: #71717a;
-  --color-line: #e4e4e7;
-  --color-line-strong: #d4d4d8;
+  --color-sunken: #f3f4f5;
+  --color-ink: #111318;
+  --color-ink-2: #474a58;
+  --color-ink-3: #676879;
+  --color-line: #e6e8f0;
+  --color-line-strong: #cfd3e2;
 
   /* Brand & semantic accents */
-  --color-accent: #555dff;
-  --color-accent-hover: #444ce6;
-  --color-accent-soft: #eef0ff;
-  --color-accent-pill: #dfe2ff;
-  --color-accent-bright: #8288ff;
+  --color-accent: #6161ff;
+  --color-accent-hover: #5151d5;
+  --color-accent-soft: #eeedff;
+  --color-accent-pill: #d9d7ff;
+  --color-accent-bright: #7c7cff;
 
-  --color-ok: #159960;
-  --color-ok-soft: #e6f6ee;
-  --color-warn: #d98218;
-  --color-warn-soft: #fcf1df;
+  --color-ok: #00ca72;
+  --color-ok-soft: #e5f9f0;
+  --color-warn: #fdab3d;
+  --color-warn-soft: #fff5e5;
 
-  /* Dark obsidian surfaces for /stage */
-  --color-night: #121215;
-  --color-night-2: #191a1f;
-  --color-night-3: #24252d;
-  --color-night-line: #2e303b;
+  /* Dark AI console surfaces for /stage */
+  --color-night: #121318;
+  --color-night-2: #1b1c22;
+  --color-night-3: #252731;
+  --color-night-line: #2f3240;
   --color-night-ink: #f4f5f8;
-  --color-night-ink-2: #a8aab8;
-  --color-night-ink-3: #787b8c;
+  --color-night-ink-2: #a9adbe;
+  --color-night-ink-3: #74798c;
 
   /* Alert / full / rejected */
-  --color-bad: #d9384e;
-  --color-bad-soft: #fdecee;
-  --color-bad-bright: #ff6e82;
+  --color-bad: #e2445c;
+  --color-bad-soft: #fdecef;
+  --color-bad-bright: #ff6b81;
 
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
@@ -81,87 +71,6 @@ body {
   outline-offset: 2px;
 }
 
-.font-display {
-  font-family: var(--font-display);
-}
-
-/* Sketch editorial surfaces & controls */
-.sketch-card {
-  background: #ffffff;
-  border-radius: 20px;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.07), 0 4px 10px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.08);
-}
-
-.sketch-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border-radius: 9999px;
-  padding: 6px 12px;
-  font-size: 12px;
-  line-height: 14px;
-  font-weight: 600;
-  color: rgba(21, 21, 21, 0.72);
-  background: linear-gradient(191deg, #f7e5c6, #efd3d7);
-}
-
-.sketch-btn-dark {
-  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0.15) 100%),
-    #151515;
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), inset 0 1px 4px rgba(255, 255, 255, 0.45),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.9), 0 1px 4px rgba(0, 0, 0, 0.2);
-}
-
-.sketch-btn-dark:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.06), inset 0 1px 4px rgba(255, 255, 255, 0.5),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.9), 0 3px 10px rgba(0, 0, 0, 0.22);
-}
-
-.sketch-btn-dark:active:not(:disabled) {
-  transform: translateY(0);
-}
-
-.sketch-rainbow-edge {
-  position: relative;
-  overflow: hidden;
-}
-
-.sketch-rainbow-edge::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 10px;
-  background-image: linear-gradient(
-    90deg,
-    #fcc1c1 0%,
-    #efd3e0 17%,
-    #ddc8f5 33%,
-    #c8cff9 50%,
-    #b6ecb7 67%,
-    #f9dda5 83%,
-    #ffc399 100%
-  );
-  background-size: 200% 200%;
-}
-
-/* Signature soft pastel rim used on AI decision highlights */
-.ai-iridescent-card {
-  border: 1.5px solid transparent;
-  background-image: linear-gradient(#191a1f, #191a1f), linear-gradient(120deg, #fc7a9b, #b47eee, #f7bd2f);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-}
-
-.ai-iridescent-card-light {
-  border: 1.5px solid transparent;
-  background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(120deg, #fc7a9b, #b47eee, #f7bd2f);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-}
-
 .thin-scroll::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -178,6 +87,21 @@ body {
 .kakao-night-map img[src*="daumcdn.net"],
 .kakao-night-map img[src*="kakaocdn.net"] {
   filter: invert(91%) hue-rotate(192deg) brightness(86%) contrast(95%) saturate(60%);
+}
+
+/* Signature iridescent border used on AI decision highlights */
+.ai-iridescent-card {
+  border: 1.5px solid transparent;
+  background-image: linear-gradient(#1b1c22, #1b1c22), linear-gradient(120deg, #6161ff, #fe81e4, #00ca72);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.ai-iridescent-card-light {
+  border: 1.5px solid transparent;
+  background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(120deg, #6161ff, #fe81e4, #00ca72);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
 }
 
 @keyframes fade-in {

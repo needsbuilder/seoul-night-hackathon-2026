@@ -2,7 +2,7 @@
 
 /*!
  * Adapted from Halaska UI SegmentedControl (MIT License, https://ui.halaska.com),
- * styled as macOS / Sketch-native segmented trays.
+ * styled as floating pill tabs matching the landing workspace controls.
  */
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
@@ -70,8 +70,8 @@ export function SegmentedControl<T extends string>({
       aria-label={ariaLabel}
       onKeyDown={handleKeyDown}
       className={cn(
-        "relative flex items-center rounded-xl p-1",
-        night ? "border border-night-line bg-night-2" : "border border-black/8 bg-black/[0.05]",
+        "relative flex items-center rounded-full p-1",
+        night ? "border border-night-line bg-night-2" : "border border-line bg-sunken",
         fullWidth ? "w-full" : "w-fit",
         className
       )}
@@ -80,10 +80,8 @@ export function SegmentedControl<T extends string>({
         <span
           aria-hidden="true"
           className={cn(
-            "absolute top-1 bottom-1 rounded-lg",
-            night
-              ? "bg-night-3 shadow-xs ring-1 ring-white/10"
-              : "bg-white shadow-[0_1px_3px_rgba(0,0,0,0.12),0_0_1px_rgba(0,0,0,0.06)]"
+            "absolute top-1 bottom-1 rounded-full",
+            night ? "bg-accent shadow-sm" : "bg-accent-pill"
           )}
           style={{
             left: thumb.left,
@@ -106,11 +104,11 @@ export function SegmentedControl<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={cn(
-              "relative z-10 rounded-lg whitespace-nowrap transition-colors",
+              "relative z-10 rounded-full whitespace-nowrap transition-colors",
               size === "sm" ? "px-3 py-1 text-xs" : "px-4 py-1.5 text-sm",
               fullWidth && "flex-1",
               active
-                ? cn("font-semibold", night ? "text-white" : "text-[#151515]")
+                ? cn("font-semibold", night ? "text-white" : "text-ink")
                 : night
                   ? "text-night-ink-2 hover:text-night-ink"
                   : "text-ink-3 hover:text-ink"

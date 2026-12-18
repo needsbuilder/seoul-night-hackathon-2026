@@ -1,0 +1,31 @@
+@font-face{font-family:Poppins;src:url('https://assets.21st.dev/42nd/studio/a70fe20dd0599c8d1e571c67bad8cd547e1f129e90df27b961d369fa6c0590b5/assets/Poppins-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@keyframes customer-logos-logo-scroll{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--distance)))}}
+
+.customer-logos-root{isolation:isolate}
+:where(.customer-logos-root) :where(ol,ul){list-style:revert;margin:revert;padding:revert}
+
+@scope (.customer-logos-root) {
+  *{box-sizing:border-box}
+  :scope{display:block;margin:0;background:#fff;color:#000;font-family:Poppins,"Pretendard Variable","Pretendard",Arial,sans-serif;word-break:keep-all}
+  .customer-logos{padding:56px 40px 64px}
+  .logos-container{width:100%;max-width:1280px;margin:0 auto}
+  .logos-wrapper{position:relative}
+  #customer-heading{margin:0 0 42px;text-align:center;font-size:18px;font-weight:400;line-height:1.4;color:#222}
+  .logos-marquee{position:relative;overflow:hidden}
+  .logos-track{display:flex;width:max-content;gap:0;animation:customer-logos-logo-scroll var(--duration) linear infinite;will-change:transform}
+  .logos-content{display:flex;flex-shrink:0;gap:64px;padding-right:64px;height:48px;align-items:center}
+  .logo{flex-shrink:0;height:48px;display:inline-flex;align-items:center;gap:10px;color:#111;opacity:.82;user-select:none}
+  .logo-mark{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;color:#111;flex-shrink:0}
+  .logo-text{display:flex;flex-direction:column;line-height:1.15}
+  .logo-title{font-size:17px;font-weight:700;letter-spacing:-0.03em;color:#111;white-space:nowrap}
+  .logo-sub{font-size:10px;font-weight:500;letter-spacing:0.06em;color:#676879;text-transform:uppercase;white-space:nowrap}
+  .logos-marquee:hover .logos-track{animation-play-state:paused}
+  .logos-fade{position:absolute;inset:0 auto 0 0;width:64px;background:linear-gradient(90deg,#fff,rgba(255,255,255,0));pointer-events:none}
+  .logos-fade.right{left:auto;right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
+  @media(max-width:767px){
+    .customer-logos{padding:44px 24px}
+    .logos-content{gap:44px;padding-right:44px}
+    #customer-heading{font-size:15.5px;margin-bottom:32px}
+    .logos-fade{width:40px}
+  }
+}

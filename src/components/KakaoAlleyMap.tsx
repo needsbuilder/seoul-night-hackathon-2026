@@ -131,16 +131,16 @@ export function KakaoAlleyMap({
 
     const maps = window.kakao.maps;
     const c = {
-      accent: token("--color-accent", "#555dff"),
-      accentBright: token("--color-accent-bright", "#8288ff"),
-      ok: token("--color-ok", "#159960"),
-      night: token("--color-night", "#121215"),
-      night2: token("--color-night-2", "#191a1f"),
-      line: token("--color-night-line", "#2e303b"),
+      accent: token("--color-accent", "#6161ff"),
+      accentBright: token("--color-accent-bright", "#7c7cff"),
+      ok: token("--color-ok", "#00ca72"),
+      night: token("--color-night", "#121318"),
+      night2: token("--color-night-2", "#1b1c22"),
+      line: token("--color-night-line", "#2f3240"),
       ink: token("--color-night-ink", "#f4f5f8"),
-      ink2: token("--color-night-ink-2", "#a8aab8"),
-      ink3: token("--color-night-ink-3", "#787b8c"),
-      bad: token("--color-bad-bright", "#ff6e82"),
+      ink2: token("--color-night-ink-2", "#a9adbe"),
+      ink3: token("--color-night-ink-3", "#74798c"),
+      bad: token("--color-bad-bright", "#ff6b81"),
     };
     const byId = new Map(stores.map((s) => [s.id, s]));
     const done = trips.filter((t) => (t.stage === "redeemed_2nd" || t.stage === "redeemed_3rd") && t.toStoreId);
