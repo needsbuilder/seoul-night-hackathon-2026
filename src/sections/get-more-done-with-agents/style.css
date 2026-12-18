@@ -35,11 +35,6 @@
   .artwork{width:65%;padding:24px;background:#f3f4f5;border-radius:12px;overflow:hidden}
   .board-window{aspect-ratio:2075/1184;background:#fff;border-radius:10px;box-shadow:0 20px 40px #0000001a;display:flex;overflow:hidden;position:relative;border:1px solid #eceef4}
   .board-rail{width:44px;background:#fafbfe;border-right:1px solid #eceef4;display:flex;flex-direction:column;align-items:center;padding:14px 0;gap:14px;flex-shrink:0}
-  .rail-bars{display:flex;align-items:flex-end;gap:2px;height:14px}
-  .rail-bars b{display:block;width:4px;border-radius:99px}
-  .rail-bars b:nth-child(1){height:12px;background:#ff2673;transform:rotate(20deg)}
-  .rail-bars b:nth-child(2){height:12px;background:#ffcb00;transform:rotate(20deg)}
-  .rail-bars b:nth-child(3){height:4px;background:#00ca72}
   .rail-dot{width:18px;height:18px;border-radius:5px;background:#edeff6}
   .rail-dot.active{background:#e1e0ff}
   .board-main{flex:1;min-width:0;padding:18px 20px;display:flex;flex-direction:column;position:relative}

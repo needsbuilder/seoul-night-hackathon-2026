@@ -2,9 +2,7 @@
 
 /*!
  * Adapted from Halaska UI SegmentedControl (MIT License, https://ui.halaska.com),
- * retrieved via 21st.dev (halaska-studio/segmented-control).
- * Structure and behavior kept (sliding thumb, radiogroup, arrow-key navigation);
- * colors, radius and type replaced with this project's tokens.
+ * styled as floating pill tabs matching the landing workspace controls.
  */
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
@@ -72,8 +70,8 @@ export function SegmentedControl<T extends string>({
       aria-label={ariaLabel}
       onKeyDown={handleKeyDown}
       className={cn(
-        "relative flex items-center rounded-lg p-0.5",
-        night ? "bg-night-3" : "bg-sunken",
+        "relative flex items-center rounded-full p-1",
+        night ? "border border-night-line bg-night-2" : "border border-line bg-sunken",
         fullWidth ? "w-full" : "w-fit",
         className
       )}
@@ -81,7 +79,10 @@ export function SegmentedControl<T extends string>({
       {thumb && (
         <span
           aria-hidden="true"
-          className={cn("absolute top-0.5 bottom-0.5 rounded-md shadow-sm", night ? "bg-night-ink" : "bg-surface")}
+          className={cn(
+            "absolute top-1 bottom-1 rounded-full",
+            night ? "bg-accent shadow-sm" : "bg-accent-pill"
+          )}
           style={{
             left: thumb.left,
             width: thumb.width,
@@ -103,14 +104,14 @@ export function SegmentedControl<T extends string>({
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={cn(
-              "relative z-10 rounded-md whitespace-nowrap transition-colors",
-              size === "sm" ? "px-2.5 py-1 text-xs" : "px-3.5 py-1.5 text-sm",
+              "relative z-10 rounded-full whitespace-nowrap transition-colors",
+              size === "sm" ? "px-3 py-1 text-xs" : "px-4 py-1.5 text-sm",
               fullWidth && "flex-1",
               active
-                ? cn("font-semibold", night ? "text-night" : "text-ink")
+                ? cn("font-semibold", night ? "text-white" : "text-ink")
                 : night
                   ? "text-night-ink-2 hover:text-night-ink"
-                  : "text-ink-3 hover:text-ink-2"
+                  : "text-ink-3 hover:text-ink"
             )}
           >
             {option.label}

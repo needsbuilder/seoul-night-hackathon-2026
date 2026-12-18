@@ -23,7 +23,7 @@ export function QrCodeBox({
   useEffect(() => {
     const url = `${window.location.origin}${path}`;
     setFullUrl(url);
-    QRCode.toDataURL(url, { width: size * 2, margin: 1, color: { dark: "#17191d", light: "#ffffff" } })
+    QRCode.toDataURL(url, { width: size * 2, margin: 1, color: { dark: "#111318", light: "#ffffff" } })
       .then(setDataUrl)
       .catch(() => {});
   }, [path, size]);
@@ -31,11 +31,13 @@ export function QrCodeBox({
   return (
     <div
       className={cn(
-        "flex flex-col items-center rounded-xl border p-4 text-center",
-        dark ? "border-night-line bg-night-2" : "border-line bg-surface"
+        "flex flex-col items-center rounded-2xl border p-4 text-center transition-shadow",
+        dark
+          ? "border-night-line bg-night-3/70"
+          : "border-line bg-white shadow-[0_8px_24px_rgba(17,24,39,0.06)]"
       )}
     >
-      <div className="rounded-lg bg-surface p-2">
+      <div className="rounded-xl bg-white p-2.5 shadow-xs">
         {dataUrl ? (
           <img src={dataUrl} alt={`${label} QR 코드`} width={size} height={size} className="block" />
         ) : (
@@ -47,8 +49,10 @@ export function QrCodeBox({
       <a
         href={fullUrl}
         className={cn(
-          "mt-2 max-w-full truncate font-mono text-2xs underline-offset-2 hover:underline",
-          dark ? "text-night-ink-3" : "text-ink-3"
+          "mt-2 max-w-full truncate rounded-full px-2.5 py-0.5 font-mono text-2xs transition-colors",
+          dark
+            ? "bg-night-2 text-accent-bright hover:underline"
+            : "bg-accent-soft text-accent hover:underline"
         )}
       >
         {path}

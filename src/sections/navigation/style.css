@@ -15,12 +15,7 @@
   button:focus-visible,a:focus-visible{outline:2px solid #6161ff;outline-offset:3px}
   .navigation{height:72px;background:#fff;position:relative;z-index:20;padding:0 40px}
   .desktop-nav{height:100%;display:flex;align-items:center}
-  .logo{display:flex;align-items:center;gap:9px;width:168px;flex:none;color:#111}
-  .brand-bars{display:inline-flex;align-items:flex-end;gap:3px;height:22px;padding-bottom:2px}
-  .brand-bars i{display:block;width:6px;border-radius:999px}
-  .brand-bars i:nth-child(1){height:18px;background:#ff2673;transform:rotate(24deg)}
-  .brand-bars i:nth-child(2){height:18px;background:#ffcb00;transform:rotate(24deg)}
-  .brand-bars i:nth-child(3){height:7px;width:7px;background:#00ca72;border-radius:50%}
+  .logo{display:flex;align-items:center;gap:10px;width:168px;flex:none;color:#111}
   .brand-wordmark{font-size:18px;font-weight:700;letter-spacing:-0.03em;line-height:1;color:#111;white-space:nowrap}
   .brand-wordmark span{font-weight:400;font-size:12px;color:#676879;margin-left:3px;letter-spacing:0}
   .main-links{display:flex;align-items:center;margin-left:16px}
@@ -122,10 +117,6 @@
     .mobile-quick-links a{flex:1;height:48px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:500;border:1px solid #6161ff;color:#6161ff}
     .mobile-quick-links a.primary{background:#6161ff;color:#fff}
     .home-link{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;margin-top:18px;color:#333}
-    .mini-logo{display:flex;gap:3px;align-items:center}
-    .mini-logo i{display:block;background:#ff2673;width:5px;height:14px;transform:rotate(30deg);border-radius:4px}
-    .mini-logo i:nth-child(2){background:#ffcb00}
-    .mini-logo i:nth-child(3){background:#00ca72;height:5px;transform:none}
     .back{padding:0;background:transparent;border:0;font-size:26px;line-height:32px;width:28px}
     .mobile-heading{position:absolute;left:70px;right:70px;text-align:center;font-size:18px;font-weight:500}
     .mobile-heading+.hamburger{margin-left:auto}

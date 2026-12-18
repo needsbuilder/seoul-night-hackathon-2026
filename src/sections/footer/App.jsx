@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { AlleyMark } from '@/components/AlleyLogo';
 import content from './content.json';
 
 export default function App() {
@@ -17,11 +18,7 @@ export default function App() {
                   </h2>
                 ) : item.brand ? (
                   <a key={j} className="brand" href="/" aria-label="골목 매니저 홈으로 이동">
-                    <span className="brand-bars" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
+                    <AlleyMark size={26} />
                     <span className="brand-name">골목 매니저</span>
                   </a>
                 ) : (

@@ -1,42 +1,50 @@
 @import "tailwindcss";
 
 /*
-  Design tokens. Every color and the one extra type step live here,
-  so pages use names (bg-paper, text-ink-2, border-line) instead of hex values.
-  One accent color only. Hierarchy comes from size, weight, spacing and 1px lines.
+  Unified Alley Manager design tokens (matching the 13-section landing aesthetic).
+  Pure white canvas, #f3f4f5 soft rounded bento surfaces, #6161ff vibrant indigo primary,
+  vivid semantic status colors (#00ca72 ok, #fdab3d warn, #e2445c bad), and sleek obsidian night mode.
 */
 @theme static {
-  --font-sans: "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+  --font-sans: "Poppins", "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
     "Noto Sans KR", sans-serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
   /* Light surfaces */
-  --color-paper: #f6f5f2;
+  --color-paper: #ffffff;
   --color-surface: #ffffff;
-  --color-sunken: #eeede8;
-  --color-ink: #17191d;
-  --color-ink-2: #4a4f58;
-  --color-ink-3: #80858e;
-  --color-line: #e2e0da;
-  --color-line-strong: #c8c5bd;
+  --color-sunken: #f3f4f5;
+  --color-ink: #111318;
+  --color-ink-2: #474a58;
+  --color-ink-3: #676879;
+  --color-line: #e6e8f0;
+  --color-line-strong: #cfd3e2;
 
-  /* Single accent (lantern amber) */
-  --color-accent: #a85805;
-  --color-accent-soft: #f7eedf;
-  --color-accent-bright: #f2a43a;
+  /* Brand & semantic accents */
+  --color-accent: #6161ff;
+  --color-accent-hover: #5151d5;
+  --color-accent-soft: #eeedff;
+  --color-accent-pill: #d9d7ff;
+  --color-accent-bright: #7c7cff;
 
-  /* Night surfaces for the big screen */
-  --color-night: #0e1013;
-  --color-night-2: #15181d;
-  --color-night-3: #1e2228;
-  --color-night-line: #2a2f37;
-  --color-night-ink: #eceef1;
-  --color-night-ink-2: #a6acb6;
-  --color-night-ink-3: #6c727c;
+  --color-ok: #00ca72;
+  --color-ok-soft: #e5f9f0;
+  --color-warn: #fdab3d;
+  --color-warn-soft: #fff5e5;
 
-  /* Functional only (full / rejected) */
-  --color-bad: #b9433b;
-  --color-bad-bright: #ef6b61;
+  /* Dark AI console surfaces for /stage */
+  --color-night: #121318;
+  --color-night-2: #1b1c22;
+  --color-night-3: #252731;
+  --color-night-line: #2f3240;
+  --color-night-ink: #f4f5f8;
+  --color-night-ink-2: #a9adbe;
+  --color-night-ink-3: #74798c;
+
+  /* Alert / full / rejected */
+  --color-bad: #e2445c;
+  --color-bad-soft: #fdecef;
+  --color-bad-bright: #ff6b81;
 
   --text-2xs: 0.6875rem;
   --text-2xs--line-height: 1rem;
@@ -78,7 +86,22 @@ body {
 /* Night filter applied only to KakaoMap raster tiles; HTML markers stay crisp */
 .kakao-night-map img[src*="daumcdn.net"],
 .kakao-night-map img[src*="kakaocdn.net"] {
-  filter: invert(91%) hue-rotate(192deg) brightness(88%) contrast(94%) saturate(55%);
+  filter: invert(91%) hue-rotate(192deg) brightness(86%) contrast(95%) saturate(60%);
+}
+
+/* Signature iridescent border used on AI decision highlights */
+.ai-iridescent-card {
+  border: 1.5px solid transparent;
+  background-image: linear-gradient(#1b1c22, #1b1c22), linear-gradient(120deg, #6161ff, #fe81e4, #00ca72);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+}
+
+.ai-iridescent-card-light {
+  border: 1.5px solid transparent;
+  background-image: linear-gradient(#ffffff, #ffffff), linear-gradient(120deg, #6161ff, #fe81e4, #00ca72);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
 }
 
 @keyframes fade-in {

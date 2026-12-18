@@ -1,17 +1,41 @@
 import { cn } from "@/lib/cn";
 import type { StoreStatus } from "@/lib/types";
 
-/** Dot + label status, modeled on 21st.dev "Status Dot" (edwinvakayil/status-dot). */
-const META: Record<StoreStatus, { label: string; light: string; night: string; strike?: boolean }> = {
-  accepted: { label: "추천 중", light: "bg-accent", night: "bg-accent-bright" },
+const META: Record<
+  StoreStatus,
+  { label: string; lightPill: string; nightPill: string; dot: string; strike?: boolean }
+> = {
+  accepted: {
+    label: "추천 중",
+    lightPill: "bg-[#00ca72] text-white",
+    nightPill: "bg-[#00ca72]/20 text-[#3ae89a] border border-[#00ca72]/40",
+    dot: "bg-[#00ca72]",
+  },
   negotiating: {
     label: "협상 중",
-    light: "border border-accent bg-transparent",
-    night: "border border-accent-bright bg-transparent",
+    lightPill: "bg-[#6161ff] text-white",
+    nightPill: "bg-[#6161ff]/25 text-[#b3b3ff] border border-[#6161ff]/45",
+    dot: "bg-[#6161ff]",
   },
-  standby: { label: "대기", light: "bg-line-strong", night: "bg-night-ink-3" },
-  full: { label: "만석", light: "bg-bad", night: "bg-bad-bright" },
-  rejected: { label: "거절", light: "bg-ink-3", night: "bg-night-ink-3", strike: true },
+  standby: {
+    label: "대기",
+    lightPill: "bg-[#fdab3d] text-white",
+    nightPill: "bg-[#fdab3d]/20 text-[#ffc978] border border-[#fdab3d]/40",
+    dot: "bg-[#fdab3d]",
+  },
+  full: {
+    label: "만석",
+    lightPill: "bg-[#e2445c] text-white",
+    nightPill: "bg-[#e2445c]/25 text-[#ff8799] border border-[#e2445c]/45",
+    dot: "bg-[#e2445c]",
+  },
+  rejected: {
+    label: "거절",
+    lightPill: "bg-[#e6e8f0] text-[#676879]",
+    nightPill: "bg-night-3 text-night-ink-3 border border-night-line",
+    dot: "bg-[#8c90a0]",
+    strike: true,
+  },
 };
 
 export function statusLabel(status: StoreStatus): string {
@@ -34,13 +58,12 @@ export function StatusDot({
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 text-xs whitespace-nowrap",
-        night ? "text-night-ink-2" : "text-ink-2",
+        "inline-flex items-center justify-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium whitespace-nowrap",
+        night ? meta.nightPill : meta.lightPill,
         meta.strike && "line-through",
         className
       )}
     >
-      <span className={cn("size-1.5 shrink-0 rounded-full", night ? meta.night : meta.light)} aria-hidden="true" />
       {label ?? meta.label}
     </span>
   );
@@ -48,15 +71,17 @@ export function StatusDot({
 
 export function LiveDot({ tone = "light", label }: { tone?: "light" | "night"; label: string }) {
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-xs", tone === "night" ? "text-night-ink-2" : "text-ink-2")}>
-      <span className="relative flex size-1.5">
-        <span
-          className={cn(
-            "absolute inset-0 animate-ping rounded-full opacity-60 motion-reduce:hidden",
-            tone === "night" ? "bg-accent-bright" : "bg-accent"
-          )}
-        />
-        <span className={cn("relative size-1.5 rounded-full", tone === "night" ? "bg-accent-bright" : "bg-accent")} />
+    <span
+      className={cn(
+        "inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-medium",
+        tone === "night"
+          ? "bg-night-3 text-night-ink-2"
+          : "bg-ok-soft text-[#00854d]"
+      )}
+    >
+      <span className="relative flex size-2">
+        <span className="absolute inset-0 animate-ping rounded-full bg-ok opacity-65 motion-reduce:hidden" />
+        <span className="relative size-2 rounded-full bg-ok" />
       </span>
       {label}
     </span>

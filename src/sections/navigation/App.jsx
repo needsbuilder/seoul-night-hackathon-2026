@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
+import { AlleyMark } from '@/components/AlleyLogo';
 import assets from './menu-assets.json';
 
 const labels = ['AI 플랫폼', '시연 화면', '데이터·자료'];
@@ -110,11 +111,7 @@ const Arrow = () => (
 function BrandLogo() {
   return (
     <a className="logo" href="/" aria-label="골목 매니저 홈으로 이동">
-      <span className="brand-bars" aria-hidden="true">
-        <i />
-        <i />
-        <i />
-      </span>
+      <AlleyMark size={28} />
       <span className="brand-wordmark">
         골목 매니저<span>needslab</span>
       </span>
@@ -416,11 +413,7 @@ export default function App() {
                 </a>
               </div>
               <a className="home-link" href="/demo" onClick={closeAll}>
-                <span className="mini-logo">
-                  <i />
-                  <i />
-                  <i />
-                </span>
+                <AlleyMark size={18} />
                 QR로 휴대폰 체험하기 <Arrow />
               </a>
             </>

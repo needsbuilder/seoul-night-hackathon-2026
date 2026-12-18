@@ -1,6 +1,7 @@
 "use client";
 
 import React from 'react';
+import { AlleyMark } from '@/components/AlleyLogo';
 
 const logos = {
   gemini: 'https://assets.21st.dev/42nd/studio/9927ce56a4089e04d04fb6fdf3f39d89f61df10021c85d7cbfbaf6ddf04ecc4e/assets/gemini-logo.svg',
@@ -17,9 +18,7 @@ const reverse = ['plus', 'gemini', 'copilot', 'perplexity', 'chatgpt', 'claude']
 function BrandOrb() {
   return (
     <span className="brand-orb" aria-hidden="true">
-      <i />
-      <i />
-      <i />
+      <AlleyMark size={30} />
     </span>
   );
 }

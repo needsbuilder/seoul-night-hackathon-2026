@@ -1,9 +1,3 @@
-/*
- * Adapted from "Activity Timeline" (olewandowski1/timeline-3, imported from 7ovr.com),
- * retrieved via 21st.dev. Structure kept (day separators, vertical rail, icon marker,
- * text + timestamp row); avatars dropped, colors and type replaced with project tokens.
- */
-
 import type { ComponentType, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -42,7 +36,14 @@ export function ActivityTimeline({
         <div key={group.label} className="flex flex-col gap-4">
           <div className="flex items-center gap-3" role="separator" aria-label={group.label}>
             <span className={cn("h-px flex-1", night ? "bg-night-line" : "bg-line")} />
-            <span className={cn("text-xs", night ? "text-night-ink-3" : "text-ink-3")}>{group.label}</span>
+            <span
+              className={cn(
+                "rounded-full px-2.5 py-0.5 text-xs font-medium",
+                night ? "bg-night-3 text-night-ink-2" : "bg-sunken text-ink-3"
+              )}
+            >
+              {group.label}
+            </span>
             <span className={cn("h-px flex-1", night ? "bg-night-line" : "bg-line")} />
           </div>
 
@@ -54,26 +55,26 @@ export function ActivityTimeline({
             {group.items.map((item) => {
               const Icon = item.icon;
               return (
-                <li key={item.id} className="relative flex items-start gap-3">
+                <li key={item.id} className="relative flex items-start gap-3.5">
                   <span
                     className={cn(
                       "relative z-10 flex size-8 shrink-0 items-center justify-center rounded-full border",
                       night
                         ? item.emphasis
-                          ? "border-accent-bright bg-night text-accent-bright"
+                          ? "border-accent bg-accent/20 text-accent-bright"
                           : "border-night-line bg-night-2 text-night-ink-2"
                         : item.emphasis
-                          ? "border-accent bg-surface text-accent"
-                          : "border-line bg-surface text-ink-2"
+                          ? "border-accent bg-accent-soft text-accent"
+                          : "border-line bg-white text-ink-2"
                     )}
                   >
                     <Icon className="size-3.5" aria-hidden="true" />
                   </span>
 
-                  <div className="min-w-0 flex-1 pt-1.5">
+                  <div className="min-w-0 flex-1 pt-1">
                     <div className="flex items-baseline justify-between gap-3">
                       <p className={cn("text-sm", night ? "text-night-ink-2" : "text-ink-2")}>
-                        <span className={cn("font-medium", night ? "text-night-ink" : "text-ink")}>{item.title}</span>
+                        <span className={cn("font-semibold", night ? "text-night-ink" : "text-ink")}>{item.title}</span>
                         {item.meta && <> {item.meta}</>}
                       </p>
                       <span className={cn("shrink-0 text-xs tabular-nums", night ? "text-night-ink-3" : "text-ink-3")}>
@@ -86,7 +87,9 @@ export function ActivityTimeline({
                       </p>
                     )}
                     {item.footnote && (
-                      <p className={cn("mt-1.5 text-xs", night ? "text-accent-bright" : "text-accent")}>{item.footnote}</p>
+                      <p className={cn("mt-1.5 text-xs font-medium", night ? "text-accent-bright" : "text-accent")}>
+                        {item.footnote}
+                      </p>
                     )}
                   </div>
                 </li>

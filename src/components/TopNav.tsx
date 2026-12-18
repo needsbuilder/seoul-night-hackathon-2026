@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { RotateCcw } from "lucide-react";
+import { ArrowRight, RotateCcw } from "lucide-react";
 import { useState } from "react";
+import { AlleyMark } from "@/components/AlleyLogo";
 import { cn } from "@/lib/cn";
 
 const LINKS = [
@@ -40,14 +41,24 @@ export function TopNav({ dark = false, onReset }: { dark?: boolean; onReset?: ()
     href === "/" ? pathname === "/" : pathname.startsWith("/" + href.split("/")[1]);
 
   return (
-    <header className={cn("sticky top-0 z-40 border-b", dark ? "border-night-line bg-night" : "border-line bg-paper")}>
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-6 px-5 sm:px-8">
-        <Link href="/" className="flex shrink-0 items-baseline gap-2">
-          <span className={cn("text-base font-bold tracking-tight", dark ? "text-night-ink" : "text-ink")}>골목 매니저</span>
-          <span className={cn("hidden text-xs sm:inline", dark ? "text-night-ink-3" : "text-ink-3")}>성수 · needslab</span>
+    <header
+      className={cn(
+        "sticky top-0 z-40 border-b backdrop-blur-md",
+        dark ? "border-night-line bg-night/95" : "border-line bg-white/95"
+      )}
+    >
+      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center gap-4 px-5 sm:px-10">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5">
+          <AlleyMark size={28} />
+          <span className="flex items-baseline gap-1.5">
+            <span className={cn("text-[17px] font-bold tracking-tight", dark ? "text-night-ink" : "text-ink")}>
+              골목 매니저
+            </span>
+            <span className={cn("hidden text-xs sm:inline", dark ? "text-night-ink-3" : "text-ink-3")}>needslab</span>
+          </span>
         </Link>
 
-        <nav className="flex h-full flex-1 items-stretch gap-5 overflow-x-auto" aria-label="화면 이동">
+        <nav className="ml-2 flex flex-1 items-center gap-1 overflow-x-auto py-1" aria-label="화면 이동">
           {LINKS.map((item) => {
             const active = isActive(item.href);
             return (
@@ -56,41 +67,49 @@ export function TopNav({ dark = false, onReset }: { dark?: boolean; onReset?: ()
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative flex items-center whitespace-nowrap text-sm transition-colors",
+                  "rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors",
                   active
                     ? dark
-                      ? "font-semibold text-night-ink"
-                      : "font-semibold text-ink"
+                      ? "bg-accent/20 font-semibold text-accent-bright"
+                      : "bg-[#eceff8] font-semibold text-accent"
                     : dark
-                      ? "text-night-ink-3 hover:text-night-ink-2"
-                      : "text-ink-3 hover:text-ink-2"
+                      ? "text-night-ink-2 hover:bg-night-2 hover:text-night-ink"
+                      : "text-ink-2 hover:bg-[#eceff8] hover:text-accent"
                 )}
               >
                 {item.label}
-                {active && (
-                  <span
-                    aria-hidden="true"
-                    className={cn("absolute inset-x-0 -bottom-px h-0.5", dark ? "bg-night-ink" : "bg-ink")}
-                  />
-                )}
               </Link>
             );
           })}
         </nav>
 
-        <button
-          type="button"
-          onClick={handleReset}
-          disabled={resetting}
-          title="시연 데이터를 처음 상태로 되돌립니다"
-          className={cn(
-            "flex shrink-0 items-center gap-1.5 text-xs transition-colors",
-            dark ? "text-night-ink-3 hover:text-night-ink" : "text-ink-3 hover:text-ink"
+        <div className="flex shrink-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={handleReset}
+            disabled={resetting}
+            title="시연 데이터를 처음 상태로 되돌립니다"
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
+              dark
+                ? "border-night-line bg-night-2 text-night-ink-2 hover:bg-night-3 hover:text-night-ink"
+                : "border-line-strong bg-white text-ink-2 hover:bg-sunken hover:text-ink"
+            )}
+          >
+            <RotateCcw className={cn("size-3.5", resetting && "animate-spin")} aria-hidden="true" />
+            <span className="hidden sm:inline">초기화</span>
+          </button>
+
+          {pathname !== "/stage" && (
+            <Link
+              href="/stage"
+              className="hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent-hover md:inline-flex"
+            >
+              관제 화면
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
           )}
-        >
-          <RotateCcw className={cn("size-3.5", resetting && "animate-spin")} aria-hidden="true" />
-          <span className="hidden md:inline">초기화</span>
-        </button>
+        </div>
       </div>
     </header>
   );

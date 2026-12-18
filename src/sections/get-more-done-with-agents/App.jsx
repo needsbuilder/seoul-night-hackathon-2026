@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from 'react';
+import { AlleyMark } from '@/components/AlleyLogo';
 
 const AVATAR_A =
   'https://assets.21st.dev/42nd/studio/9ee35d839c0bd3e7164d2156ee02302c2b3a2538413bb0badc2163c3f4064767/assets/6a2e99a5ff6ee0eb74e8a86a_operations-agent-image-2.avif';
@@ -230,11 +231,7 @@ function AgentPanel({ agent, active, leaving, index }) {
       <div className="artwork">
         <div className="board-window" aria-label={`${agent.name} 시연 화면 미리보기`}>
           <div className="board-rail" aria-hidden="true">
-            <span className="rail-bars">
-              <b />
-              <b />
-              <b />
-            </span>
+            <AlleyMark size={22} />
             <span className="rail-dot active" />
             <span className="rail-dot" />
             <span className="rail-dot" />

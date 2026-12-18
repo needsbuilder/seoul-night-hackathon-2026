@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Loader2, X } from "lucide-react";
+import { ArrowRight, Loader2, Sparkles, X } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { KakaoAlleyMap } from "@/components/KakaoAlleyMap";
 import { QrCodeBox } from "@/components/QrCodeBox";
@@ -75,15 +75,18 @@ export default function StagePage() {
     <div className="flex min-h-screen flex-col bg-night text-night-ink">
       <TopNav dark onReset={loadState} />
 
-      <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-4 px-5 py-4 sm:px-8">
-        <section className="flex flex-wrap items-center justify-between gap-3 border-b border-night-line pb-4">
-          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
-            <h1 className="text-xl font-semibold tracking-tight">성수 골목 관제</h1>
-            <span className="text-sm tabular-nums text-night-ink-2">
+      <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-5 px-5 py-5 sm:px-10">
+        <section className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-night-line bg-night-2 px-5 py-4">
+          <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
+            <h1 className="text-xl font-semibold tracking-tight text-white">성수 골목 관제</h1>
+            <span className="rounded-full bg-night-3 px-3 py-1 text-xs font-medium tabular-nums text-night-ink-2">
               지금 {state?.campaign.simulatedTime ?? "19:30"} · 종료 {state?.campaign.endTime ?? "22:00"}
             </span>
             {state?.campaign.retentionRelayActive && (
-              <span className="text-sm text-accent-bright">3차 잔류 보너스 켜짐</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-accent/25 px-3 py-1 text-xs font-medium text-[#c2c2ff]">
+                <Sparkles className="size-3" aria-hidden="true" />
+                3차 잔류 보너스 켜짐
+              </span>
             )}
           </div>
 
@@ -116,9 +119,9 @@ export default function StagePage() {
         </section>
 
         {dataMode === "replay" && frames.length > 0 && (
-          <div className="flex flex-wrap items-center gap-4 text-sm">
+          <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-night-line bg-night-2 px-5 py-3 text-sm">
             <span className="text-night-ink-2">
-              수집한 실데이터 재생 <span className="tabular-nums text-night-ink">{live?.fetchedAt}</span>
+              수집한 실데이터 재생 <span className="font-semibold tabular-nums text-white">{live?.fetchedAt}</span>
             </span>
             <input
               type="range"
@@ -126,7 +129,7 @@ export default function StagePage() {
               max={Math.max(0, frames.length - 1)}
               value={replayIdx}
               onChange={(e) => setReplayIdx(Number(e.target.value))}
-              className="max-w-xs flex-1 accent-accent-bright"
+              className="max-w-xs flex-1 accent-accent"
               aria-label="재생 시점"
             />
             <span className="tabular-nums text-night-ink-3">
@@ -136,7 +139,7 @@ export default function StagePage() {
         )}
 
         <section className="grid flex-1 gap-5 lg:grid-cols-12">
-          <div className="relative h-[460px] lg:col-span-8 lg:h-[calc(100vh-150px)] lg:min-h-[560px]">
+          <div className="relative h-[460px] lg:col-span-8 lg:h-[calc(100vh-180px)] lg:min-h-[560px]">
             <KakaoAlleyMap
               stores={state?.stores ?? []}
               trips={state?.trips ?? []}
@@ -144,28 +147,28 @@ export default function StagePage() {
               onSelectStore={setSelected}
             />
 
-            <dl className="pointer-events-none absolute right-3 bottom-3 left-3 z-20 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-night-line bg-night/90 px-4 py-2.5 text-sm">
+            <dl className="pointer-events-none absolute right-3.5 bottom-3.5 left-3.5 z-20 flex flex-wrap items-center gap-x-6 gap-y-2 rounded-2xl border border-night-line bg-night/90 px-4 py-3 text-sm backdrop-blur-md">
               <div>
                 <dt className="text-xs text-night-ink-3">성수카페거리</dt>
-                <dd className="tabular-nums">
+                <dd className="font-medium tabular-nums text-white">
                   {pop?.congestLevel ?? "-"}{" "}
-                  <span className="text-night-ink-2">
+                  <span className="font-normal text-night-ink-2">
                     {pop ? `${pop.min.toLocaleString()}~${pop.max.toLocaleString()}명` : ""}
                   </span>
                 </dd>
               </div>
               <div className="hidden sm:block">
                 <dt className="text-xs text-night-ink-3">뚝섬역</dt>
-                <dd className="tabular-nums">
+                <dd className="font-medium tabular-nums text-white">
                   {tPop?.congestLevel ?? "-"}{" "}
-                  <span className="text-night-ink-2">
+                  <span className="font-normal text-night-ink-2">
                     {tPop ? `${tPop.min.toLocaleString()}~${tPop.max.toLocaleString()}명` : ""}
                   </span>
                 </dd>
               </div>
               <div className="hidden md:block">
                 <dt className="text-xs text-night-ink-3">한산한 업종</dt>
-                <dd>{quiet}</dd>
+                <dd className="font-medium text-white">{quiet}</dd>
               </div>
               <div className="ml-auto">
                 <LiveDot tone="night" label={`OA-21285 · ${live?.fetchedAt ?? ""}`} />
@@ -173,10 +176,10 @@ export default function StagePage() {
             </dl>
 
             {selected && (
-              <div className="absolute right-3 bottom-20 z-30 w-72 rounded-xl border border-night-line bg-night-2 p-4 text-sm shadow-2xl">
+              <div className="absolute right-3.5 bottom-22 z-30 w-72 rounded-2xl border border-night-line bg-night-2 p-4 text-sm shadow-2xl">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="font-semibold">{selected.name}</p>
+                    <p className="font-semibold text-white">{selected.name}</p>
                     <p className="text-xs text-night-ink-3">
                       {selected.displayCategory} · 도보 {selected.walkMinFromHub}분
                     </p>
@@ -184,19 +187,19 @@ export default function StagePage() {
                   <button
                     type="button"
                     onClick={() => setSelected(null)}
-                    className="text-night-ink-3 hover:text-night-ink"
+                    className="rounded-full p-1 text-night-ink-3 hover:bg-night-3 hover:text-night-ink"
                     aria-label="닫기"
                   >
                     <X className="size-4" />
                   </button>
                 </div>
-                <div className="mt-2">
+                <div className="mt-2.5">
                   <StatusDot tone="night" status={selected.status} />
                 </div>
-                <p className="mt-2 text-night-ink-2">{selected.conditions || selected.defaultBenefit}</p>
+                <p className="mt-2.5 text-night-ink-2">{selected.conditions || selected.defaultBenefit}</p>
                 <Link
                   href={selected.role === "secondary" ? `/owner/${selected.id}` : `/guest/${selected.id}`}
-                  className={`mt-3 w-full ${btn.nightSecondary}`}
+                  className={`mt-3 w-full ${btn.nightPrimary}`}
                 >
                   {selected.role === "secondary" ? "사장님 채팅 열기" : "손님 화면 열기"}
                 </Link>
@@ -204,45 +207,45 @@ export default function StagePage() {
             )}
           </div>
 
-          <div className="flex min-h-0 flex-col gap-5 lg:col-span-4">
-            <dl className="grid grid-cols-3 divide-x divide-night-line">
-              <div className="pr-4">
+          <div className="flex min-h-0 flex-col gap-4 lg:col-span-4">
+            <dl className="grid grid-cols-3 gap-2.5">
+              <div className="rounded-2xl border border-night-line bg-night-2 p-4">
                 <dt className="text-xs text-night-ink-3">2차 이상 연결</dt>
-                <dd className="mt-1 text-3xl font-semibold tabular-nums">
+                <dd className="mt-1.5 text-2xl font-semibold tabular-nums text-white">
                   {done.length}
-                  <span className="ml-0.5 text-base text-night-ink-2">팀</span>
+                  <span className="ml-0.5 text-sm font-normal text-night-ink-2">팀</span>
                 </dd>
               </div>
-              <div className="px-4">
+              <div className="rounded-2xl border border-night-line bg-night-2 p-4">
                 <dt className="text-xs text-night-ink-3">3차 잔류</dt>
-                <dd className="mt-1 text-3xl font-semibold tabular-nums">
+                <dd className="mt-1.5 text-2xl font-semibold tabular-nums text-[#3ae89a]">
                   {third}
-                  <span className="ml-0.5 text-base text-night-ink-2">팀</span>
+                  <span className="ml-0.5 text-sm font-normal text-night-ink-2">팀</span>
                 </dd>
               </div>
-              <div className="pl-4">
+              <div className="rounded-2xl border border-night-line bg-night-2 p-4">
                 <dt className="text-xs text-night-ink-3">예산 집행</dt>
-                <dd className="mt-1 text-3xl font-semibold tabular-nums">
+                <dd className="mt-1.5 text-2xl font-semibold tabular-nums text-white">
                   {((state?.campaign.budgetSpentWon ?? 0) / 10000).toFixed(1)}
-                  <span className="ml-0.5 text-base text-night-ink-2">
-                    / {((state?.campaign.budgetLimitWon ?? 500000) / 10000).toFixed(0)}만
+                  <span className="ml-0.5 text-xs font-normal text-night-ink-3">
+                    /{((state?.campaign.budgetLimitWon ?? 500000) / 10000).toFixed(0)}만
                   </span>
                 </dd>
               </div>
             </dl>
 
             {latest && (
-              <section key={latest.id} className="animate-fade-in border-t border-night-line pt-4">
+              <section key={latest.id} className="ai-iridescent-card animate-fade-in rounded-2xl p-4">
                 <p className="text-xs text-night-ink-3">
                   가장 최근 판단 · {latest.simTime} · {AUTHORITY_TEXT[latest.authority]}
                 </p>
-                <h2 className="mt-1.5 text-lg leading-snug font-semibold">{latest.title}</h2>
+                <h2 className="mt-1.5 text-base font-semibold leading-snug text-white">{latest.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-night-ink-2">{latest.reasoning}</p>
-                <p className="mt-3 text-sm text-accent-bright">{latest.actionTaken}</p>
+                <p className="mt-2.5 text-xs font-medium text-[#b3b3ff]">{latest.actionTaken}</p>
               </section>
             )}
 
-            <div className="flex min-h-0 flex-1 flex-col border-t border-night-line pt-4">
+            <div className="flex min-h-0 flex-1 flex-col rounded-3xl border border-night-line bg-night-2 p-4">
               <SegmentedControl<Tab>
                 tone="night"
                 fullWidth
@@ -264,9 +267,12 @@ export default function StagePage() {
                       .filter((s) => s.role === "secondary")
                       .map((s) => (
                         <li key={s.id}>
-                          <Link href={`/owner/${s.id}`} className="flex items-center justify-between gap-3 py-2.5 hover:text-night-ink">
+                          <Link
+                            href={`/owner/${s.id}`}
+                            className="flex items-center justify-between gap-3 rounded-xl px-2 py-2.5 transition-colors hover:bg-night-3"
+                          >
                             <div className="min-w-0">
-                              <p className="text-sm font-medium">{s.name}</p>
+                              <p className="text-sm font-medium text-white">{s.name}</p>
                               <p className="truncate text-xs text-night-ink-3">{s.conditions || s.displayCategory}</p>
                             </div>
                             <StatusDot tone="night" status={s.status} />
@@ -283,27 +289,27 @@ export default function StagePage() {
 
       {showQr && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-night/80 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label="체험 QR"
           onClick={() => setShowQr(false)}
         >
           <div
-            className="w-full max-w-xl rounded-2xl border border-night-line bg-night-2 p-6"
+            className="w-full max-w-xl rounded-3xl border border-night-line bg-night-2 p-6 shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="text-xl font-semibold">휴대폰으로 참여해 보세요</h2>
+                <h2 className="text-xl font-semibold text-white">휴대폰으로 참여해 보세요</h2>
                 <p className="mt-1 text-sm text-night-ink-2">
-                  답장이나 QR 인증을 하면 이 지도에 2초 안에 반영됩니다.
+                  답장이나 QR 인증을 하면 이 관제 지도에 2초 안에 반영됩니다.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowQr(false)}
-                className="text-night-ink-3 hover:text-night-ink"
+                className="rounded-full p-1.5 text-night-ink-3 hover:bg-night-3 hover:text-night-ink"
                 aria-label="닫기"
               >
                 <X className="size-5" />

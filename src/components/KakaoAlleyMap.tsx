@@ -131,14 +131,16 @@ export function KakaoAlleyMap({
 
     const maps = window.kakao.maps;
     const c = {
-      accent: token("--color-accent-bright", "#f2a43a"),
-      night: token("--color-night", "#0e1013"),
-      night2: token("--color-night-2", "#15181d"),
-      line: token("--color-night-line", "#2a2f37"),
-      ink: token("--color-night-ink", "#eceef1"),
-      ink2: token("--color-night-ink-2", "#a6acb6"),
-      ink3: token("--color-night-ink-3", "#6c727c"),
-      bad: token("--color-bad-bright", "#ef6b61"),
+      accent: token("--color-accent", "#6161ff"),
+      accentBright: token("--color-accent-bright", "#7c7cff"),
+      ok: token("--color-ok", "#00ca72"),
+      night: token("--color-night", "#121318"),
+      night2: token("--color-night-2", "#1b1c22"),
+      line: token("--color-night-line", "#2f3240"),
+      ink: token("--color-night-ink", "#f4f5f8"),
+      ink2: token("--color-night-ink-2", "#a9adbe"),
+      ink3: token("--color-night-ink-3", "#74798c"),
+      bad: token("--color-bad-bright", "#ff6b81"),
     };
     const byId = new Map(stores.map((s) => [s.id, s]));
     const done = trips.filter((t) => (t.stage === "redeemed_2nd" || t.stage === "redeemed_3rd") && t.toStoreId);
@@ -151,8 +153,8 @@ export function KakaoAlleyMap({
       const line = new maps.Polyline({
         path: [new maps.LatLng(from.lat, from.lng), new maps.LatLng(to.lat, to.lng)],
         strokeWeight: latest ? 4 : 2,
-        strokeColor: c.accent,
-        strokeOpacity: latest ? 0.95 : 0.4,
+        strokeColor: c.accentBright,
+        strokeOpacity: latest ? 0.95 : 0.45,
         strokeStyle: "solid",
       });
       line.setMap(mapRef.current);
@@ -192,12 +194,12 @@ export function KakaoAlleyMap({
         dot = c.ink;
       } else if (store.status === "accepted") {
         bg = c.accent;
-        fg = c.night;
-        border = c.accent;
-        dot = c.night;
+        fg = "#ffffff";
+        border = c.accentBright;
+        dot = c.ok;
       } else if (store.status === "negotiating") {
-        border = c.accent;
-        dot = c.accent;
+        border = c.accentBright;
+        dot = c.accentBright;
       } else if (store.status === "full") {
         fg = c.ink2;
         dot = c.bad;
@@ -265,30 +267,30 @@ export function KakaoAlleyMap({
   };
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-xl border border-night-line bg-night-2">
-      <div
-        ref={containerRef}
-        className={`h-full w-full ${tiles === "night" ? "kakao-night-map" : ""} ${sdkState === "fallback" ? "hidden" : "block"}`}
-      />
-      {sdkState === "fallback" && renderFallback()}
+      <div className="relative h-full w-full overflow-hidden rounded-3xl border border-night-line bg-night-2">
+        <div
+          ref={containerRef}
+          className={`h-full w-full ${tiles === "night" ? "kakao-night-map" : ""} ${sdkState === "fallback" ? "hidden" : "block"}`}
+        />
+        {sdkState === "fallback" && renderFallback()}
 
-      <div className="pointer-events-none absolute top-3 left-3 z-20 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg border border-night-line bg-night/90 px-3 py-1.5 text-xs text-night-ink-2">
-        <span className="flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full bg-night-ink" /> 1차
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full bg-accent-bright" /> 2차 추천
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full border border-accent-bright" /> 협상
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="size-1.5 rounded-full bg-bad-bright" /> 만석
-        </span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-px w-3 border-t border-dashed border-night-ink" /> 3차 이동
-        </span>
-      </div>
+        <div className="pointer-events-none absolute top-3.5 left-3.5 z-20 flex flex-wrap items-center gap-x-3.5 gap-y-1 rounded-full border border-night-line bg-night/90 px-4 py-2 text-xs text-night-ink-2 backdrop-blur-md">
+          <span className="flex items-center gap-1.5">
+            <span className="size-2 rounded-full bg-night-ink" /> 1차
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="size-2 rounded-full bg-accent" /> 2차 추천
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="size-2 rounded-full border border-accent-bright" /> 협상
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="size-2 rounded-full bg-bad-bright" /> 만석
+          </span>
+          <span className="flex items-center gap-1.5">
+            <span className="h-px w-3 border-t border-dashed border-night-ink" /> 3차 이동
+          </span>
+        </div>
 
       <div className="absolute top-3 right-3 z-20">
         <SegmentedControl<TileMode>
