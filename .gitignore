@@ -6,3 +6,5 @@ node_modules/
 .vercel/
 .local-state.json
 data/reference/
+.vercel
+tsconfig.tsbuildinfo

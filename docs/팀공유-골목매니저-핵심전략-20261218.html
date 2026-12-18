@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>needslab 골목 매니저 - 팀 공유용 핵심 전략 가이드</title>
+<style>
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('file:///Users/ybg/Library/Fonts/Paperlogy-4Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('file:///Users/ybg/Library/Fonts/Paperlogy-5Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('file:///Users/ybg/Library/Fonts/Paperlogy-6SemiBold.ttf') format('truetype');
+    font-weight: 600;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('file:///Users/ybg/Library/Fonts/Paperlogy-7Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    src: url('file:///Users/ybg/Library/Fonts/Paperlogy-8ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  @page {
+    size: 1600px 900px;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    background: #F5F6F8;
+    font-family: 'Paperlogy', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: #16181D;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .slide {
+    width: 1600px;
+    height: 900px;
+    padding: 44px 56px 40px;
+    background: #F5F6F8;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .slide:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Header Bar */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #E2E5EC;
+    flex-shrink: 0;
+  }
+
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    font-size: 15px;
+    color: #64748B;
+    font-weight: 500;
+  }
+
+  .brand strong {
+    color: #16181D;
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+
+  .brand .amber {
+    color: #D97706;
+    font-weight: 700;
+  }
+
+  .page-num {
+    font-size: 15px;
+    font-weight: 700;
+    color: #64748B;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .page-num strong {
+    color: #16181D;
+  }
+
+  /* Headline Block */
+  .hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 36px;
+    flex-shrink: 0;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    color: #16181D;
+  }
+
+  .hero h1 .em {
+    color: #D97706;
+  }
+
+  .hero .sub {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.48;
+    color: #525B6C;
+    text-align: right;
+    max-width: 470px;
+    flex-shrink: 0;
+  }
+
+  /* Bento Tiles */
+  .grid {
+    flex: 1;
+    display: grid;
+    gap: 22px;
+    min-height: 0;
+  }
+
+  .tile {
+    background: #FFFFFF;
+    border-radius: 24px;
+    padding: 28px 30px;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.045);
+    border: 1px solid rgba(15, 23, 42, 0.055);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .tile.dark {
+    background: #16181D;
+    color: #F8FAFC;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16);
+  }
+
+  .tile-title {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+    color: #16181D;
+  }
+
+  .tile.dark .tile-title {
+    color: #FFFFFF;
+  }
+
+  .tile-desc {
+    font-size: 15px;
+    font-weight: 500;
+    color: #64748B;
+    line-height: 1.45;
+  }
+
+  .tile.dark .tile-desc {
+    color: #9CA3AF;
+  }
+
+  .big-num {
+    font-size: 56px;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .amber-text { color: #D97706; }
+  .dark .amber-text { color: #F59E0B; }
+
+  .divider {
+    height: 1px;
+    background: #E5E7EB;
+    margin: 14px 0;
+    flex-shrink: 0;
+  }
+
+  .dark .divider {
+    background: rgba(255, 255, 255, 0.1);
+  }
+
+  /* Slide 1 Specific */
+  .s1-grid {
+    grid-template-columns: 540px 1fr;
+  }
+
+  .compare-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 18px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .cmp-box {
+    border-radius: 18px;
+    padding: 20px 22px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .cmp-box.active {
+    background: rgba(245, 158, 11, 0.11);
+    border: 1px solid rgba(245, 158, 11, 0.42);
+  }
+
+  .cmp-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #9CA3AF;
+    margin-bottom: 6px;
+  }
+
+  .cmp-box.active .cmp-label {
+    color: #F59E0B;
+  }
+
+  .cmp-main {
+    font-size: 22px;
+    font-weight: 700;
+    color: #E5E7EB;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+
+  .cmp-box.active .cmp-main {
+    color: #FFFFFF;
+  }
+
+  .cmp-sub {
+    font-size: 14.5px;
+    color: #9CA3AF;
+    line-height: 1.48;
+  }
+
+  .cmp-box.active .cmp-sub {
+    color: #E2E8F0;
+  }
+
+  .s1-foot-strip {
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid #E5E7EB;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 14.5px;
+    color: #475569;
+  }
+
+  .s1-foot-strip strong {
+    color: #16181D;
+    font-weight: 700;
+  }
+
+  /* Slide 2 Specific */
+  .s2-grid {
+    grid-template-columns: 1.28fr 1fr;
+  }
+
+  .s2-right {
+    display: grid;
+    grid-template-rows: 1.15fr 0.85fr;
+    gap: 22px;
+    min-height: 0;
+  }
+
+  .quote-box {
+    margin-top: 14px;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: #F8F9FB;
+    border: 1px solid #E5E7EB;
+  }
+
+  .quote-text {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.42;
+    color: #16181D;
+    letter-spacing: -0.015em;
+  }
+
+  .quote-src {
+    margin-top: 8px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #64748B;
+  }
+
+  /* Slide 3 Specific */
+  .s3-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .scene-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+  }
+
+  .scene-tag {
+    font-size: 14px;
+    font-weight: 700;
+    color: #D97706;
+  }
+
+  .dark .scene-tag {
+    color: #F59E0B;
+  }
+
+  .s3-phone-layout {
+    display: grid;
+    grid-template-columns: 208px 1fr;
+    gap: 24px;
+    align-items: center;
+    flex: 1;
+    min-height: 0;
+  }
+
+  /* Real 9:19.5 smartphone ratio: width 208px -> height 450px */
+  .phone-mockup {
+    width: 208px;
+    height: 450px;
+    border-radius: 28px;
+    background: #16181D;
+    padding: 10px;
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.18);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .phone-screen {
+    flex: 1;
+    background: #F8FAFC;
+    border-radius: 20px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    overflow: hidden;
+  }
+
+  .phone-notch {
+    width: 58px;
+    height: 5px;
+    border-radius: 3px;
+    background: #CBD5E1;
+    margin: 0 auto 4px;
+  }
+
+  .phone-hdr {
+    font-size: 12px;
+    font-weight: 700;
+    color: #16181D;
+    text-align: center;
+    padding-bottom: 7px;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .bubble {
+    padding: 9px 10px;
+    border-radius: 12px;
+    font-size: 11.2px;
+    line-height: 1.42;
+    font-weight: 500;
+    color: #1E293B;
+  }
+
+  .bubble.ai {
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    align-self: flex-start;
+    max-width: 92%;
+  }
+
+  .bubble.owner {
+    background: #16181D;
+    color: #FFFFFF;
+    align-self: flex-end;
+    max-width: 88%;
+  }
+
+  .bubble.ai-ok {
+    background: #FEF3C7;
+    border: 1px solid #F59E0B;
+    color: #16181D;
+    align-self: flex-start;
+    max-width: 95%;
+  }
+
+  .bubble strong {
+    font-weight: 700;
+  }
+
+  .step-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .step-card {
+    background: #F8F9FB;
+    border: 1px solid #E5E7EB;
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+
+  .step-card.hi {
+    background: #FFFBEB;
+    border: 1px solid #F59E0B;
+  }
+
+  .step-k {
+    font-size: 13px;
+    font-weight: 700;
+    color: #D97706;
+    margin-bottom: 4px;
+  }
+
+  .step-v {
+    font-size: 16.5px;
+    font-weight: 700;
+    color: #16181D;
+    line-height: 1.35;
+    margin-bottom: 4px;
+  }
+
+  .step-d {
+    font-size: 13.5px;
+    color: #525B6C;
+    line-height: 1.42;
+  }
+
+  .logic-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .logic-card {
+    border-radius: 18px;
+    padding: 20px 22px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .logic-card.good {
+    background: rgba(245, 158, 11, 0.11);
+    border: 1px solid rgba(245, 158, 11, 0.45);
+  }
+
+  /* Slide 4 Specific */
+  .s4-layout {
+    flex: 1;
+    display: grid;
+    grid-template-rows: 1.12fr 0.88fr;
+    gap: 22px;
+    min-height: 0;
+  }
+
+  .s4-bottom {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
+    min-height: 0;
+  }
+
+  .auth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .auth-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  .auth-box h4 {
+    font-size: 14.5px;
+    font-weight: 700;
+    color: #F59E0B;
+    margin-bottom: 6px;
+  }
+
+  .auth-box.muted h4 {
+    color: #CBD5E1;
+  }
+
+  .auth-box p {
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: #E2E8F0;
+  }
+
+  .kill-rule {
+    margin-top: auto;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #FEF3C7;
+  }
+
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid #E5E7EB;
+    font-size: 15px;
+  }
+
+  .receipt-row:last-of-type {
+    border-bottom: none;
+  }
+
+  .receipt-k {
+    color: #525B6C;
+    font-weight: 500;
+  }
+
+  .receipt-v {
+    color: #16181D;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .receipt-v.hero-v {
+    font-size: 26px;
+    color: #D97706;
+  }
+
+  /* Slide 5 Specific */
+  .s5-layout {
+    flex: 1;
+    display: grid;
+    grid-template-rows: 232px 1fr;
+    gap: 22px;
+    min-height: 0;
+  }
+
+  .s5-bottom {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 22px;
+    min-height: 0;
+  }
+
+  .qa-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: 12px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .qa-item {
+    background: #F8F9FB;
+    border: 1px solid #E5E7EB;
+    border-radius: 14px;
+    padding: 12px 16px;
+  }
+
+  .qa-q {
+    font-size: 15px;
+    font-weight: 700;
+    color: #16181D;
+    margin-bottom: 4px;
+  }
+
+  .qa-a {
+    font-size: 14px;
+    font-weight: 500;
+    color: #475569;
+    line-height: 1.44;
+  }
+
+  .qa-a strong {
+    color: #D97706;
+    font-weight: 700;
+  }
+
+  .dont-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .dont-item {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 14px;
+    padding: 12px 15px;
+  }
+
+  .dont-title {
+    font-size: 15.5px;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+
+  .dont-title span {
+    color: #F59E0B;
+    margin-right: 6px;
+  }
+
+  .dont-sub {
+    font-size: 13.5px;
+    color: #9CA3AF;
+    line-height: 1.42;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 1 ==================== -->
+<section class="slide">
+  <div class="top-bar">
+    <div class="brand">
+      <strong>needslab</strong>
+      <span class="amber">골목 매니저</span>
+      <span>팀 공유용 핵심 전략 가이드 · 2026 서울 야간경제 활성화 해커톤 본선</span>
+    </div>
+    <div class="page-num"><strong>01</strong> / 05</div>
+  </div>
+
+  <div class="hero">
+    <h1>손님 추천 앱이 아닙니다.<br>상인회의 <span class="em">야간 운영 인력</span>을 대신하는 AI입니다.</h1>
+    <div class="sub">예산은 있는데 밤마다 굴릴 사람이 없는 골목에서<br>기획, 사장님 협상, 21시 현장 조정, 결산까지 맡습니다.</div>
+  </div>
+
+  <div class="grid s1-grid">
+    <!-- Left Dark Anchor Tile -->
+    <div class="tile dark">
+      <div class="tile-title">왜 다른 팀과 완전히 다른가</div>
+      <div class="tile-desc">심사위원이 가장 먼저 묻는 "네이버 지도 있는데 누가 쓰나?"를 구조로 깹니다.</div>
+
+      <div class="compare-stack">
+        <div class="cmp-box">
+          <div class="cmp-label">대부분의 해커톤 팀</div>
+          <div class="cmp-main">소비자용 야간 지도 · 쿠폰 앱</div>
+          <div class="cmp-sub">손님이 새 앱을 깔아야 함 · 기존 지도/예약 앱과 정면 충돌 · 돈을 낼 주체가 불분명함</div>
+        </div>
+
+        <div class="cmp-box active">
+          <div class="cmp-label">골목 매니저의 포지션</div>
+          <div class="cmp-main">상인회·자치구용 운영 에이전트</div>
+          <div class="cmp-sub">앱 설치 0개 (사장님은 채팅, 손님은 QR 웹) · 이미 배정된 달빛야장·카드사 예산을 대신 집행하고 성과로 결산함</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right White Bento Tile: Clean Inline SVG Architecture -->
+    <div class="tile">
+      <div class="tile-title">한눈에 보는 골목 매니저 운영 구조</div>
+      <div class="tile-desc">상인회장은 목표와 한도만 입력하고, 매일 밤 실행과 협상은 AI 에이전트가 전담합니다.</div>
+
+      <div style="flex:1; display:flex; align-items:center; justify-content:center; margin-top:8px;">
+        <svg viewBox="0 0 880 390" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" style="font-family: Paperlogy, sans-serif;">
+          <defs>
+            <marker id="arr-dark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#16181D"/>
+            </marker>
+            <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#D97706"/>
+            </marker>
+          </defs>
+
+          <!-- Node 1: 상인회장 -->
+          <rect x="14" y="28" width="215" height="170" rx="20" fill="#F8F9FB" stroke="#D5DAE3" stroke-width="1.5"/>
+          <text x="36" y="64" font-size="13" font-weight="700" fill="#64748B">1. 목표 · 예산 지시</text>
+          <text x="36" y="94" font-size="22" font-weight="800" fill="#16181D">상인회장</text>
+          <text x="36" y="126" font-size="13.5" font-weight="500" fill="#475569">"오늘 밤 2차 손님 늘리기,</text>
+          <text x="36" y="146" font-size="13.5" font-weight="500" fill="#475569">예산 50만 원, 주류 할인 금지"</text>
+          <text x="36" y="178" font-size="12.5" font-weight="600" fill="#D97706">첫 게시 · 한도 초과만 승인</text>
+
+          <!-- Arrow 1 -> 2 -->
+          <line x1="234" y1="113" x2="288" y2="113" stroke="#16181D" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+
+          <!-- Node 2: 골목 매니저 AI (Center Anchor) -->
+          <rect x="296" y="14" width="286" height="198" rx="22" fill="#16181D"/>
+          <text x="320" y="48" font-size="13" font-weight="700" fill="#F59E0B">핵심 자율 에이전트</text>
+          <text x="320" y="80" font-size="24" font-weight="800" fill="#FFFFFF">골목 매니저 AI</text>
+          <line x1="320" y1="96" x2="558" y2="96" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <text x="320" y="122" font-size="14" font-weight="600" fill="#F8FAFC">① 기획 : 약한 요일 · 행사 분석</text>
+          <text x="320" y="146" font-size="14" font-weight="600" fill="#F8FAFC">② 협상 : 거절 · 조건 즉시 재제안</text>
+          <text x="320" y="170" font-size="14" font-weight="600" fill="#F8FAFC">③ 조정 : 21시 만석 감지 동선 변경</text>
+          <text x="320" y="194" font-size="14" font-weight="600" fill="#F59E0B">④ 결산 : 혜택비 1원당 순증 추정</text>
+
+          <!-- Arrow 2 <-> 3 -->
+          <line x1="590" y1="113" x2="644" y2="113" stroke="#D97706" stroke-width="2.2" marker-start="url(#arr-amber)" marker-end="url(#arr-amber)"/>
+
+          <!-- Node 3: 골목 사장님 -->
+          <rect x="652" y="28" width="214" height="170" rx="20" fill="#F8F9FB" stroke="#D5DAE3" stroke-width="1.5"/>
+          <text x="674" y="64" font-size="13" font-weight="700" fill="#D97706">2. 웹 채팅 · 카톡 답장</text>
+          <text x="674" y="94" font-size="22" font-weight="800" fill="#16181D">골목 사장님</text>
+          <text x="674" y="126" font-size="13.5" font-weight="500" fill="#475569">"22시 이후, 테이블 2개만"</text>
+          <text x="674" y="146" font-size="13.5" font-weight="500" fill="#475569">자비 부담 0원 · 거절 가능</text>
+          <text x="674" y="178" font-size="12.5" font-weight="600" fill="#475569">마감 시 매출 구간 1회 입력</text>
+
+          <!-- Arrow 2 -> 4 (Down) -->
+          <line x1="439" y1="216" x2="439" y2="262" stroke="#16181D" stroke-width="2.2" marker-end="url(#arr-dark)"/>
+
+          <!-- Node 4: 손님 (QR 웹) -->
+          <rect x="130" y="270" width="620" height="106" rx="20" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.6"/>
+          <text x="158" y="304" font-size="13.5" font-weight="700" fill="#D97706">3. 손님 경험 (앱 설치 없음 · QR 웹 10초 완료)</text>
+          <text x="158" y="335" font-size="18.5" font-weight="800" fill="#16181D">1차 가게 QR  →  빈 자리 2차 2곳 · 혜택 · 막차 시간  →  2차 가게 QR 인증</text>
+          <text x="158" y="360" font-size="13.5" font-weight="500" fill="#525B6C">1차 가게와 다른 업태만 추천해 경쟁을 피하고, 2차 인증 기록이 다음 날 결산과 AI 학습으로 이어짐</text>
+        </svg>
+      </div>
+
+      <div class="s1-foot-strip">
+        <span><strong>판단 근거 (서울 열린데이터 7종)</strong> 추정매출 · 문화행사 · 실시간 인구/상권 · 생활인구(250m) · 음식점 인허가 · 지하철 막차 · 따릉이</span>
+        <span style="color:#D97706; font-weight:700;">앱 설치 0개</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 2 ==================== -->
+<section class="slide">
+  <div class="top-bar">
+    <div class="brand">
+      <strong>needslab</strong>
+      <span class="amber">골목 매니저</span>
+      <span>근본 질문 검증 · 이 서비스가 진짜 매출을 올리는 구조</span>
+    </div>
+    <div class="page-num"><strong>02</strong> / 05</div>
+  </div>
+
+  <div class="hero">
+    <h1>안 나올 사람을 억지로 부르지 않습니다.<br>이미 나온 손님의 <span class="em">밤 9시 이탈</span>을 붙잡습니다.</h1>
+    <div class="sub">단순 할인 쿠폰은 마진만 깎아 먹습니다.<br>2차 전환과 빈 테이블 재배치가 진짜 순증 매출을 만듭니다.</div>
+  </div>
+
+  <div class="grid s2-grid">
+    <!-- Left Tile: Seongsu 21:00 Cliff + Conversion Flow SVG -->
+    <div class="tile">
+      <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+        <div>
+          <div class="tile-title">성수동카페거리 실데이터: 밤 9시 매출 절벽</div>
+          <div class="tile-desc">서울시 추정매출(OA-15572, 2026년 2분기 543.9억 원) 시간대별 비중</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="big-num amber-text">2.3%</div>
+          <div style="font-size:13px; font-weight:600; color:#64748B;">21~24시 매출 비중</div>
+        </div>
+      </div>
+
+      <div style="margin-top:16px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+        <!-- Bar Chart SVG -->
+        <svg viewBox="0 0 760 205" width="100%" height="205" xmlns="http://www.w3.org/2000/svg" style="font-family: Paperlogy, sans-serif;">
+          <!-- Horizontal baseline -->
+          <line x1="20" y1="168" x2="740" y2="168" stroke="#CBD5E1" stroke-width="1.5"/>
+
+          <!-- Bar 1: 낮~오후 (참고) -->
+          <rect x="50" y="34" width="135" height="134" rx="12" fill="#E2E8F0"/>
+          <text x="117" y="24" text-anchor="middle" font-size="16" font-weight="700" fill="#64748B">65.1%</text>
+          <text x="117" y="192" text-anchor="middle" font-size="14" font-weight="600" fill="#64748B">06~17시 (낮)</text>
+
+          <!-- Bar 2: 17~21시 -->
+          <rect x="235" y="64" width="145" height="104" rx="12" fill="#16181D"/>
+          <text x="307" y="52" text-anchor="middle" font-size="22" font-weight="800" fill="#16181D">32.3%</text>
+          <text x="307" y="192" text-anchor="middle" font-size="14.5" font-weight="700" fill="#16181D">17~21시 (1차 피크)</text>
+
+          <!-- Drop Arrow -->
+          <path d="M 388 84 Q 446 72 474 134" fill="none" stroke="#D97706" stroke-width="2.5" stroke-dasharray="5 4"/>
+          <polygon points="468,133 477,143 481,130" fill="#D97706"/>
+          <rect x="415" y="42" width="134" height="32" rx="16" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.2"/>
+          <text x="482" y="63" text-anchor="middle" font-size="13.5" font-weight="800" fill="#D97706">9시 이후 급락</text>
+
+          <!-- Bar 3: 21~24시 -->
+          <rect x="445" y="152" width="145" height="16" rx="6" fill="#D97706"/>
+          <text x="517" y="142" text-anchor="middle" font-size="22" font-weight="800" fill="#D97706">2.3%</text>
+          <text x="517" y="192" text-anchor="middle" font-size="14.5" font-weight="700" fill="#D97706">21~24시 (2차 공백)</text>
+
+          <!-- Bar 4: 00~06시 -->
+          <rect x="630" y="162" width="90" height="6" rx="3" fill="#CBD5E1"/>
+          <text x="675" y="152" text-anchor="middle" font-size="15" font-weight="700" fill="#94A3B8">0.3%</text>
+          <text x="675" y="192" text-anchor="middle" font-size="14" font-weight="600" fill="#94A3B8">00~06시</text>
+        </svg>
+
+        <!-- Conversion Flow SVG -->
+        <svg viewBox="0 0 760 190" width="100%" height="190" xmlns="http://www.w3.org/2000/svg" style="font-family: Paperlogy, sans-serif;">
+          <!-- Row 1: Before -->
+          <rect x="0" y="8" width="760" height="74" rx="16" fill="#F8F9FB" stroke="#E2E5EC" stroke-width="1.2"/>
+          <text x="24" y="37" font-size="13" font-weight="700" fill="#64748B">기존 (9시 이탈)</text>
+          <text x="24" y="62" font-size="16" font-weight="700" fill="#475569">1차 종료  →  "어디 가지? 줄 길겠지? 막차 끊기나?"  →</text>
+          <rect x="572" y="22" width="166" height="46" rx="12" fill="#E2E8F0"/>
+          <text x="655" y="51" text-anchor="middle" font-size="16.5" font-weight="800" fill="#475569">그냥 귀가 (0원)</text>
+
+          <!-- Row 2: After -->
+          <rect x="0" y="98" width="760" height="84" rx="16" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+          <text x="24" y="128" font-size="13" font-weight="700" fill="#D97706">골목 매니저 (마찰 제거)</text>
+          <text x="24" y="156" font-size="16" font-weight="800" fill="#16181D">1차 QR  →  빈 자리 2분 · 사이드 무료 · 막차 2시간  →</text>
+          <rect x="546" y="114" width="194" height="52" rx="12" fill="#16181D"/>
+          <text x="643" y="137" text-anchor="middle" font-size="16.5" font-weight="800" fill="#F59E0B">2차 순증 3~5만 원</text>
+          <text x="643" y="156" text-anchor="middle" font-size="11.5" font-weight="500" fill="#CBD5E1">혜택 원가 3~5천 원 대비 6~10배</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Right Column: 2 Stacked Tiles -->
+    <div class="s2-right">
+      <!-- Top Dark Anchor Tile: Idle Seat Redistribution -->
+      <div class="tile dark">
+        <div class="tile-title">빈 테이블은 10시 지나면 사라지는 재고</div>
+        <div class="tile-desc">만석 가게에서 돌아가는 손님을 2분 거리 빈 좌석으로 넘깁니다.</div>
+
+        <div style="flex:1; display:flex; align-items:center; margin-top:10px;">
+          <svg viewBox="0 0 540 175" width="100%" height="175" xmlns="http://www.w3.org/2000/svg" style="font-family: Paperlogy, sans-serif;">
+            <!-- Full store -->
+            <rect x="4" y="18" width="195" height="136" rx="16" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.12)"/>
+            <text x="24" y="48" font-size="13" font-weight="700" fill="#9CA3AF">인기 포차 (만석)</text>
+            <text x="24" y="78" font-size="19" font-weight="800" fill="#FFFFFF">대기 40분</text>
+            <text x="24" y="108" font-size="13" font-weight="500" fill="#9CA3AF">기존 고정 쿠폰은 여기에도</text>
+            <text x="24" y="128" font-size="13" font-weight="500" fill="#9CA3AF">할인 예산을 낭비함</text>
+
+            <!-- Reroute Arrow -->
+            <path d="M 206 86 L 312 86" stroke="#F59E0B" stroke-width="2.5"/>
+            <polygon points="308,79 322,86 308,93" fill="#F59E0B"/>
+            <rect x="216" y="42" width="92" height="30" rx="10" fill="rgba(245,158,11,0.18)"/>
+            <text x="262" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#F59E0B">AI 동선 전환</text>
+            <text x="262" y="112" text-anchor="middle" font-size="12" font-weight="500" fill="#9CA3AF">도보 2분 안내</text>
+
+            <!-- Idle store -->
+            <rect x="328" y="18" width="208" height="136" rx="16" fill="rgba(245,158,11,0.12)" stroke="#F59E0B" stroke-width="1.5"/>
+            <text x="348" y="48" font-size="13" font-weight="700" fill="#F59E0B">골목 안쪽 고깃집 (한산)</text>
+            <text x="348" y="78" font-size="19" font-weight="800" fill="#FFFFFF">빈 테이블 즉시 착석</text>
+            <text x="348" y="108" font-size="13" font-weight="500" fill="#E2E8F0">변동비(식자재 30%) 제외</text>
+            <text x="348" y="128" font-size="13" font-weight="700" fill="#F59E0B">나머지가 그대로 순이익</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Bottom White Tile: Field Interview + Reality Check -->
+      <div class="tile">
+        <div class="tile-title">현장 근거 · 사장님 자비 할인 금지</div>
+        <div class="quote-box">
+          <div class="quote-text">"인건비 때문에 야간 상시 인력은 못 둡니다.<br>지원금 20억을 제대로 써 줄 조력자가 필요해요."</div>
+          <div class="quote-src">상봉 먹자골목(달빛야장 1기) 상인회장 팀 인터뷰 (2026.11.26 · 12.02)</div>
+        </div>
+        <div style="margin-top:auto; padding-top:12px; font-size:14px; font-weight:600; color:#475569;">
+          핵심 원칙: <span style="color:#16181D;">혜택비는 사장님 자비가 아니라 상인회·자치구 지원 예산에서 집행</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 3 ==================== -->
+<section class="slide">
+  <div class="top-bar">
+    <div class="brand">
+      <strong>needslab</strong>
+      <span class="amber">골목 매니저</span>
+      <span>발표 하이라이트 · 쿠폰 자동화와 갈리는 진짜 에이전트 2장면</span>
+    </div>
+    <div class="page-num"><strong>03</strong> / 05</div>
+  </div>
+
+  <div class="hero">
+    <h1>말로 설명하지 않고 <span class="em">라이브 2장면</span>으로 끝냅니다.<br>거절하면 다시 짜고, 21시에 스스로 바꿉니다.</h1>
+    <div class="sub">심사위원이 직접 QR을 찍고 변수를 던졌을 때<br>AI가 즉석에서 판단하고 근거를 남기는 순간이 승부처입니다.</div>
+  </div>
+
+  <div class="grid s3-grid">
+    <!-- Left White Tile: Scene 1 Negotiation -->
+    <div class="tile">
+      <div class="scene-head">
+        <div class="tile-title" style="margin:0;">장면 1 · 사장님 실시간 조건 협상</div>
+        <div class="scene-tag">심사위원 직접 참여</div>
+      </div>
+      <div class="tile-desc" style="margin-bottom:16px;">현장에서 심사위원이 사장님 QR로 거절·조건을 보내면 AI가 바로 대체 계획을 세웁니다.</div>
+
+      <div class="s3-phone-layout">
+        <!-- Real 9:19.5 Smartphone Mockup -->
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-hdr">골목 매니저 · 사장님 채팅</div>
+            <div class="bubble ai"><strong>[성수 상인회]</strong> 오늘 20~23시 2차 연결 참여 가능하신가요? 사이드 1접시 비용은 상인회 예산 정산입니다.</div>
+            <div class="bubble owner">22시 이후만 가능해요. 테이블도 2개까지만 받을게요.</div>
+            <div class="bubble ai-ok"><strong>조건 반영 완료</strong><br>· 22:00~23:30 · 최대 2팀 설정<br>· 비는 20~22시 구간은 2분 거리 <strong>B 고깃집</strong>으로 대체 섭외를 보냈습니다.</div>
+            <div style="margin-top:auto; padding-top:6px; border-top:1px solid #E2E8F0; font-size:10.5px; color:#64748B; text-align:center;">
+              상인회 큰 화면에 판단 이유 실시간 반영
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Steps beside phone -->
+        <div class="step-col">
+          <div class="step-card">
+            <div class="step-k">01 · 예외 상황 발생</div>
+            <div class="step-v">사장님의 거절 · 부분 수락</div>
+            <div class="step-d">일반 쿠폰 앱은 사장님이 빠지면 행사가 구멍 나지만, 대화로 정확한 제약 조건을 받아 냅니다.</div>
+          </div>
+          <div class="step-card hi">
+            <div class="step-k">02 · 에이전트 즉석 재계획</div>
+            <div class="step-v">대체 가게 섭외 + 시간대 분할</div>
+            <div class="step-d">20~22시 공백을 채울 인접 업태 가게를 찾아 조건을 바꿔 다시 제안합니다.</div>
+          </div>
+          <div class="step-card">
+            <div class="step-k">03 · 큰 화면 판단 로그</div>
+            <div class="step-v">"왜 이 가게를 골랐는지" 투명 기록</div>
+            <div class="step-d">청중이 보는 큰 화면에 AI의 판단 근거 3줄과 동선 변경 내역이 실시간으로 뜹니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Dark Anchor Tile: Scene 2 21:00 Time Jump -->
+    <div class="tile dark">
+      <div class="scene-head">
+        <div class="tile-title" style="margin:0;">장면 2 · 21시 타임점프 자율 동선 조정</div>
+        <div class="scene-tag">어젯밤 성수 실데이터 재생</div>
+      </div>
+      <div class="tile-desc" style="margin-bottom:14px;">상황: 화요일 21:00 · QR 사용 목표 40% · 포차 2곳 만석 · 고깃집 1곳 한산 · 근처 공연 22시 종료</div>
+
+      <div class="logic-stack">
+        <!-- Bad Rule -->
+        <div class="logic-card">
+          <div style="font-size:13.5px; font-weight:700; color:#9CA3AF; margin-bottom:6px;">기존 고정 규칙 프로그램 (if-else 자동화)</div>
+          <div style="font-size:20px; font-weight:800; color:#E5E7EB; margin-bottom:8px;">"사용률 저조 → 할인 금액 2배 확대"</div>
+          <div style="font-size:14.5px; color:#9CA3AF; line-height:1.48;">
+            이미 만석인 포차에 손님이 더 몰려 대기 이탈만 늘어나고, 상인회 예산만 2배 빨리 소진되는 최악의 결정
+          </div>
+        </div>
+
+        <!-- Arrow Down -->
+        <div style="text-align:center; color:#F59E0B; font-size:14px; font-weight:700;">▼ 골목 매니저의 실시간 데이터 기반 판단</div>
+
+        <!-- Good Agent -->
+        <div class="logic-card good">
+          <div style="font-size:13.5px; font-weight:700; color:#F59E0B; margin-bottom:6px;">골목 매니저 AI (예산 한도 내 단독 실행 · 로그 기록)</div>
+          <div style="font-size:21px; font-weight:800; color:#FFFFFF; line-height:1.32; margin-bottom:12px;">
+            ① 만석 포차 추천 제외 → 한산한 고깃집으로 동선 전환<br>
+            ② 22시 공연 종료에 맞춰 22:30까지 자동 연장
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; padding-top:12px; border-top:1px solid rgba(245,158,11,0.3);">
+            <span style="font-size:14.5px; font-weight:600; color:#FEF3C7;">혜택 금액은 그대로 동결 (예산 낭비 0원)</span>
+            <span style="font-size:13px; font-weight:700; color:#F59E0B;">12/18 금 밤 성수 데이터 재생</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 4 ==================== -->
+<section class="slide">
+  <div class="top-bar">
+    <div class="brand">
+      <strong>needslab</strong>
+      <span class="amber">골목 매니저</span>
+      <span>사업성 30점(동점 1순위) 방어 · 누가 돈을 내고 어떻게 신뢰를 얻는가</span>
+    </div>
+    <div class="page-num"><strong>04</strong> / 05</div>
+  </div>
+
+  <div class="hero">
+    <h1>자영업자 구독이 아니라 <span class="em">B2G · 카드사 PoC</span>입니다.<br>효과 없는 캠페인은 AI가 <span class="em">2주 안에 스스로 멈춥니다.</span></h1>
+    <div class="sub">돈을 낼 주체와 예산 출처가 명확하며,<br>결산서와 권한표로 현장·공공 기관의 신뢰를 얻습니다.</div>
+  </div>
+
+  <div class="s4-layout">
+    <!-- Top Full-Width White Tile: Business Model Flow SVG -->
+    <div class="tile" style="padding:24px 30px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;">
+        <div class="tile-title" style="margin:0;">돈이 도는 구조 (4자 이해관계 정렬)</div>
+        <div style="font-size:14.5px; font-weight:700; color:#D97706;">달빛야장 2028년 25곳 중 10곳만 계약해도 운영 용역 연 1.8억 원</div>
+      </div>
+
+      <div style="flex:1; display:flex; align-items:center;">
+        <svg viewBox="0 0 1420 225" width="100%" height="225" xmlns="http://www.w3.org/2000/svg" style="font-family: Paperlogy, sans-serif;">
+          <!-- Card 1: 사장님 -->
+          <rect x="0" y="12" width="320" height="200" rx="18" fill="#F8F9FB" stroke="#E2E5EC" stroke-width="1.5"/>
+          <text x="24" y="46" font-size="14" font-weight="700" fill="#64748B">공급 참여자</text>
+          <text x="24" y="78" font-size="24" font-weight="800" fill="#16181D">골목 사장님</text>
+          <line x1="24" y1="96" x2="296" y2="96" stroke="#E2E5EC"/>
+          <text x="24" y="126" font-size="14.5" font-weight="700" fill="#D97706">내는 것 : 0원 (채팅 답장만)</text>
+          <text x="24" y="156" font-size="14" font-weight="500" fill="#475569">얻는 것 : 한가한 시간 2차 손님</text>
+          <text x="24" y="180" font-size="14" font-weight="500" fill="#475569">· 마감 때 매출 구간만 1회 입력</text>
+
+          <!-- Card 2: 상인회 -->
+          <rect x="355" y="12" width="330" height="200" rx="18" fill="#F8F9FB" stroke="#E2E5EC" stroke-width="1.5"/>
+          <text x="379" y="46" font-size="14" font-weight="700" fill="#64748B">현장 운영 주체</text>
+          <text x="379" y="78" font-size="24" font-weight="800" fill="#16181D">골목 상인회</text>
+          <line x1="379" y1="96" x2="661" y2="96" stroke="#E2E5EC"/>
+          <text x="379" y="126" font-size="14.5" font-weight="700" fill="#16181D">내는 것 : 지원 예산 중 혜택비</text>
+          <text x="379" y="156" font-size="14" font-weight="500" fill="#475569">얻는 것 : 야간 인력 없이 매일 행사</text>
+          <text x="379" y="180" font-size="14" font-weight="500" fill="#475569">· 아침 순증 결산서 (정산 증빙)</text>
+
+          <!-- Card 3: 자치구·달빛야장 (Highlighted) -->
+          <rect x="720" y="12" width="340" height="200" rx="18" fill="#16181D"/>
+          <text x="744" y="46" font-size="14" font-weight="700" fill="#F59E0B">1차 핵심 수익원 (B2G)</text>
+          <text x="744" y="78" font-size="24" font-weight="800" fill="#FFFFFF">자치구 · 운영사</text>
+          <line x1="744" y1="96" x2="1036" y2="96" stroke="rgba(255,255,255,0.14)"/>
+          <text x="744" y="126" font-size="15" font-weight="800" fill="#F59E0B">월 150만 원 / 상권 (용역비)</text>
+          <text x="744" y="154" font-size="14" font-weight="600" fill="#E2E8F0">+ 순증 목표 달성 시 20% 성과 가산</text>
+          <text x="744" y="180" font-size="13.5" font-weight="500" fill="#9CA3AF">야간 전담 인력 1명 인건비보다 저렴</text>
+
+          <!-- Card 4: 대·중견기업 PoC -->
+          <rect x="1095" y="12" width="325" height="200" rx="18" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+          <text x="1119" y="46" font-size="14" font-weight="700" fill="#D97706">확장 수익원 (B2B PoC)</text>
+          <text x="1119" y="78" font-size="24" font-weight="800" fill="#16181D">카드사 · 플랫폼</text>
+          <line x1="1119" y1="96" x2="1396" y2="96" stroke="rgba(217,119,6,0.22)"/>
+          <text x="1119" y="126" font-size="15" font-weight="800" fill="#D97706">건당 3,000만 원대 (3개월)</text>
+          <text x="1119" y="154" font-size="13.5" font-weight="600" fill="#16181D">BC카드 고정 7천 원 vs AI 동적 비교</text>
+          <text x="1119" y="178" font-size="13.5" font-weight="500" fill="#475569">신한카드 실결제 검증 · 카카오/KT 연계</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Permissions + Settlement Card -->
+    <div class="s4-bottom">
+      <!-- Left Dark Tile: Permissions & Self-Stop -->
+      <div class="tile dark" style="padding:24px 28px;">
+        <div class="tile-title">AI가 선을 넘지 않는 안전장치 · 권한표</div>
+        <div class="auth-grid">
+          <div class="auth-box">
+            <h4>AI가 혼자 결정</h4>
+            <p>오늘 행사 여부, 묶을 가게·동선, 사장님 조건 협상, 대체 섭외, 동의 범위 내 연장·조기 종료, 결산서 작성</p>
+          </div>
+          <div class="auth-box muted">
+            <h4>상인회장이 승인</h4>
+            <p>첫 대외 게시, 예산 한도 초과, 금지 조건 변경, 새로운 캠페인 유형 도입, 일시 정지 캠페인의 최종 종료</p>
+          </div>
+        </div>
+        <div class="kill-rule">
+          스스로 멈춤 규칙 : 혜택비보다 골목 순증 매출 추정이 적은 캠페인은 2주 안에 AI가 일시 정지하고 보고합니다.
+        </div>
+      </div>
+
+      <!-- Right White Tile: Next-Morning Settlement Card -->
+      <div class="tile" style="padding:24px 28px;">
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:8px;">
+          <div class="tile-title" style="margin:0;">다음 날 아침 결산서</div>
+          <span style="font-size:13px; font-weight:700; color:#64748B;">버튼 1회 생성 · 생활인구 보정</span>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; justify-content:center;">
+          <div class="receipt-row">
+            <span class="receipt-k">집행 혜택비 / 예산 한도</span>
+            <span class="receipt-v">185,000원 / 500,000원</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-k">2차 연결 완료 팀 수 (전환율)</span>
+            <span class="receipt-v">37팀 (목표 30%+)</span>
+          </div>
+          <div class="receipt-row">
+            <span class="receipt-k">핵심 성과 지표 (혜택비 1원당 순증)</span>
+            <span class="receipt-v hero-v">3.4원</span>
+          </div>
+          <div style="margin-top:10px; font-size:13.5px; color:#525B6C; font-weight:500;">
+            통한 조합(포차→고깃집)은 유지, 안 통한 조합은 다음 계획에서 자동 제외
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 5 ==================== -->
+<section class="slide">
+  <div class="top-bar">
+    <div class="brand">
+      <strong>needslab</strong>
+      <span class="amber">골목 매니저</span>
+      <span>3분 발표 · 시연 흐름표 & 심사위원 Q&A 방어 가이드</span>
+    </div>
+    <div class="page-num"><strong>05</strong> / 05</div>
+  </div>
+
+  <div class="hero">
+    <h1>3분 시연은 <span class="em">하나의 이야기</span>로 관통합니다.<br>공격 질문 3개는 미리 닫아 둡니다.</h1>
+    <div class="sub">기능 소개 대신 실제 밤 하루가 돌아가는 흐름을 보여 주고,<br>예상 질문을 먼저 짚어 심사위원의 의심을 없앱니다.</div>
+  </div>
+
+  <div class="s5-layout">
+    <!-- Top Full-Width White Tile: 3-Minute Storyline SVG -->
+    <div class="tile" style="padding:22px 28px;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px;">
+        <div class="tile-title" style="margin:0;">3분 발표 · 라이브 시연 타임라인</div>
+        <div style="font-size:14px; font-weight:700; color:#D97706;">폰 3대(회장·사장님·손님) + 큰 화면 실시간 동기화</div>
+      </div>
+
+      <div style="flex:1; display:flex; align-items:center;">
+        <svg viewBox="0 0 1420 145" width="100%" height="145" xmlns="http://www.w3.org/2000/svg" style="font-family: Paperlogy, sans-serif;">
+          <!-- Connecting Line -->
+          <line x1="120" y1="36" x2="1300" y2="36" stroke="#CBD5E1" stroke-width="2.5"/>
+
+          <!-- Step 1 -->
+          <circle cx="130" cy="36" r="10" fill="#16181D"/>
+          <text x="130" y="16" text-anchor="middle" font-size="13.5" font-weight="800" fill="#64748B">0:00 ~ 0:35</text>
+          <rect x="8" y="56" width="244" height="80" rx="14" fill="#F8F9FB" stroke="#E2E5EC"/>
+          <text x="26" y="84" font-size="16" font-weight="800" fill="#16181D">1. 문제 & 성수 2.3%</text>
+          <text x="26" y="108" font-size="13" font-weight="500" fill="#525B6C">상봉 상인회장 인터뷰 인용</text>
+          <text x="26" y="126" font-size="13" font-weight="500" fill="#525B6C">성수 21시 매출 절벽 제시</text>
+
+          <!-- Step 2 (Highlight) -->
+          <circle cx="418" cy="36" r="11" fill="#D97706"/>
+          <text x="418" y="16" text-anchor="middle" font-size="13.5" font-weight="800" fill="#D97706">0:35 ~ 1:20 (라이브 ①)</text>
+          <rect x="284" y="56" width="268" height="80" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+          <text x="302" y="84" font-size="16" font-weight="800" fill="#16181D">2. 목표 입력 → 거절 협상</text>
+          <text x="302" y="108" font-size="13" font-weight="600" fill="#475569">심사위원 QR 거절·조건 입력</text>
+          <text x="302" y="126" font-size="13" font-weight="700" fill="#D97706">AI 대체 가게 섭외 · 이유 출력</text>
+
+          <!-- Step 3 (Highlight) -->
+          <circle cx="716" cy="36" r="11" fill="#D97706"/>
+          <text x="716" y="16" text-anchor="middle" font-size="13.5" font-weight="800" fill="#D97706">1:20 ~ 2:00 (라이브 ②)</text>
+          <rect x="582" y="56" width="268" height="80" rx="14" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.5"/>
+          <text x="600" y="84" font-size="16" font-weight="800" fill="#16181D">3. 손님 QR → 21시 점프</text>
+          <text x="600" y="108" font-size="13" font-weight="600" fill="#475569">1·2차 QR 인증 · 지도 동선</text>
+          <text x="600" y="126" font-size="13" font-weight="700" fill="#D97706">성수 실데이터로 동선 자율 전환</text>
+
+          <!-- Step 4 -->
+          <circle cx="1012" cy="36" r="10" fill="#16181D"/>
+          <text x="1012" y="16" text-anchor="middle" font-size="13.5" font-weight="800" fill="#64748B">2:00 ~ 2:30 (라이브 ③)</text>
+          <rect x="880" y="56" width="264" height="80" rx="14" fill="#F8F9FB" stroke="#E2E5EC"/>
+          <text x="898" y="84" font-size="16" font-weight="800" fill="#16181D">4. 원클릭 아침 결산서</text>
+          <text x="898" y="108" font-size="13" font-weight="500" fill="#525B6C">혜택비 1원당 순증 매출 확인</text>
+          <text x="898" y="126" font-size="13" font-weight="500" fill="#525B6C">안 되는 행사 2주 자율 중단</text>
+
+          <!-- Step 5 -->
+          <circle cx="1294" cy="36" r="10" fill="#16181D"/>
+          <text x="1294" y="16" text-anchor="middle" font-size="13.5" font-weight="800" fill="#64748B">2:30 ~ 3:00</text>
+          <rect x="1174" y="56" width="240" height="80" rx="14" fill="#16181D"/>
+          <text x="1192" y="84" font-size="16" font-weight="800" fill="#FFFFFF">5. 사업성 & 마무리</text>
+          <text x="1192" y="108" font-size="13" font-weight="500" fill="#CBD5E1">달빛야장 25곳 · 월 150만 원</text>
+          <text x="1192" y="126" font-size="13" font-weight="700" fill="#F59E0B">카드사 PoC · 정책 제안</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Bottom Row: Q&A Defense + 3 Pitfalls to Avoid -->
+    <div class="s5-bottom">
+      <div class="tile" style="padding:22px 26px;">
+        <div class="tile-title">심사위원 예상 공격 질문 · 1줄 방어</div>
+        <div class="qa-list">
+          <div class="qa-item">
+            <div class="qa-q">Q1. 평일 밤에 애초에 1차 손님 자체가 적으면 어쩌나?</div>
+            <div class="qa-a"><strong>방어 :</strong> 행사 밤(성수·건대)은 1→2차 이탈 방어가 핵심이고, 평소 밤(상봉)은 상인회 톡채널 타임 특가로 1차 유입부터 여는 2모드 구조입니다.</div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Q2. 바쁜 사장님이 채팅에 답장을 안 하면 안 돌아가지 않나?</div>
+            <div class="qa-a"><strong>방어 :</strong> 영업 전 준비 시간(15~17시)에 상인회장 명의로만 연락하고, 무응답 시 사전 동의 가게에 한해 AI 전화 1회로 보완합니다.</div>
+          </div>
+          <div class="qa-item">
+            <div class="qa-q">Q3. QR과 사장님 입력만으로 순증 매출을 어떻게 믿나?</div>
+            <div class="qa-a"><strong>방어 :</strong> 켠 밤 vs 끈 밤 + 비참여 가게 대조 + 생활인구 보정으로 추정하고, 최종 검증은 신한·BC카드 결제 데이터 PoC로 끝냅니다.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tile dark" style="padding:22px 26px;">
+        <div class="tile-title">발표에서 절대 피할 3가지</div>
+        <div class="dont-list">
+          <div class="dont-item">
+            <div class="dont-title"><span>01</span>화면별 기능 투어 금지</div>
+            <div class="dont-sub">"회장 화면은 이렇고 손님 화면은..." 설명하면 3분이 끝납니다. 하루 운영 스토리 하나로만 밀고 가세요.</div>
+          </div>
+          <div class="dont-item">
+            <div class="dont-title"><span>02</span>열린데이터 7종 나열 금지</div>
+            <div class="dont-sub">데이터 이름 줄줄 읽지 말고, 그 데이터 때문에 AI 판단이 어떻게 달라졌는지 1줄만 짚어 주세요.</div>
+          </div>
+          <div class="dont-item">
+            <div class="dont-title"><span>03</span>"무조건 매출 상승" 과장 금지</div>
+            <div class="dont-sub">"안 되는 조합은 2주 안에 스스로 멈추고 되는 조합만 남긴다"고 말해야 신뢰가 10배 올라갑니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
