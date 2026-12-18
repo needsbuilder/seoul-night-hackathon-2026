@@ -1,0 +1,10 @@
+data/reference
+docs
+*제출*
+*제출*
+.env
+.env.local
+.local-state.json
+.git
+node_modules
+.next
