@@ -34,6 +34,7 @@ import {
 import { useApp } from "./context";
 import { Dish, Night } from "./Art";
 import { AlleyMap } from "./SeoulData";
+import { Finder } from "./Finder";
 
 export function Identity({ shop }: { shop: Shop }) {
   return (
@@ -315,11 +316,20 @@ export function Dashboard() {
   );
 }
 export function Directory() {
-  const { space, e, open } = useApp();
+  const { space, e, open, finding } = useApp();
   const [q, setQ] = useState(""),
     [only, setOnly] = useState(false);
   const localShops = shopsFor(space, e);
-  const candidates = rank(space, e);
+  // 첫 배정에는 나눈 결과를, 사용이 시작되거나 우선순위를 정한 뒤에는 제휴 상태를 보여준다.
+  const first =
+    !e.uses.length &&
+    (e.preference?.criterion || "기본 추천") === "기본 추천";
+  const planned = first ? plan(space, e) : [];
+  const assigned = new Set(planned.map((c) => c.s.id));
+  const candidates = [
+    ...planned,
+    ...rank(space, e).filter((c) => !assigned.has(c.s.id)),
+  ];
   const rows = [
     ...candidates.map((c) => c.s),
     ...localShops.filter((s) => !candidates.some((c) => c.s === s) && !only),
@@ -329,19 +339,26 @@ export function Directory() {
       .toLowerCase()
       .includes(q.trim().toLowerCase()),
   );
-  return (
+  const list = (
     <section className="panel inset stack">
       <div className="between">
         <h2>주변 매장 {localShops.length}곳</h2>
         <Auto />
       </div>
-      <p>
-        {e.venue || "KT&G 상상플래닛"}({e.area || "성수카페거리"}) 기준으로
-        가까우면서 행사 시간에 영업하고, 인원을 많이 받을 수 있는 매장을 먼저
-        보여줘요. 서울시 실시간 상권(OA-21285)과 21~24시 매출 공백(OA-15572)을
-        함께 반영해요.
-      </p>
-      <AlleyMap />
+      {first ? (
+        <p>
+          배정한 인원이 많은 순서예요. 매장을 누르면 제안 조건을 확인하고 한
+          곳씩 제안할 수 있어요.
+        </p>
+      ) : (
+        <p>
+          {e.venue || "KT&G 상상플래닛"}({e.area || "성수카페거리"}) 기준으로
+          가까우면서 행사 시간에 영업하고, 인원을 많이 받을 수 있는 매장을 먼저
+          보여줘요. 서울시 실시간 상권(OA-21285)과 21~24시 매출
+          공백(OA-15572)을 함께 반영해요.
+        </p>
+      )}
+      {!first && <AlleyMap />}
       <button className="btn soft" onClick={() => open("섭외 계획")}>
         <Sparkles />
         조건에 맞춰 섭외 계획 세우기
@@ -388,7 +405,11 @@ export function Directory() {
               <p>{s.info?.menu || s.kind}</p>
               <small>
                 {c
-                  ? c.reason + " · 최대 " + c.count + "명"
+                  ? c.reason +
+                    (assigned.has(s.id) ? " · " : " · 최대 ") +
+                    c.count +
+                    "명" +
+                    (assigned.has(s.id) ? " 배정" : "")
                   : s.info?.address || s.area}
               </small>
             </button>
@@ -401,6 +422,14 @@ export function Directory() {
         직선 기준입니다.
       </small>
     </section>
+  );
+  return first ? (
+    <div className="stack">
+      <Finder />
+      {finding !== e.id && list}
+    </div>
+  ) : (
+    list
   );
 }
 export function Ledger() {

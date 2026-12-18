@@ -1,5 +1,12 @@
 import "pretendard/dist/web/variable/pretendardvariable.css";
 import "./globals.css";
+import { Jua } from "next/font/google";
+const jua = Jua({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-jua",
+  preload: false,
+});
 export const metadata = {
   title: "골목매니저 | 자유식권 제휴 플랫폼",
   description:
@@ -7,7 +14,7 @@ export const metadata = {
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ko">
+    <html lang="ko" className={jua.variable}>
       <body>{children}</body>
     </html>
   );

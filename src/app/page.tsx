@@ -53,7 +53,8 @@ export default function Home() {
   const [ticket, pick] = useState(0),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
-    [toast, say] = useState("");
+    [toast, say] = useState(""),
+    [finding, find] = useState("");
   const started = useRef(false);
   function accept(data?: Space) {
     if (data)
@@ -168,6 +169,7 @@ export default function Home() {
   }
   function go(p: Page, shop?: Shop) {
     open("", shop);
+    find("");
     setPage(p);
     if (p === "참가자") pick(actual);
     window.scrollTo(0, 0);
@@ -200,7 +202,8 @@ export default function Home() {
       if (action === "use") pick(actual);
       if (action === "create") {
         select(data.events[0].id);
-        go("운영 현황");
+        go("매장 찾기");
+        find(data.events[0].id);
       }
       if (action === "register") go("사장님", data.shops[0]);
       if (!stay) setModal("");
@@ -225,6 +228,8 @@ export default function Home() {
         page,
         modal,
         busy,
+        finding,
+        find,
         go,
         open,
         select,

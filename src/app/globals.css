@@ -1261,3 +1261,230 @@ nav button {
   font-size: 13px;
   line-height: 1.55;
 }
+
+/* 매장 찾기: 로딩과 배정 결과 */
+.finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  grid-template-rows: minmax(610px, auto) auto;
+}
+.finder .finderMap {
+  width: 100%;
+  height: 100%;
+  background: #f1effb;
+  display: block;
+}
+.finderMap text {
+  font-family: var(--font-jua), "Pretendard Variable", sans-serif;
+}
+.finderMap .finderMeter {
+  font-family: "Pretendard Variable", sans-serif;
+  font-size: 13px;
+  fill: #6d6797;
+}
+.finderName {
+  font-size: 17px;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: #f1effb;
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.finderCount {
+  font-size: 18px;
+  fill: white;
+  text-anchor: middle;
+}
+.finderPin {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.finderPin:focus-visible {
+  outline: 3px solid #a498fe;
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.finderHeat {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.searching .finderPin {
+  cursor: default;
+}
+.finderWalker > g {
+  animation: finder-hop 0.5s ease-in-out infinite;
+}
+@keyframes finder-hop {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+.finderSide {
+  padding: 26px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+.finderSide h2 {
+  display: block;
+  font-size: 25px;
+  font-weight: 790;
+  letter-spacing: -0.045em;
+  line-height: 1.25;
+}
+.finderSide h2 span {
+  display: block;
+}
+.finderSide .between {
+  align-items: flex-start;
+}
+.finderSide > div > p {
+  margin-top: 8px;
+  color: var(--dim);
+}
+.finderWait {
+  justify-content: center;
+  gap: 0;
+}
+.finderWait h2 {
+  font: 400 40px/1.22 var(--font-jua), "Pretendard Variable", sans-serif;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.finderWait p {
+  margin-top: 8px;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--ink);
+}
+.finderWait p span {
+  display: inline-block;
+  animation: finder-rise 0.26s both;
+}
+.finderWait .link {
+  align-self: flex-start;
+  margin-top: 22px;
+  min-height: 40px;
+}
+.finderTicks {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+}
+.finderTicks i {
+  width: 26px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--ink);
+  opacity: 0.18;
+  transition: opacity 0.25s;
+}
+.finderTicks [data-on="true"] {
+  opacity: 1;
+}
+.finderGroup {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.finderGroup h3 {
+  font-size: 16px;
+  font-weight: 720;
+  gap: 8px;
+}
+.finderGroup h3 i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.finderGroup h3 b {
+  margin-left: auto;
+  font-weight: 720;
+}
+.finderGroup > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+.finderGroup button {
+  font-size: 14px;
+  font-weight: 600;
+  gap: 4px;
+  min-height: 32px;
+}
+.finderGroup button b {
+  font-weight: 780;
+}
+.finderAction {
+  margin-top: auto;
+}
+.finderAction .btn {
+  min-height: 50px;
+  font-size: 15px;
+}
+.finderSource {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  padding: 12px 28px;
+  font-size: 12px;
+}
+.revealed > div {
+  animation: finder-rise 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+@keyframes finder-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@media (max-width: 960px) {
+  .finder {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .finder .finderMap {
+    max-height: 540px;
+  }
+  .finderWait {
+    order: -1;
+    padding-bottom: 18px;
+  }
+}
+@media (max-width: 760px) {
+  .finderSide {
+    padding: 22px 16px 20px;
+  }
+  .finderSide h2 {
+    font-size: 23px;
+  }
+  .finderWait h2 {
+    font-size: 28px;
+  }
+  .finderWait p {
+    font-size: 15px;
+  }
+  .finderWait .link {
+    margin-top: 12px;
+  }
+  .finderName {
+    font-size: 22px;
+  }
+  .finderCount {
+    font-size: 21px;
+  }
+  .finderMap .finderMeter {
+    font-size: 18px;
+  }
+  .finderSource {
+    padding: 12px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .finder *,
+  .revealed > div {
+    animation: none;
+    transition: none;
+  }
+}

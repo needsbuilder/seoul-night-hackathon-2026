@@ -1,4 +1,5 @@
 import { invite, gap, rank, clock, type EventData, type Space } from "./market";
+import { spread } from "./spread";
 export const criteria = [
   "야간 공백 우선",
   "혼자 먹기",
@@ -74,6 +75,22 @@ export function plan(space: Space, e: EventData) {
       return [{ ...c, score: c.score + weight, why }];
     })
     .sort((a, b) => b.score - a.score);
+  // 첫 배정은 한산한 곳에 많이 가도록 나눈다. 식권 사용이 시작된 뒤 모자란
+  // 인원과 운영진이 우선순위를 정한 경우는 점수 순서로 채운다.
+  if (rule === "기본 추천" && !e.uses.length) {
+    const shares = new Map(
+      spread(space, e, left).rows.map((x) => [x.s.id, x]),
+    );
+    return rows
+      .flatMap((c) => {
+        const share = shares.get(c.s.id);
+        if (!share?.count) return [];
+        // 한 시각의 실시간 표기 대신 실제로 나눌 때 쓴 값을 근거로 보여준다.
+        const reason = `21~24시 매출 ${share.latePct}% (서울 평균 ${share.seoulLatePct}%)`;
+        return [{ ...c, count: share.count, reason }];
+      })
+      .sort((a, b) => b.count - a.count);
+  }
   return rows.flatMap((c) => {
     if (left <= 0) return [];
     const count = Math.min(left, c.count);

@@ -23,7 +23,10 @@ import { seoulMeta } from "@/lib/seoul";
 function Create() {
   const { e, space, busy, run, modal } = useApp(),
     newEvent = modal === "새 행사 등록";
-  const [venueText, setVenueText] = useState(e.venue || "KT&G 상상플래닛");
+  const [venueText, setVenueText] = useState(e.venue || "KT&G 상상플래닛"),
+    [people, setPeople] = useState("60"),
+    [price, setPrice] = useState("15000");
+  const budget = Number(people) * Number(price);
   const areaOptions = Array.from(
     new Set([
       e.area || areas[0],
@@ -38,10 +41,10 @@ function Create() {
         const data = fields(ev);
         run(
           newEvent ? "create" : "register",
-          { ...data, auto: data.auto === "on" },
           newEvent
-            ? "주변 매장과 상권 데이터를 연결해 모집을 시작했어요."
-            : "등록한 매장으로 전환했어요.",
+            ? { ...data, budget: String(budget), auto: data.auto === "on" }
+            : data,
+          newEvent ? "" : "등록한 매장으로 전환했어요.",
         );
       }}
     >
@@ -87,13 +90,15 @@ function Create() {
           </label>
           <div className="pair">
             <label>
-              식권 예산 (원)
+              신청 인원 (명)
               <input
                 type="number"
-                name="budget"
+                name="people"
                 min="1"
+                max="500"
                 required
-                defaultValue="600000"
+                value={people}
+                onChange={(ev) => setPeople(ev.target.value)}
               />
             </label>
             <label>
@@ -102,11 +107,16 @@ function Create() {
                 type="number"
                 name="price"
                 min="1"
+                max="1000000"
                 required
-                defaultValue="15000"
+                value={price}
+                onChange={(ev) => setPrice(ev.target.value)}
               />
             </label>
           </div>
+          <p className="notice between">
+            필요한 식권 예산 <b>{amount(budget)}</b>
+          </p>
         </>
       ) : (
         <>
@@ -161,8 +171,8 @@ function Create() {
             <input name="due" type="date" required defaultValue={e.due} />
           </label>
           <label className="row">
-            <input name="auto" type="checkbox" defaultChecked />
-            부족한 인원만큼 매장에 자동 제안
+            <input name="auto" type="checkbox" />
+            찾은 매장에 확인 없이 바로 제안
           </label>
           <small>
             서울 장소를 입력하면 카카오맵으로 주변 식당을 찾고, 가장 가까운
@@ -179,7 +189,7 @@ function Create() {
         {busy && newEvent
           ? "주변 매장·상권 조회 중…"
           : newEvent
-            ? "등록하고 모집 시작"
+            ? "등록하고 매장 찾기"
             : "매장 등록하기"}
       </button>
     </form>
@@ -534,6 +544,15 @@ export function Sheet({ error }: { error: string }) {
                   OpenAPI 수집, 서울 주요 {seoulMeta.sales.districtCount}개 상권).
                   17~21시 대비 21~24시 매출 공백률을 계산해 AI 섭외 우선순위와
                   제안 근거에 활용합니다.
+                </p>
+              </div>
+              <div className="sourceBlock">
+                <b>새 행사의 인원을 나누는 방법</b>
+                <p>
+                  업종이 덜 붐빈 정도와 21~24시 매출 비중이 서울 평균보다 낮은
+                  정도를 반반 반영해 여유를 추정하고, 매장 최대 인원과 행사 시간에
+                  여는 만큼 곱해 나눕니다. 가게별 빈자리가 아니라 동네·업종 단위
+                  추정입니다.
                 </p>
               </div>
               <div className="sourceBlock">

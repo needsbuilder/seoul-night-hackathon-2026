@@ -23,6 +23,9 @@ export type App = {
   page: Page;
   modal: Modal;
   busy: boolean;
+  /** 매장 찾기 로딩을 재생 중인 행사 */
+  finding: string;
+  find: (event: string) => void;
   go: (p: Page, shop?: Shop) => void;
   open: (m: Modal, shop?: Shop) => void;
   select: (event: string) => void;

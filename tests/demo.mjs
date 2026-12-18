@@ -63,8 +63,11 @@ try {
   await seen("매장에 확인 요청을 보냈어요.");
   await click("새 행사 등록");
   await p.locator("[name=name]").fill("두 번째 행사");
-  await click("등록하고 모집 시작");
+  await click("등록하고 매장 찾기");
   await seen("두 번째 행사");
+  await seen("60명이 문제없이 이용할 매장을 찾고 있어요");
+  await click("바로 보기");
+  await seen("60명이 덜 붐비게 먹을 10곳을 골랐어요");
   await role("사장님");
   await click("매장 등록");
   await p.locator("[name=name]").fill("시연 매장");
@@ -84,6 +87,9 @@ try {
   await second.getByText("시연 매장", { exact: true }).waitFor();
   await click("닫기");
   await p.locator("nav").getByText("매장 찾기").click();
+  await seen("어디가 한산한지 분석했어요");
+  await p.locator("h1 button").click();
+  await p.getByRole("button", { name: /성수 야간 해커톤/ }).click();
   await seen("성수카페거리 골목 분포도");
   await click("데이터 출처");
   await seen("서울 열린데이터광장 2종 결합");
@@ -94,7 +100,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "OK · 제안, 협상, QR 영상 인식, 사용, 정산 이의, 신규 행사, 신규 매장, 지원 승인, 공간 공유, 골목 분포도, 열린데이터 2종, 모바일 너비",
+    "OK · 제안, 협상, QR 영상 인식, 사용, 정산 이의, 신규 행사, 매장 찾기, 신규 매장, 지원 승인, 공간 공유, 골목 분포도, 열린데이터 2종, 모바일 너비",
   );
 } catch (err) {
   console.error((await p.locator("body").innerText()).slice(-650));
