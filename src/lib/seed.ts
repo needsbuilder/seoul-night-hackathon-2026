@@ -4,7 +4,6 @@ import {
   amount,
   areas,
   kinds,
-  nowKstMinutes,
   proposal,
   type Shop,
   type EventData,
@@ -57,8 +56,8 @@ export function seed(id: string): Space {
     uses: [],
     logs: [],
   };
-  const realNow = nowKstMinutes();
-  const ago = (mins: number) => (((realNow - mins) % 1440) + 1440) % 1440;
+  const nowMs = Date.now();
+  const minAgo = (m: number) => nowMs - m * 60_000;
   const used = [11, 7, 6, 0, 0];
   used.forEach((n, i) => {
     const s = shops[i],
@@ -82,15 +81,16 @@ export function seed(id: string): Space {
       e.uses.push({
         ticket: e.uses.length + 1,
         shop: s.id,
-        time: ago(2 + (n - k) * 4 + i * 2),
+        time: t.from + Math.floor(((1258 - t.from) * (k + 1)) / n) - i * 4,
       });
   });
+  e.uses.sort((a, b) => a.time - b.time);
   e.logs = [
-    { time: ago(0), text: "키키에서 6명 제휴 신청" },
-    { time: ago(2), text: "백옥 성수 식권 사용 · " + amount(e.price) },
-    { time: ago(6), text: "꿉당 성수 식권 사용 · " + amount(e.price) },
-    { time: ago(10), text: "뼈탄집 성수역점 식권 사용 · " + amount(e.price) },
-    { time: ago(20), text: "육전국밥 성수역점에 12명 제휴 제안" },
+    { time: 1260, at: minAgo(1), text: "키키에서 6명 제휴 신청" },
+    { time: 1258, at: minAgo(3), text: "백옥 성수 식권 사용 · " + amount(e.price) },
+    { time: 1254, at: minAgo(7), text: "꿉당 성수 식권 사용 · " + amount(e.price) },
+    { time: 1250, at: minAgo(11), text: "뼈탄집 성수역점 식권 사용 · " + amount(e.price) },
+    { time: 1240, at: minAgo(20), text: "육전국밥 성수역점에 12명 제휴 제안" },
   ];
   return { id, version: 1, shops, signals, events: [e] };
 }

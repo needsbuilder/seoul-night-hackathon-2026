@@ -586,7 +586,7 @@ button.tr:hover,
 }
 .timeline div {
   display: grid;
-  grid-template-columns: 55px 1fr;
+  grid-template-columns: 60px 1fr;
   padding-bottom: 17px;
   position: relative;
   padding-left: 20px;

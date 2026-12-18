@@ -58,7 +58,7 @@ export type EventData = {
   auto: boolean;
   deals: Deal[];
   uses: { ticket: number; shop: string; time: number }[];
-  logs: { time: number; text: string }[];
+  logs: { time: number; text: string; at?: number }[];
 };
 export type Space = {
   id: string;
@@ -80,16 +80,19 @@ export const clock = (n: number) => {
   const safe = ((Math.floor(n) % 1440) + 1440) % 1440;
   return pad(Math.floor(safe / 60)) + ":" + pad(safe % 60);
 };
-export function nowKstMinutes() {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Asia/Seoul",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false,
-  }).formatToParts(new Date());
-  const h = Number(parts.find((p) => p.type === "hour")?.value || 0) % 24;
-  const m = Number(parts.find((p) => p.type === "minute")?.value || 0);
-  return h * 60 + m;
+export function relativeTime(
+  at?: number,
+  fallbackMinutes?: number,
+  nowMs = Date.now(),
+) {
+  if (!at) return clock(fallbackMinutes ?? 0);
+  const diffSec = Math.max(0, Math.floor((nowMs - at) / 1000));
+  if (diffSec < 60) return "방금";
+  const mins = Math.floor(diffSec / 60);
+  if (mins < 60) return mins + "분 전";
+  const hours = Math.floor(mins / 60);
+  if (hours < 24) return hours + "시간 전";
+  return Math.floor(hours / 24) + "일 전";
 }
 export const span = (a: number, b: number) =>
   clock(a) + " ~ " + (b >= 1440 && a < 1440 ? "다음 날 " : "") + clock(b);
@@ -257,7 +260,7 @@ export function payment(e: EventData) {
   );
 }
 export function log(e: EventData, text: string) {
-  e.logs.unshift({ time: nowKstMinutes(), text });
+  e.logs.unshift({ time: e.now, at: Date.now(), text });
 }
 export function invite(e: EventData, c: ReturnType<typeof rank>[number]) {
   const { s, from, until, count } = c;

@@ -1,5 +1,5 @@
 import { plan, waiting, unassigned } from "@/lib/planner";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -23,6 +23,7 @@ import {
   issued,
   mismatch,
   rank,
+  relativeTime,
   remaining,
   settlement,
   shopsFor,
@@ -56,11 +57,16 @@ export function Badge({ value }: { value: string }) {
 }
 export function Timeline({ all = false }: { all?: boolean }) {
   const { e } = useApp();
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  useEffect(() => {
+    const t = setInterval(() => setNowMs(Date.now()), 30_000);
+    return () => clearInterval(t);
+  }, []);
   return (
     <div className="timeline">
-      {e.logs.slice(0, all ? undefined : 4).map(({ time, text }, i) => (
+      {e.logs.slice(0, all ? undefined : 4).map(({ time, at, text }, i) => (
         <div key={i}>
-          <time>{clock(time)}</time>
+          <time>{relativeTime(at, time, nowMs)}</time>
           <span>{text}</span>
         </div>
       ))}
