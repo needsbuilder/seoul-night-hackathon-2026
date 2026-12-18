@@ -3,8 +3,18 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { Bike, CheckCircle2, Clock, MapPin, QrCode, Sparkles, Train } from "lucide-react";
+import {
+  ArrowLeft,
+  Bike,
+  CheckCircle2,
+  MapPin,
+  QrCode,
+  Sparkles,
+  Ticket,
+  Train,
+} from "lucide-react";
 import { TopNav } from "@/components/TopNav";
+import { QrCodeBox } from "@/components/QrCodeBox";
 import { formatLastTrainCountdown } from "@/lib/time";
 import type { AppState, GuestTrip, SeoulLivePayload, Store } from "@/lib/types";
 
@@ -15,7 +25,6 @@ export default function GuestQrPage() {
 
   const [state, setState] = useState<AppState | null>(null);
   const [live, setLive] = useState<SeoulLivePayload | null>(null);
-  const [activeTrip, setActiveTrip] = useState<GuestTrip | null>(null);
   const [redeemedTrip, setRedeemedTrip] = useState<GuestTrip | null>(null);
   const [busyStoreId, setBusyStoreId] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -31,14 +40,13 @@ export default function GuestQrPage() {
 
   useEffect(() => {
     loadAll();
-    const id = setInterval(loadAll, 4500);
+    const id = setInterval(loadAll, 4000);
     return () => clearInterval(id);
   }, []);
 
   const primaryStores = state?.stores.filter((s) => s.role === "primary") || [];
   const fromStore = state?.stores.find((s) => s.id === storeId) || primaryStores[0];
 
-  // Filter available 2nd-round stores: accepted, different category from 1st store, top 2 sorted by least occupancy
   const recommendedSecondaries: Store[] = (state?.stores || [])
     .filter(
       (s) =>
@@ -49,7 +57,6 @@ export default function GuestQrPage() {
     .sort((a, b) => a.occupancy / Math.max(1, a.capacity) - b.occupancy / Math.max(1, b.capacity))
     .slice(0, 2);
 
-  // Fallback if category filter leaves < 2
   const displaySecondaries =
     recommendedSecondaries.length >= 2
       ? recommendedSecondaries
@@ -57,7 +64,6 @@ export default function GuestQrPage() {
           .filter((s) => s.role === "secondary" && s.status === "accepted")
           .slice(0, 2);
 
-  // Subway last train (2호선 성수/뚝섬)
   const seongsuTrain =
     live?.lastTrains?.find((t) => t.station === "성수" && t.line.includes("02")) ||
     live?.lastTrains?.[0] || {
@@ -70,19 +76,6 @@ export default function GuestQrPage() {
   const countdown = formatLastTrainCountdown(seongsuTrain.lastTime, state?.campaign.simulatedTime);
   const nearestBike = live?.seongsu?.bikes?.[0];
 
-  async function handleCheckin1st() {
-    if (!fromStore) return;
-    setErrorMsg(null);
-    const res = await fetch("/api/guest/visit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "checkin_1st", fromStoreId: fromStore.id }),
-    });
-    const data = await res.json();
-    if (data.trip) setActiveTrip(data.trip);
-    if (data.state) setState(data.state);
-  }
-
   async function handleRedeem2nd(toStore: Store) {
     if (!fromStore || busyStoreId) return;
     setBusyStoreId(toStore.id);
@@ -93,7 +86,6 @@ export default function GuestQrPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: "redeem_2nd",
-          tripId: activeTrip?.id,
           fromStoreId: fromStore.id,
           toStoreId: toStore.id,
         }),
@@ -111,183 +103,224 @@ export default function GuestQrPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f1f3f6] text-zinc-900">
-      <TopNav onReset={loadAll} />
+    <div className="flex min-h-screen flex-col bg-[#f2f0ea] text-[#111318]">
+      <div className="hidden lg:block">
+        <TopNav onReset={loadAll} />
+      </div>
 
-      <main className="mx-auto w-full max-w-[460px] flex-1 px-3 py-5 sm:px-4">
-        {/* 1st Store Switcher for demo */}
-        <div className="mb-3 flex items-center gap-1.5 overflow-x-auto pb-1">
-          <span className="shrink-0 text-[11px] font-semibold text-zinc-500">1차 가게:</span>
-          {primaryStores.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              onClick={() => {
-                setRedeemedTrip(null);
-                setActiveTrip(null);
-                router.push(`/guest/${s.id}`);
-              }}
-              className={`shrink-0 rounded-full border px-3 py-1 text-xs font-semibold ${
-                s.id === fromStore?.id
-                  ? "border-zinc-900 bg-zinc-900 text-white"
-                  : "border-zinc-200 bg-white text-zinc-600"
-              }`}
-            >
-              {s.name}
-            </button>
-          ))}
-        </div>
-
-        {/* Smartphone Card */}
-        <div className="overflow-hidden rounded-[28px] border border-zinc-200 bg-white shadow-sm">
-          {/* Header */}
-          <div className="bg-[#11151f] px-5 pt-5 pb-4 text-white">
-            <div className="flex items-center justify-between text-[11px] text-amber-400">
-              <span className="inline-flex items-center gap-1 font-semibold">
-                <QrCode className="h-3.5 w-3.5" /> 앱 설치 없는 QR 2차 안내
-              </span>
-              <span className="tabular-nums text-zinc-400">기준 시각 {state?.campaign.simulatedTime || "19:30"}</span>
+      <main className="mx-auto flex w-full max-w-[1040px] flex-1 items-start justify-center gap-8 px-3 py-4 lg:px-6 lg:py-8">
+        {/* Mobile Boarding-Pass Style Night Alley Pass */}
+        <div className="w-full max-w-[410px] shrink-0">
+          {/* Mobile tiny top bar */}
+          <div className="mb-3 flex items-center justify-between px-1 lg:hidden">
+            <Link href="/" className="inline-flex items-center gap-1 text-xs font-bold text-zinc-600">
+              <ArrowLeft className="h-3.5 w-3.5" /> 홈
+            </Link>
+            <div className="flex gap-1">
+              {primaryStores.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => {
+                    setRedeemedTrip(null);
+                    router.push(`/guest/${s.id}`);
+                  }}
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                    s.id === fromStore?.id ? "bg-[#111318] text-white" : "bg-white text-zinc-600"
+                  }`}
+                >
+                  {s.name.split(" ")[0]}
+                </button>
+              ))}
             </div>
-            <h1 className="mt-2 text-2xl font-extrabold tracking-tight">2차, 어디로 갈까요?</h1>
-            <p className="mt-1 text-xs text-zinc-300">
-              <strong className="text-white">{fromStore?.name || "제주한잔"}</strong>에서 1차 인증 완료 · 40분 동안 유효
-            </p>
-            {!activeTrip && !redeemedTrip && (
-              <button
-                type="button"
-                onClick={handleCheckin1st}
-                className="mt-3 rounded-lg bg-white/10 px-3 py-1.5 text-[11px] font-semibold text-amber-300 hover:bg-white/20"
-              >
-                + 1차 QR 스캔 기록 남기기
-              </button>
-            )}
-            {activeTrip && !redeemedTrip && (
-              <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-emerald-500/20 px-3 py-1 text-[11px] font-semibold text-emerald-300">
-                <CheckCircle2 className="h-3.5 w-3.5" /> {activeTrip.guestCode} 1차 인증 기록됨
-              </div>
-            )}
           </div>
 
-          <div className="p-5">
-            {errorMsg && (
-              <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs font-medium text-rose-700">
-                {errorMsg}
+          <div className="overflow-hidden rounded-[32px] border border-black/8 bg-white shadow-2xl">
+            {/* Dark Obsidian Ticket Top */}
+            <div className="night-glow px-6 pt-6 pb-5 text-white">
+              <div className="flex items-center justify-between text-[11px]">
+                <span className="inline-flex items-center gap-1.5 font-bold text-amber-400">
+                  <Ticket className="h-3.5 w-3.5" /> 성수 골목 2차 패스
+                </span>
+                <span className="rounded-full bg-white/10 px-2.5 py-0.5 tabular-nums text-[10.5px] font-semibold text-zinc-300">
+                  40분 유효 · {state?.campaign.simulatedTime || "19:30"}
+                </span>
               </div>
-            )}
 
-            {/* Redeemed Success Card */}
-            {redeemedTrip ? (
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-5 text-center">
-                <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600" />
-                <div className="mt-2 text-xs font-bold text-emerald-800">{redeemedTrip.guestCode} · 2차 QR 인증 완료</div>
-                <h2 className="mt-1 text-xl font-extrabold text-zinc-900">{redeemedTrip.toStoreName}</h2>
-                <p className="mt-2 rounded-xl bg-white px-3.5 py-2.5 text-sm font-bold text-amber-800 shadow-2xs">
-                  {redeemedTrip.benefitText}
-                </p>
-                <p className="mt-3 text-xs leading-relaxed text-zinc-600">
-                  이 화면을 사장님께 보여 주세요. 혜택 비용({redeemedTrip.benefitCostWon.toLocaleString()}원)은
-                  성수 상인회 지원 예산에서 자동 정산됩니다.
-                </p>
-                <div className="mt-4 flex flex-col gap-2">
-                  <Link
-                    href="/stage"
-                    className="rounded-xl bg-zinc-900 py-2.5 text-xs font-bold text-white hover:bg-zinc-800"
-                  >
-                    큰 화면 지도에서 내 이동 동선 보기 →
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setRedeemedTrip(null);
-                      setActiveTrip(null);
-                    }}
-                    className="rounded-xl border border-zinc-300 bg-white py-2 text-xs font-semibold text-zinc-700"
-                  >
-                    다른 팀으로 다시 체험하기
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <>
-                <div className="mb-3 flex items-center justify-between text-xs">
-                  <span className="font-bold text-zinc-800">지금 바로 갈 수 있는 2차 추천 2곳</span>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700">
-                    <Sparkles className="h-3 w-3" /> 다른 업태 · 자리 확인됨
-                  </span>
-                </div>
+              <h1 className="font-display mt-3 text-[26px] font-extrabold leading-tight tracking-tight">
+                {redeemedTrip ? "2차 혜택이 준비됐어요" : "2차, 어디로 갈까요?"}
+              </h1>
+              <p className="mt-1.5 text-xs text-zinc-300">
+                <strong className="text-white">{fromStore?.name || "제주한잔"}</strong> 1차 인증 완료 ·
+                지금 자리 있는 다른 업태 2곳만 골랐어요
+              </p>
+            </div>
 
-                <div className="space-y-3">
-                  {displaySecondaries.map((s) => (
-                    <div key={s.id} className="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-4">
+            {/* Ticket Body */}
+            <div className="p-5">
+              {errorMsg && (
+                <div className="mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
+                  {errorMsg}
+                </div>
+              )}
+
+              {redeemedTrip ? (
+                <div className="animate-stamp rounded-3xl border border-emerald-200 bg-gradient-to-b from-emerald-50/90 to-white p-5 text-center">
+                  <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-600 text-white shadow-md shadow-emerald-600/25">
+                    <CheckCircle2 className="h-6 w-6" />
+                  </div>
+                  <div className="mt-3 inline-block rounded-full bg-emerald-100 px-3 py-0.5 text-[11px] font-extrabold text-emerald-800">
+                    {redeemedTrip.guestCode} · 2차 QR 인증 완료
+                  </div>
+                  <h2 className="font-display mt-2 text-2xl font-extrabold text-[#111318]">
+                    {redeemedTrip.toStoreName}
+                  </h2>
+
+                  <div className="mt-3 rounded-2xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-extrabold text-amber-950">
+                    {redeemedTrip.benefitText}
+                  </div>
+
+                  <p className="mt-3 text-xs leading-relaxed text-zinc-500">
+                    이 화면을 사장님께 보여 주세요. 혜택비({redeemedTrip.benefitCostWon.toLocaleString()}원)는
+                    성수 상인회 지원 예산에서 자동 정산됩니다.
+                  </p>
+
+                  <div className="mt-4 flex flex-col gap-2">
+                    <Link
+                      href="/stage"
+                      className="rounded-2xl bg-[#111318] py-3 text-xs font-extrabold text-white hover:bg-zinc-800"
+                    >
+                      큰 화면 지도에서 내 이동 동선 보기 →
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => setRedeemedTrip(null)}
+                      className="rounded-2xl border border-black/10 bg-white py-2.5 text-xs font-bold text-zinc-600 hover:bg-zinc-50"
+                    >
+                      다른 팀으로 한 번 더 체험하기
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-3.5">
+                  {displaySecondaries.map((s, idx) => (
+                    <div
+                      key={s.id}
+                      className="rounded-3xl border border-black/[0.08] bg-[#faf9f6] p-4 transition hover:border-amber-400"
+                    >
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <h3 className="text-base font-extrabold text-zinc-900">{s.name}</h3>
-                            <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
-                              사장님 확인 자리 있음
-                            </span>
+                            <span className="font-display text-xs font-extrabold text-amber-700">0{idx + 1}</span>
+                            <h3 className="font-display text-lg font-extrabold text-[#111318]">{s.name}</h3>
                           </div>
-                          <p className="mt-0.5 flex items-center gap-1 text-xs text-zinc-500">
-                            <MapPin className="h-3 w-3" /> {s.displayCategory} · 도보 {s.walkMinFromHub}분 · {s.address}
+                          <p className="mt-0.5 flex items-center gap-1 text-[11.5px] text-zinc-500">
+                            <MapPin className="h-3 w-3 shrink-0" /> {s.displayCategory} · 도보 {s.walkMinFromHub}분
                           </p>
                         </div>
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-[10.5px] font-extrabold text-emerald-800">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
+                          자리 있음
+                        </span>
                       </div>
 
-                      <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50/80 px-3 py-2 text-xs font-bold text-amber-950">
-                        혜택: {s.defaultBenefit}
+                      <div className="mt-3 rounded-2xl bg-amber-500/12 px-3.5 py-2.5">
+                        <div className="text-[10.5px] font-bold text-amber-800">상인회 지원 혜택 (사장님 부담 0원)</div>
+                        <div className="mt-0.5 text-[13px] font-extrabold text-[#111318]">{s.defaultBenefit}</div>
                       </div>
 
                       {s.conditions && (
-                        <p className="mt-2 text-[11px] text-zinc-600">사장님 안내: {s.conditions}</p>
+                        <p className="mt-2 text-[11px] font-medium text-zinc-500">안내: {s.conditions}</p>
                       )}
 
                       <button
                         type="button"
                         disabled={busyStoreId !== null}
                         onClick={() => handleRedeem2nd(s)}
-                        className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 py-2.5 text-xs font-bold text-white transition hover:bg-zinc-800 disabled:opacity-50"
+                        className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#111318] py-3 text-xs font-extrabold text-white transition hover:bg-zinc-800 disabled:opacity-50"
                       >
                         <QrCode className="h-3.5 w-3.5 text-amber-400" />
-                        {busyStoreId === s.id ? "2차 QR 인증 처리 중..." : `${s.name} 도착 · 2차 QR 인증하기`}
+                        {busyStoreId === s.id ? "2차 QR 인증 중..." : `${s.name} 도착 · 2차 혜택 인증`}
                       </button>
                     </div>
                   ))}
                 </div>
+              )}
+            </div>
 
-                <p className="mt-3 text-center text-[11px] text-zinc-500">
-                  혜택은 성수 상인회 지원 예산으로 드립니다. 2차 가게 도착 후 QR을 한 번 더 찍어 주세요.
-                </p>
-              </>
-            )}
+            {/* Perforated Ticket Divider */}
+            <div className="ticket-divider mx-0" />
 
-            {/* Subway Last Train & Ttareungi Transit Card */}
-            <div className="mt-5 rounded-2xl border border-zinc-900 bg-zinc-950 p-4 text-white">
+            {/* Compact Live Transit & Ttareungi Footer */}
+            <div className="bg-[#faf9f6] px-5 py-4">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-400">
-                  <Train className="h-4 w-4" />
-                  막차까지 {countdown.remainingText}
-                </div>
-                <span className="inline-flex items-center gap-1 text-[11px] text-zinc-400">
-                  <Clock className="h-3 w-3" /> 참고용 (OA-15492)
+                <span className="flex items-center gap-1.5 text-xs font-extrabold text-[#111318]">
+                  <Train className="h-4 w-4 text-amber-600" />
+                  막차까지 <span className="text-amber-700">{countdown.remainingText}</span>
                 </span>
-              </div>
-              <div className="mt-1.5 text-xs text-zinc-200 tabular-nums">
-                {seongsuTrain.line} {seongsuTrain.station}역 {seongsuTrain.direction} 막차{" "}
-                <strong>{countdown.formattedLastTime}</strong> ({seongsuTrain.destination}행)
+                <span className="tabular-nums text-[11px] font-semibold text-zinc-500">
+                  {seongsuTrain.line} {seongsuTrain.station}역 {countdown.formattedLastTime}
+                </span>
               </div>
 
-              <div className="mt-3 flex items-center justify-between border-t border-white/10 pt-2.5 text-xs">
-                <span className="flex items-center gap-1.5 text-zinc-300">
-                  <Bike className="h-4 w-4 text-emerald-400" />
-                  {nearestBike ? nearestBike.name : "514. 성수사거리 버스정류장 앞"}
+              <div className="mt-2.5 flex items-center justify-between rounded-2xl border border-black/[0.06] bg-white px-3.5 py-2.5 text-xs">
+                <span className="flex items-center gap-1.5 truncate text-zinc-600">
+                  <Bike className="h-4 w-4 shrink-0 text-emerald-600" />
+                  <span className="truncate">{nearestBike ? nearestBike.name : "514. 성수사거리 정류장"}</span>
                 </span>
-                <span className="tabular-nums font-bold text-emerald-300">
-                  따릉이 {nearestBike?.available ?? 37}대 대여 가능
+                <span className="ml-2 shrink-0 tabular-nums font-extrabold text-emerald-700">
+                  {nearestBike?.available ?? 37}대 대여 가능
                 </span>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Desktop Companion Panel */}
+        <aside className="hidden flex-1 space-y-5 lg:block">
+          <div className="card-paper rounded-[26px] p-6">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-700">
+              <Sparkles className="h-3.5 w-3.5" /> 손님 2차 이동 체험 (앱 설치 없음)
+            </span>
+            <h2 className="font-display mt-1.5 text-2xl font-extrabold text-[#111318]">
+              1차 식사 후, 헛걸음 없는 2차 연결
+            </h2>
+            <p className="mt-2 text-xs leading-relaxed text-zinc-600">
+              1차 가게와 <strong>업태가 겹치지 않고</strong>, 사장님이 방금 받을 수 있다고 답한 한산한 2차 가게 2곳만
+              실시간으로 추천합니다. 2차 인증을 누르면 <strong>큰 화면 카카오맵에 1차 → 2차 이동선</strong>이 즉시 그려집니다.
+            </p>
+
+            <div className="mt-4">
+              <div className="text-[11px] font-bold text-zinc-500">1차 가게 변경</div>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {primaryStores.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    onClick={() => {
+                      setRedeemedTrip(null);
+                      router.push(`/guest/${s.id}`);
+                    }}
+                    className={`rounded-full border px-3 py-1 text-xs font-bold transition ${
+                      s.id === fromStore?.id
+                        ? "border-[#111318] bg-[#111318] text-white"
+                        : "border-black/10 bg-[#f7f6f2] text-zinc-700 hover:border-black/25"
+                    }`}
+                  >
+                    {s.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <QrCodeBox
+            path={`/guest/${fromStore?.id || "store-1"}`}
+            size={132}
+            label="내 휴대폰으로 2차 패스 열기"
+            sublabel="현장 1차 가게 테이블 QR과 동일한 화면입니다"
+          />
+        </aside>
       </main>
     </div>
   );

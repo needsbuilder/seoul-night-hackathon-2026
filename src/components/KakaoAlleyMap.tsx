@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { Moon, Sun } from "lucide-react";
 import type { GuestTrip, Store } from "@/lib/types";
 
 declare global {
@@ -15,6 +16,7 @@ declare global {
         CustomOverlay: new (options: {
           position: unknown;
           content: string | HTMLElement;
+          xAnchor?: number;
           yAnchor?: number;
           zIndex?: number;
         }) => { setMap: (map: unknown) => void };
@@ -30,13 +32,32 @@ declare global {
   }
 }
 
-const STATUS_META: Record<Store["status"], { label: string; bg: string; ring: string; text: string }> = {
-  accepted: { label: "2차 추천중", bg: "#f59e0b", ring: "rgba(245,158,11,0.35)", text: "#111827" },
-  negotiating: { label: "협상중", bg: "#38bdf8", ring: "rgba(56,189,248,0.35)", text: "#0f172a" },
-  standby: { label: "대기 후보", bg: "#475569", ring: "rgba(148,163,184,0.25)", text: "#f8fafc" },
-  full: { label: "만석 제외", bg: "#f43f5e", ring: "rgba(244,63,94,0.35)", text: "#ffffff" },
-  rejected: { label: "거절 제외", bg: "#64748b", ring: "rgba(100,116,139,0.25)", text: "#e2e8f0" },
+const STATUS_META: Record<Store["status"], { label: string; color: string; bg: string; text: string }> = {
+  accepted: { label: "2차", color: "#f59e0b", bg: "#f59e0b", text: "#090b10" },
+  negotiating: { label: "협상", color: "#38bdf8", bg: "#0ea5e9", text: "#ffffff" },
+  standby: { label: "대기", color: "#94a3b8", bg: "#334155", text: "#e2e8f0" },
+  full: { label: "만석", color: "#f43f5e", bg: "#e11d48", text: "#ffffff" },
+  rejected: { label: "제외", color: "#64748b", bg: "#475569", text: "#cbd5e1" },
 };
+
+// Slight anchor offsets so geographically adjacent Seongsu venues never cover each other's labels
+const ANCHOR_OFFSETS: Record<string, { x: number; y: number }> = {
+  "store-1": { x: 0.12, y: 1.35 }, // 제주한잔 (상상플래닛) -> right-top
+  "store-4": { x: 0.92, y: 0.25 }, // 연무장 숯불구이 (바로 옆) -> left-bottom
+  "store-6": { x: 0.1, y: 0.35 },  // 투다리 -> right-bottom
+  "store-8": { x: 0.95, y: 1.35 }, // 피잇짜 (투다리 옆) -> left-top
+  "store-7": { x: 0.92, y: 0.4 },  // 용용선생 -> left
+  "store-10": { x: 0.1, y: 1.35 }, // 성수 무구옥 -> right-top
+};
+
+function shortName(name: string): string {
+  return name
+    .replace(" 성수점", "")
+    .replace(" 성수", "")
+    .replace("(Peatzza)", "")
+    .replace(" 마라도원", "")
+    .trim();
+}
 
 export function KakaoAlleyMap({
   stores,
@@ -53,10 +74,10 @@ export function KakaoAlleyMap({
   const mapRef = useRef<unknown>(null);
   const overlaysRef = useRef<Array<{ setMap: (m: unknown) => void }>>([]);
   const [sdkState, setSdkState] = useState<"loading" | "ready" | "fallback">("loading");
+  const [nightTiles, setNightTiles] = useState(true);
 
   const kakaoKey = process.env.NEXT_PUBLIC_KAKAO_MAP_KEY;
 
-  // Load Kakao Maps SDK once
   useEffect(() => {
     if (!kakaoKey) {
       setSdkState("fallback");
@@ -73,7 +94,7 @@ export function KakaoAlleyMap({
       window.kakao.maps.load(() => {
         if (cancelled || !containerRef.current || !window.kakao?.maps) return;
         try {
-          const center = new window.kakao.maps.LatLng(37.5432, 127.0568);
+          const center = new window.kakao.maps.LatLng(37.5434, 127.0566);
           mapRef.current = new window.kakao.maps.Map(containerRef.current, {
             center,
             level: 4,
@@ -110,73 +131,104 @@ export function KakaoAlleyMap({
     };
   }, [kakaoKey]);
 
-  // Render overlays and trip polylines whenever stores or trips update
   useEffect(() => {
     if (sdkState !== "ready" || !mapRef.current || !window.kakao?.maps) return;
 
-    // Clear previous overlays
     overlaysRef.current.forEach((o) => o.setMap(null));
     overlaysRef.current = [];
 
     const maps = window.kakao.maps;
     const storeById = new Map(stores.map((s) => [s.id, s]));
 
-    // Draw movement lines for redeemed 2nd-round trips
+    // Draw movement lines (glow underlayer + crisp gold top stroke)
     const redeemed = trips.filter((t) => t.stage === "redeemed_2nd" && t.toStoreId);
     redeemed.forEach((trip, idx) => {
       const from = storeById.get(trip.fromStoreId);
       const to = trip.toStoreId ? storeById.get(trip.toStoreId) : null;
       if (!from || !to) return;
       const isLatest = idx === 0;
+      if (isLatest) {
+        const glow = new maps.Polyline({
+          path: [new maps.LatLng(from.lat, from.lng), new maps.LatLng(to.lat, to.lng)],
+          strokeWeight: 10,
+          strokeColor: "#f59e0b",
+          strokeOpacity: 0.25,
+          strokeStyle: "solid",
+        });
+        glow.setMap(mapRef.current);
+        overlaysRef.current.push(glow);
+      }
       const line = new maps.Polyline({
         path: [new maps.LatLng(from.lat, from.lng), new maps.LatLng(to.lat, to.lng)],
-        strokeWeight: isLatest ? 5 : 3,
-        strokeColor: isLatest ? "#f59e0b" : "#fbbf24",
-        strokeOpacity: isLatest ? 0.95 : 0.48,
+        strokeWeight: isLatest ? 4.5 : 2.5,
+        strokeColor: isLatest ? "#fbbf24" : "#f59e0b",
+        strokeOpacity: isLatest ? 0.96 : 0.45,
         strokeStyle: isLatest ? "solid" : "shortdash",
       });
       line.setMap(mapRef.current);
       overlaysRef.current.push(line);
     });
 
-    // Draw store markers
+    // Draw clean, non-overlapping compact pins
     stores.forEach((store) => {
       const isPrimary = store.role === "primary";
       const meta = STATUS_META[store.status];
+      const isStandby = !isPrimary && store.status === "standby";
       const isHighlighted = highlightStoreIds.includes(store.id);
       const tripCount = redeemed.filter((t) => t.toStoreId === store.id || t.fromStoreId === store.id).length;
+      const anchor = ANCHOR_OFFSETS[store.id] || { x: 0.5, y: 1.15 };
 
       const el = document.createElement("button");
       el.type = "button";
-      el.style.cssText = `
-        display:flex; align-items:center; gap:6px; padding:5px 10px;
-        border-radius:999px; border:2px solid ${isHighlighted ? "#ffffff" : isPrimary ? "#e2e8f0" : meta.bg};
-        background:${isPrimary ? "#0f172a" : meta.bg};
-        color:${isPrimary ? "#ffffff" : meta.text};
-        font-family:Pretendard,sans-serif; font-size:12px; font-weight:700;
-        box-shadow:0 6px 18px rgba(0,0,0,0.35); cursor:pointer; white-space:nowrap;
-        transform:${isHighlighted ? "scale(1.08)" : "scale(1)"};
-      `;
-      const badge = isPrimary ? "1차" : meta.label;
-      el.innerHTML = `
-        <span style="font-size:10px; opacity:0.85; padding:1px 5px; border-radius:999px; background:rgba(0,0,0,0.18); color:${isPrimary ? "#fbbf24" : meta.text};">${badge}</span>
-        <span>${store.name}</span>
-        ${tripCount > 0 ? `<span style="font-size:10px; font-weight:800; opacity:0.9;">· ${tripCount}팀</span>` : ""}
-      `;
+      el.title = `${store.name} (${store.displayCategory})`;
+
+      if (isStandby) {
+        // Ultra-compact subtle pill for standby stores so map stays clean
+        el.style.cssText = `
+          display:flex; align-items:center; gap:5px; padding:3px 8px;
+          border-radius:999px; border:1px solid rgba(148,163,184,0.45);
+          background:rgba(15,23,42,0.82); color:#cbd5e1;
+          font-family:Pretendard,sans-serif; font-size:10.5px; font-weight:600;
+          box-shadow:0 4px 12px rgba(0,0,0,0.35); cursor:pointer; white-space:nowrap;
+          backdrop-filter:blur(6px);
+        `;
+        el.innerHTML = `<span style="width:6px;height:6px;border-radius:999px;background:#94a3b8;display:inline-block;"></span><span>${shortName(store.name)}</span>`;
+      } else {
+        const bg = isPrimary ? "rgba(15,23,42,0.94)" : meta.bg;
+        const fg = isPrimary ? "#ffffff" : meta.text;
+        const border = isHighlighted ? "#ffffff" : isPrimary ? "rgba(255,255,255,0.45)" : "rgba(0,0,0,0.18)";
+        el.style.cssText = `
+          display:flex; align-items:center; gap:5px; padding:4px 9px;
+          border-radius:999px; border:${isHighlighted ? "2px" : "1.5px"} solid ${border};
+          background:${bg}; color:${fg};
+          font-family:Pretendard,sans-serif; font-size:11.5px; font-weight:800;
+          box-shadow:${isHighlighted ? "0 0 0 4px rgba(245,158,11,0.35), 0 8px 20px rgba(0,0,0,0.45)" : "0 6px 16px rgba(0,0,0,0.38)"};
+          cursor:pointer; white-space:nowrap; letter-spacing:-0.01em;
+        `;
+        const tag = isPrimary ? "1차" : meta.label;
+        const tagBg = isPrimary ? "rgba(245,158,11,0.2)" : "rgba(0,0,0,0.16)";
+        const tagColor = isPrimary ? "#fbbf24" : fg;
+        el.innerHTML = `
+          <span style="font-size:9.5px;padding:1px 5px;border-radius:999px;background:${tagBg};color:${tagColor};font-weight:800;">${tag}</span>
+          <span>${shortName(store.name)}</span>
+          ${tripCount > 0 ? `<span style="font-size:10px;opacity:0.85;font-weight:700;">${tripCount}</span>` : ""}
+        `;
+      }
+
       el.onclick = () => onSelectStore?.(store);
 
       const overlay = new maps.CustomOverlay({
         position: new maps.LatLng(store.lat, store.lng),
         content: el,
-        yAnchor: 1.1,
-        zIndex: isHighlighted ? 30 : isPrimary ? 15 : 20,
+        xAnchor: anchor.x,
+        yAnchor: anchor.y,
+        zIndex: isHighlighted ? 40 : isStandby ? 10 : isPrimary ? 20 : 30,
       });
       overlay.setMap(mapRef.current);
       overlaysRef.current.push(overlay);
     });
   }, [sdkState, stores, trips, highlightStoreIds, onSelectStore]);
 
-  // Fallback interactive coordinate canvas (guarantees zero blank map even if Kakao domain blocked)
   const renderSvgFallback = () => {
     const minLat = 37.5378;
     const maxLat = 37.5485;
@@ -190,16 +242,7 @@ export function KakaoAlleyMap({
     const redeemed = trips.filter((t) => t.stage === "redeemed_2nd" && t.toStoreId);
 
     return (
-      <div className="relative h-full w-full overflow-hidden bg-[#111622]">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="h-full w-full opacity-35">
-          {/* Seongsu street grid lines */}
-          <line x1="0" y1="28" x2="100" y2="28" stroke="#64748b" strokeWidth="0.5" />
-          <line x1="0" y1="54" x2="100" y2="54" stroke="#f59e0b" strokeWidth="0.6" strokeDasharray="1.5 1.5" />
-          <line x1="0" y1="76" x2="100" y2="76" stroke="#64748b" strokeWidth="0.5" />
-          <line x1="32" y1="0" x2="32" y2="100" stroke="#64748b" strokeWidth="0.5" />
-          <line x1="65" y1="0" x2="65" y2="100" stroke="#64748b" strokeWidth="0.5" />
-        </svg>
-
+      <div className="relative h-full w-full overflow-hidden bg-[#0e131f]">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
           {redeemed.map((trip, idx) => {
             const from = storeById.get(trip.fromStoreId);
@@ -214,15 +257,13 @@ export function KakaoAlleyMap({
                 y1={p1.y}
                 x2={p2.x}
                 y2={p2.y}
-                stroke={idx === 0 ? "#f59e0b" : "#fbbf24"}
+                stroke="#f59e0b"
                 strokeWidth={idx === 0 ? "0.9" : "0.45"}
                 strokeOpacity={idx === 0 ? 0.95 : 0.45}
-                strokeDasharray={idx === 0 ? undefined : "1.5 1"}
               />
             );
           })}
         </svg>
-
         {stores.map((store) => {
           const { x, y } = toXY(store.lat, store.lng);
           const isPrimary = store.role === "primary";
@@ -233,62 +274,57 @@ export function KakaoAlleyMap({
               type="button"
               onClick={() => onSelectStore?.(store)}
               style={{ left: `${x}%`, top: `${y}%` }}
-              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full border px-2.5 py-1 text-xs font-bold shadow-lg transition-transform hover:scale-105"
-              title={`${store.name} (${store.address})`}
+              className="absolute -translate-x-1/2 -translate-y-1/2 rounded-full px-2.5 py-1 text-[11px] font-bold shadow-lg"
             >
               <span
-                className="flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-0.5"
-                style={{
-                  background: isPrimary ? "#0f172a" : meta.bg,
-                  color: isPrimary ? "#fff" : meta.text,
-                  border: `1.5px solid ${isPrimary ? "#94a3b8" : "#fff"}`,
-                }}
+                className="rounded-full px-2 py-0.5 whitespace-nowrap"
+                style={{ background: isPrimary ? "#0f172a" : meta.bg, color: isPrimary ? "#fff" : meta.text }}
               >
-                <span className="text-[10px] opacity-80">{isPrimary ? "1차" : meta.label}</span>
-                <span>{store.name}</span>
+                {shortName(store.name)}
               </span>
             </button>
           );
         })}
-
-        <div className="absolute bottom-3 left-3 rounded-lg border border-white/10 bg-black/60 px-2.5 py-1 text-[11px] text-zinc-300">
-          성수카페거리 · 연무장길 · 뚝섬로 실좌표 벡터 지도 (카카오맵 도메인 연동 대기/폴백)
-        </div>
       </div>
     );
   };
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-white/10 bg-[#111622]">
+    <div className="relative h-full w-full overflow-hidden rounded-[26px] border border-white/10 bg-[#0e131f] shadow-2xl">
       <div
         ref={containerRef}
-        className={`h-full w-full ${sdkState === "fallback" ? "hidden" : "block"}`}
+        className={`h-full w-full ${nightTiles ? "kakao-night-map" : ""} ${sdkState === "fallback" ? "hidden" : "block"}`}
       />
       {sdkState === "fallback" && renderSvgFallback()}
 
-      {/* Map legend overlay */}
-      <div className="pointer-events-none absolute top-3 left-3 z-20 flex flex-wrap gap-1.5 rounded-xl border border-white/10 bg-[#0b0e14]/85 px-3 py-2 text-[11px] text-zinc-200 backdrop-blur-md">
+      {/* Top-Left Sleek Compact Legend */}
+      <div className="pointer-events-none absolute top-3.5 left-3.5 z-20 flex flex-wrap items-center gap-2.5 rounded-full border border-white/12 bg-[#0a0d14]/82 px-3.5 py-1.5 text-[11px] font-semibold text-zinc-200 backdrop-blur-md">
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full border border-white/60 bg-slate-900" />
-          1차 거점
+          <span className="h-2 w-2 rounded-full border border-white/60 bg-slate-900" /> 1차
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-amber-500" />
-          2차 추천중
+          <span className="h-2 w-2 rounded-full bg-amber-400" /> 2차 추천
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
-          협상중
+          <span className="h-2 w-2 rounded-full bg-sky-400" /> 협상
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-rose-500" />
-          만석/제외
+          <span className="h-2 w-2 rounded-full bg-rose-500" /> 만석
         </span>
         <span className="flex items-center gap-1.5">
-          <span className="h-2.5 w-2.5 rounded-full bg-slate-500" />
-          대기 후보
+          <span className="h-2 w-2 rounded-full bg-slate-400" /> 대기
         </span>
       </div>
+
+      {/* Top-Right Night/Day Map Tile Toggle */}
+      <button
+        type="button"
+        onClick={() => setNightTiles((v) => !v)}
+        className="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0a0d14]/82 px-3 py-1.5 text-[11px] font-bold text-zinc-200 backdrop-blur-md transition hover:bg-[#0a0d14]"
+      >
+        {nightTiles ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-amber-400" />}
+        {nightTiles ? "주간 지도" : "야간 지도"}
+      </button>
     </div>
   );
 }
