@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { UiverseCelestialToggle } from "@/components/UiverseElements";
 import type { GuestTrip, Store } from "@/lib/types";
 
 declare global {
@@ -316,15 +316,15 @@ export function KakaoAlleyMap({
         </span>
       </div>
 
-      {/* Top-Right Night/Day Map Tile Toggle */}
-      <button
-        type="button"
-        onClick={() => setNightTiles((v) => !v)}
-        className="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5 rounded-full border border-white/15 bg-[#0a0d14]/82 px-3 py-1.5 text-[11px] font-bold text-zinc-200 backdrop-blur-md transition hover:bg-[#0a0d14]"
-      >
-        {nightTiles ? <Sun className="h-3.5 w-3.5 text-amber-400" /> : <Moon className="h-3.5 w-3.5 text-amber-400" />}
-        {nightTiles ? "주간 지도" : "야간 지도"}
-      </button>
+      {/* Top-Right Uiverse Celestial Night/Day Map Toggle */}
+      <div className="absolute top-3.5 right-3.5 z-20">
+        <UiverseCelestialToggle
+          isNight={nightTiles}
+          onToggle={() => setNightTiles((v) => !v)}
+          nightLabel="야간 지도"
+          dayLabel="주간 지도"
+        />
+      </div>
     </div>
   );
 }

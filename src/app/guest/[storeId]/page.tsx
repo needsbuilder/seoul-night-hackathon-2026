@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { QrCodeBox } from "@/components/QrCodeBox";
+import { UiverseLoader } from "@/components/UiverseElements";
 import { formatLastTrainCountdown } from "@/lib/time";
 import type { AppState, GuestTrip, SeoulLivePayload, Store } from "@/lib/types";
 
@@ -108,7 +109,7 @@ export default function GuestQrPage() {
         <TopNav onReset={loadAll} />
       </div>
 
-      <main className="mx-auto flex w-full max-w-[1040px] flex-1 items-start justify-center gap-8 px-3 py-4 lg:px-6 lg:py-8">
+      <main className="mx-auto flex w-full max-w-[1040px] flex-1 items-start justify-center gap-8 px-3 py-3 lg:px-6 lg:py-5">
         {/* Mobile Boarding-Pass Style Night Alley Pass */}
         <div className="w-full max-w-[410px] shrink-0">
           {/* Mobile tiny top bar */}
@@ -137,7 +138,7 @@ export default function GuestQrPage() {
 
           <div className="overflow-hidden rounded-[32px] border border-black/8 bg-white shadow-2xl">
             {/* Dark Obsidian Ticket Top */}
-            <div className="night-glow px-6 pt-6 pb-5 text-white">
+            <div className="night-glow px-5 pt-5 pb-4 text-white">
               <div className="flex items-center justify-between text-[11px]">
                 <span className="inline-flex items-center gap-1.5 font-bold text-amber-400">
                   <Ticket className="h-3.5 w-3.5" /> 성수 골목 2차 패스
@@ -147,17 +148,17 @@ export default function GuestQrPage() {
                 </span>
               </div>
 
-              <h1 className="font-display mt-3 text-[26px] font-extrabold leading-tight tracking-tight">
+              <h1 className="font-display mt-2.5 text-[24px] font-extrabold leading-tight tracking-tight">
                 {redeemedTrip ? "2차 혜택이 준비됐어요" : "2차, 어디로 갈까요?"}
               </h1>
-              <p className="mt-1.5 text-xs text-zinc-300">
+              <p className="mt-1 text-xs text-zinc-300">
                 <strong className="text-white">{fromStore?.name || "제주한잔"}</strong> 1차 인증 완료 ·
                 지금 자리 있는 다른 업태 2곳만 골랐어요
               </p>
             </div>
 
             {/* Ticket Body */}
-            <div className="p-5">
+            <div className="p-4">
               {errorMsg && (
                 <div className="mb-4 rounded-2xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-semibold text-rose-700">
                   {errorMsg}
@@ -202,45 +203,54 @@ export default function GuestQrPage() {
                   </div>
                 </div>
               ) : (
-                <div className="space-y-3.5">
+                <div className="space-y-3">
                   {displaySecondaries.map((s, idx) => (
                     <div
                       key={s.id}
-                      className="rounded-3xl border border-black/[0.08] bg-[#faf9f6] p-4 transition hover:border-amber-400"
+                      className="ui-lift-card rounded-3xl p-3.5"
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div>
                           <div className="flex items-center gap-1.5">
                             <span className="font-display text-xs font-extrabold text-amber-700">0{idx + 1}</span>
-                            <h3 className="font-display text-lg font-extrabold text-[#111318]">{s.name}</h3>
+                            <h3 className="font-display text-[17px] font-extrabold text-[#111318]">{s.name}</h3>
                           </div>
-                          <p className="mt-0.5 flex items-center gap-1 text-[11.5px] text-zinc-500">
+                          <p className="mt-0.5 flex items-center gap-1 text-[11px] text-zinc-500">
                             <MapPin className="h-3 w-3 shrink-0" /> {s.displayCategory} · 도보 {s.walkMinFromHub}분
                           </p>
                         </div>
-                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-1 text-[10.5px] font-extrabold text-emerald-800">
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10.5px] font-extrabold text-emerald-800">
                           <span className="h-1.5 w-1.5 rounded-full bg-emerald-600" />
                           자리 있음
                         </span>
                       </div>
 
-                      <div className="mt-3 rounded-2xl bg-amber-500/12 px-3.5 py-2.5">
-                        <div className="text-[10.5px] font-bold text-amber-800">상인회 지원 혜택 (사장님 부담 0원)</div>
-                        <div className="mt-0.5 text-[13px] font-extrabold text-[#111318]">{s.defaultBenefit}</div>
+                      <div className="mt-2.5 rounded-2xl bg-amber-500/12 px-3 py-2">
+                        <div className="text-[10px] font-bold text-amber-800">상인회 지원 혜택 (사장님 부담 0원)</div>
+                        <div className="mt-0.5 text-[12.5px] font-extrabold text-[#111318]">{s.defaultBenefit}</div>
                       </div>
 
                       {s.conditions && (
-                        <p className="mt-2 text-[11px] font-medium text-zinc-500">안내: {s.conditions}</p>
+                        <p className="mt-1.5 text-[11px] font-medium text-zinc-500">안내: {s.conditions}</p>
                       )}
 
                       <button
                         type="button"
                         disabled={busyStoreId !== null}
                         onClick={() => handleRedeem2nd(s)}
-                        className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#111318] py-3 text-xs font-extrabold text-white transition hover:bg-zinc-800 disabled:opacity-50"
+                        className="ui-shimmer-btn ui-shimmer-btn--obsidian mt-2.5 w-full py-2.5 text-xs disabled:opacity-50"
                       >
-                        <QrCode className="h-3.5 w-3.5 text-amber-400" />
-                        {busyStoreId === s.id ? "2차 QR 인증 중..." : `${s.name} 도착 · 2차 혜택 인증`}
+                        {busyStoreId === s.id ? (
+                          <>
+                            <UiverseLoader size={15} color="#f59e0b" />
+                            2차 QR 인증 중...
+                          </>
+                        ) : (
+                          <>
+                            <QrCode className="h-3.5 w-3.5 text-amber-400" />
+                            {s.name} 도착 · 2차 혜택 인증
+                          </>
+                        )}
                       </button>
                     </div>
                   ))}

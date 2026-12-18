@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AlertTriangle, CheckCircle2, FileText, Printer, Sparkles } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { DataSourcesFooter } from "@/components/DataSourcesFooter";
+import { UiverseLoader, UiverseSpotlightCard } from "@/components/UiverseElements";
 import type { AppState } from "@/lib/types";
 
 export default function SettlementPage() {
@@ -54,10 +55,19 @@ export default function SettlementPage() {
               type="button"
               onClick={handleGenerate}
               disabled={generating}
-              className="flex items-center gap-2 rounded-full bg-[#111318] px-5 py-2.5 text-xs font-extrabold text-white shadow-sm hover:bg-zinc-800 disabled:opacity-50"
+              className="ui-shimmer-btn ui-shimmer-btn--obsidian rounded-full px-5 py-2.5 text-xs disabled:opacity-60"
             >
-              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-              {generating ? "순증 매출 계산 중..." : report ? "최신 기록으로 다시 생성" : "버튼 하나로 결산서 생성"}
+              {generating ? (
+                <>
+                  <UiverseLoader size={14} color="#f59e0b" />
+                  순증 매출 계산 중...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+                  {report ? "최신 기록으로 다시 생성" : "버튼 하나로 결산서 생성"}
+                </>
+              )}
             </button>
             {report && (
               <button
@@ -87,10 +97,19 @@ export default function SettlementPage() {
               type="button"
               onClick={handleGenerate}
               disabled={generating}
-              className="mt-6 inline-flex items-center gap-2 rounded-2xl bg-amber-500 px-7 py-3.5 text-sm font-extrabold text-zinc-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400"
+              className="ui-shimmer-btn ui-shimmer-btn--amber mt-6 px-7 py-3.5 text-sm"
             >
-              <Sparkles className="h-4 w-4" />
-              {generating ? "AI 결산서 작성 중..." : "다음 날 아침 결산서 생성하기"}
+              {generating ? (
+                <>
+                  <UiverseLoader size={16} color="#0b0e14" />
+                  AI 결산서 작성 중...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-4 w-4" />
+                  다음 날 아침 결산서 생성하기
+                </>
+              )}
             </button>
           </div>
         ) : (
@@ -107,7 +126,7 @@ export default function SettlementPage() {
 
             {/* Giant Hero Metric Row */}
             <div className="grid gap-4 sm:grid-cols-12">
-              <div className="night-glow rounded-3xl p-6 text-white sm:col-span-6">
+              <UiverseSpotlightCard className="sm:col-span-6" innerClassName="p-6 text-white">
                 <div className="text-xs font-semibold text-zinc-400">핵심 지표 · 혜택비 1원당 골목 순증 매출 추정</div>
                 <div className="mt-2 flex items-baseline gap-3">
                   <span className="font-display tabular-nums text-5xl font-extrabold text-amber-400">
@@ -120,7 +139,7 @@ export default function SettlementPage() {
                 <div className="mt-3 text-[11px] text-zinc-400">
                   생활인구(OA-23016) 보정 ×{report.populationCorrectionFactor} · {report.modelUsed}
                 </div>
-              </div>
+              </UiverseSpotlightCard>
 
               <div className="flex flex-col justify-between rounded-3xl bg-[#f7f6f2] p-5 sm:col-span-3">
                 <div className="text-xs font-bold text-zinc-500">총 집행 혜택비</div>

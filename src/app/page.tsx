@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Radio, Sparkles, Store, Users } from "lucide-react";
+import { ArrowUpRight, Check, Sparkles, Store, Users } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { QrCodeBox } from "@/components/QrCodeBox";
 import { DataSourcesFooter } from "@/components/DataSourcesFooter";
+import { UiverseSpotlightCard } from "@/components/UiverseElements";
 import type { AppState, SeoulLivePayload } from "@/lib/types";
 
 export default function HomePage() {
@@ -59,13 +60,16 @@ export default function HomePage() {
       <main className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center gap-5 px-4 py-6 sm:px-6 lg:py-8">
         {/* Main Above-the-Fold Editorial Bento */}
         <section className="grid gap-5 lg:grid-cols-12">
-          {/* Left Hero Anchor (7 cols) */}
-          <div className="night-glow relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-white/10 p-7 text-white shadow-xl lg:col-span-7 sm:p-9">
+          {/* Left Hero Anchor (7 cols) - Uiverse Rotating Ambient Spotlight Border */}
+          <UiverseSpotlightCard
+            className="shadow-2xl lg:col-span-7"
+            innerClassName="flex flex-col justify-between p-7 text-white sm:p-9"
+          >
             <div>
               {/* Live Seoul Telemetry Pill */}
-              <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-white/12 bg-white/[0.06] px-3.5 py-1.5 text-xs">
-                <span className="inline-flex items-center gap-1.5 font-bold text-amber-400">
-                  <Radio className="h-3.5 w-3.5 animate-pulse" />
+              <div className="inline-flex flex-wrap items-center gap-2.5 rounded-full border border-white/12 bg-white/[0.06] px-3.5 py-1.5 text-xs">
+                <span className="inline-flex items-center gap-2 font-bold text-amber-400">
+                  <span className="ui-radar-dot" />
                   성수 LIVE
                 </span>
                 <span className="text-white/25">|</span>
@@ -96,14 +100,14 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-3">
                 <Link
                   href="/stage"
-                  className="inline-flex items-center gap-2 rounded-2xl bg-amber-500 px-6 py-3.5 text-sm font-extrabold text-zinc-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400"
+                  className="ui-shimmer-btn ui-shimmer-btn--amber px-6 py-3.5 text-sm"
                 >
                   시연 큰 화면 관제 열기
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/chair"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-white/15 bg-white/[0.07] px-5 py-3.5 text-sm font-bold text-white transition hover:bg-white/[0.13]"
+                  className="ui-shimmer-btn ui-shimmer-btn--obsidian px-5 py-3.5 text-sm"
                 >
                   상인회장 대시보드
                 </Link>
@@ -139,7 +143,7 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
-          </div>
+          </UiverseSpotlightCard>
 
           {/* Right Instant Phone QR Experience (5 cols) */}
           <div className="card-paper flex flex-col justify-between rounded-[28px] p-6 sm:p-7 lg:col-span-5">
@@ -194,7 +198,7 @@ export default function HomePage() {
               <Link
                 key={s.num}
                 href={s.href}
-                className="group flex items-center gap-3 rounded-2xl border border-transparent bg-[#f7f6f2]/80 px-3.5 py-3 transition hover:border-amber-400/70 hover:bg-amber-50/50"
+                className="ui-lift-card group flex items-center gap-3 rounded-2xl px-3.5 py-3"
               >
                 <span
                   className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold transition ${

@@ -34,8 +34,8 @@ export function QrCodeBox({
 
   return (
     <div
-      className={`flex flex-col items-center rounded-2xl border p-3.5 text-center ${
-        dark ? "border-white/10 bg-white/[0.04]" : "border-zinc-200 bg-white"
+      className={`flex flex-col items-center rounded-2xl p-3.5 text-center ${
+        dark ? "border border-white/10 bg-white/[0.04]" : "ui-lift-card"
       }`}
     >
       <div className="overflow-hidden rounded-xl bg-white p-2 shadow-xs">

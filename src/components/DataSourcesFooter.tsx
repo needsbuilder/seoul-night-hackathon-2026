@@ -24,6 +24,7 @@ export function DataSourcesFooter({
         </div>
         <div className="shrink-0 text-left sm:text-right">
           <div className="font-medium">팀 needslab · 골목 매니저</div>
+          <div className="text-[11px] opacity-75">UI micro-interactions inspired by Uiverse.io (MIT)</div>
           {fetchedAt && <div className="tabular-nums opacity-80">최종 데이터 갱신: {fetchedAt}</div>}
         </div>
       </div>

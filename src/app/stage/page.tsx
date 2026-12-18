@@ -9,13 +9,13 @@ import {
   FastForward,
   Play,
   QrCode,
-  Radio,
   Sparkles,
   X,
 } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { KakaoAlleyMap } from "@/components/KakaoAlleyMap";
 import { QrCodeBox } from "@/components/QrCodeBox";
+import { UiverseLoader, UiverseSpotlightCard } from "@/components/UiverseElements";
 import type { AppState, SeoulLivePayload, Store } from "@/lib/types";
 
 export default function StagePage() {
@@ -81,8 +81,8 @@ export default function StagePage() {
         {/* Compact Top Command Bar */}
         <section className="card-night flex flex-wrap items-center justify-between gap-3 rounded-2xl px-4 py-2.5">
           <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-extrabold text-amber-400">
-              <Radio className="h-3.5 w-3.5 animate-pulse" />
+            <span className="inline-flex items-center gap-2 rounded-full bg-amber-500/15 px-3 py-1 text-xs font-extrabold text-amber-400">
+              <span className="ui-radar-dot" />
               성수 LIVE 관제
             </span>
             <div className="flex items-center gap-2 text-xs text-zinc-300 tabular-nums">
@@ -127,10 +127,19 @@ export default function StagePage() {
               type="button"
               onClick={handleTimeJump21h}
               disabled={jumping}
-              className="flex items-center gap-1.5 rounded-full bg-amber-500 px-4 py-1.5 text-xs font-extrabold text-zinc-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400 disabled:opacity-50"
+              className="ui-shimmer-btn ui-shimmer-btn--amber rounded-full px-4 py-1.5 text-xs disabled:opacity-60"
             >
-              <FastForward className="h-3.5 w-3.5" />
-              {jumping ? "21시 AI 판단 중..." : "21시 타임점프"}
+              {jumping ? (
+                <>
+                  <UiverseLoader size={14} color="#0b0e14" />
+                  21시 AI 판단 중...
+                </>
+              ) : (
+                <>
+                  <FastForward className="h-3.5 w-3.5" />
+                  21시 타임점프
+                </>
+              )}
             </button>
 
             <button
@@ -173,10 +182,10 @@ export default function StagePage() {
           </div>
         )}
 
-        {/* Viewport-Locked 16:9 Stage Grid (Fits 100% above the fold!) */}
+        {/* Viewport-Locked 16:9 Stage Grid (Fits 100% cleanly inside 1440x900!) */}
         <section className="grid flex-1 gap-4 lg:grid-cols-12">
-          {/* Left Map Canvas (7.5 / 12 cols) with Floating Live Telemetry HUD */}
-          <div className="relative min-h-[480px] lg:col-span-7 lg:min-h-[640px] xl:col-span-8">
+          {/* Left Map Canvas (8 / 12 cols) with Floating Live Telemetry HUD */}
+          <div className="relative h-[460px] lg:col-span-7 lg:h-[calc(100vh-142px)] lg:min-h-[560px] xl:col-span-8">
             <KakaoAlleyMap
               stores={state?.stores || []}
               trips={state?.trips || []}
@@ -278,9 +287,9 @@ export default function StagePage() {
               </div>
             </div>
 
-            {/* Hero Spotlight: #1 Latest Agent Decision (Big, legible from 10m away) */}
+            {/* Hero Spotlight: #1 Latest Agent Decision with Uiverse Orbital Glow Border */}
             {latestDecision && (
-              <article className="animate-fade-up rounded-[22px] border border-amber-400/45 bg-gradient-to-b from-amber-500/14 to-amber-500/[0.04] p-5 shadow-lg">
+              <UiverseSpotlightCard className="animate-fade-up shadow-xl" innerClassName="p-4.5 sm:p-5">
                 <div className="flex items-center justify-between gap-2 text-[11px]">
                   <span className="inline-flex items-center gap-1.5 font-extrabold text-amber-300">
                     <Sparkles className="h-3.5 w-3.5" />
@@ -294,14 +303,14 @@ export default function StagePage() {
                         : "자동 정지"}
                   </span>
                 </div>
-                <h2 className="font-display mt-2.5 text-[17px] font-extrabold leading-snug text-white">
+                <h2 className="font-display mt-2 text-[16.5px] font-extrabold leading-snug text-white">
                   {latestDecision.title}
                 </h2>
-                <p className="mt-2 text-xs leading-relaxed text-zinc-200">{latestDecision.reasoning}</p>
-                <div className="mt-3 rounded-xl bg-black/35 px-3.5 py-2.5 text-xs font-bold text-amber-300">
+                <p className="mt-1.5 text-xs leading-relaxed text-zinc-200">{latestDecision.reasoning}</p>
+                <div className="mt-2.5 rounded-xl bg-white/[0.06] px-3 py-2 text-xs font-bold text-amber-300">
                   조치: {latestDecision.actionTaken}
                 </div>
-              </article>
+              </UiverseSpotlightCard>
             )}
 
             {/* Tabbed Secondary Feed (Zero Clutter) */}

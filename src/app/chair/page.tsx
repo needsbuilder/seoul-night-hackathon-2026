@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { DataSourcesFooter } from "@/components/DataSourcesFooter";
+import { UiverseLoader, UiverseSpotlightCard } from "@/components/UiverseElements";
 import type { AppState } from "@/lib/types";
 
 const GOAL_PRESETS = [
@@ -142,10 +143,10 @@ export default function ChairPage() {
                       setGoal(preset);
                       if (preset.includes("우천")) setWeatherMode("rain");
                     }}
-                    className={`rounded-full border px-2.5 py-1 text-[11px] font-semibold transition ${
+                    className={`ui-chip px-2.5 py-1 text-[11px] font-semibold ${
                       goal === preset
-                        ? "border-amber-500 bg-amber-50 text-amber-900"
-                        : "border-black/8 bg-[#f7f6f2] text-zinc-600 hover:border-black/20"
+                        ? "!border-amber-500 !bg-amber-50 text-amber-900"
+                        : "text-zinc-600"
                     }`}
                   >
                     {preset}
@@ -227,15 +228,27 @@ export default function ChairPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#111318] px-4 py-3.5 text-sm font-extrabold text-white shadow-sm transition hover:bg-zinc-800 disabled:opacity-50"
+              className="ui-shimmer-btn ui-shimmer-btn--obsidian mt-5 w-full px-4 py-3.5 text-sm disabled:opacity-60"
             >
-              <Sparkles className="h-4 w-4 text-amber-400" />
-              {submitting ? "AI가 서울 데이터로 계획 작성 중..." : "AI 에이전트에게 오늘 밤 계획 맡기기"}
+              {submitting ? (
+                <>
+                  <UiverseLoader size={16} color="#f59e0b" />
+                  AI가 서울 데이터로 계획 작성 중...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="h-4 w-4 text-amber-400" />
+                  AI 에이전트에게 오늘 밤 계획 맡기기
+                </>
+              )}
             </button>
           </form>
 
-          {/* Right: Dark Obsidian AI Plan & Approval Anchor (7 cols) */}
-          <div className="night-glow flex flex-col justify-between rounded-[26px] border border-white/10 p-6 text-white shadow-xl lg:col-span-7 sm:p-7">
+          {/* Right: Uiverse Rotating Ambient Spotlight AI Plan Anchor (7 cols) */}
+          <UiverseSpotlightCard
+            className="shadow-xl lg:col-span-7"
+            innerClassName="flex flex-col justify-between p-6 text-white sm:p-7"
+          >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xs font-extrabold text-amber-400">STEP 02 · 오늘의 AI 계획 및 근거 3줄</span>
@@ -301,7 +314,7 @@ export default function ChairPage() {
                     type="button"
                     onClick={handleApprove}
                     disabled={approving}
-                    className="shrink-0 rounded-xl bg-amber-500 px-6 py-3 text-xs font-extrabold text-zinc-950 shadow-lg shadow-amber-500/20 hover:bg-amber-400"
+                    className="ui-shimmer-btn ui-shimmer-btn--amber shrink-0 px-6 py-3 text-xs"
                   >
                     {approving ? "승인 중..." : "계획 승인하고 시작하기"}
                   </button>
@@ -315,7 +328,7 @@ export default function ChairPage() {
                 </div>
               )}
             </div>
-          </div>
+          </UiverseSpotlightCard>
         </section>
 
         {/* Bottom Tabbed Operations Card (Clean, Zero Scroll Bloat) */}
@@ -352,7 +365,7 @@ export default function ChairPage() {
                   <Link
                     key={s.id}
                     href={s.role === "secondary" ? `/owner/${s.id}` : `/guest/${s.id}`}
-                    className="group flex flex-col justify-between rounded-2xl border border-black/[0.07] bg-[#faf9f6] p-4 transition hover:border-amber-400 hover:bg-white"
+                    className="ui-lift-card group flex flex-col justify-between rounded-2xl p-4"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>

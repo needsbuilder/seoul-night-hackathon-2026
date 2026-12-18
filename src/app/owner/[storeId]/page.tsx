@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ArrowLeft, Bot, CheckCircle2, Send, Sparkles, Store as StoreIcon } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { QrCodeBox } from "@/components/QrCodeBox";
+import { UiverseLoader, UiverseSpotlightCard } from "@/components/UiverseElements";
 import type { AppState } from "@/lib/types";
 
 const QUICK_REPLIES = [
@@ -210,30 +211,32 @@ export default function OwnerChatPage() {
             {sending && (
               <div className="flex items-center gap-2">
                 <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#111318] text-amber-400">
-                  <Bot className="h-3.5 w-3.5 animate-pulse" />
+                  <Bot className="h-3.5 w-3.5" />
                 </div>
-                <div className="rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 text-xs font-medium text-zinc-500 shadow-2xs">
-                  조건을 확인하고 대체 가게·동선을 계산하고 있어요...
+                <div className="flex items-center gap-2.5 rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 text-xs font-semibold text-zinc-600 shadow-2xs">
+                  <UiverseLoader size={16} color="#f59e0b" />
+                  조건을 확인하고 대체 가게·동선을 계산 중...
                 </div>
               </div>
             )}
             <div ref={endRef} />
           </div>
 
-          {/* Quick-Tap Judge Replies */}
+          {/* Quick-Tap Judge Replies (2x2 clean tactile grid - zero scrollbar!) */}
           <div className="border-t border-black/[0.06] bg-[#faf9f6] px-3.5 py-2.5">
             <div className="mb-1.5 flex items-center justify-between text-[10.5px] font-bold text-zinc-500">
               <span>원터치 답장 (직접 입력 가능)</span>
               {lastModel && <span className="text-amber-700">{lastModel}</span>}
             </div>
-            <div className="flex gap-1.5 overflow-x-auto pb-1">
+            <div className="grid grid-cols-2 gap-1.5">
               {QUICK_REPLIES.map((q) => (
                 <button
                   key={q}
                   type="button"
                   disabled={sending}
                   onClick={() => sendMessage(q)}
-                  className="shrink-0 rounded-full border border-black/10 bg-white px-3 py-1.5 text-[11.5px] font-semibold text-zinc-800 transition hover:border-amber-500 hover:bg-amber-50 disabled:opacity-40"
+                  className="ui-chip truncate px-2.5 py-1.5 text-left text-[11px] font-semibold text-zinc-800 disabled:opacity-40"
+                  title={q}
                 >
                   {q}
                 </button>
@@ -330,7 +333,7 @@ export default function OwnerChatPage() {
 
           {/* Live AI Decision Reflection Card */}
           {latestNegotiation && (
-            <div className="night-glow rounded-[26px] p-6 text-white shadow-lg">
+            <UiverseSpotlightCard className="shadow-xl" innerClassName="p-6 text-white">
               <div className="flex items-center justify-between text-xs">
                 <span className="font-bold text-amber-400">방금 실행된 AI 에이전트 조치</span>
                 <span className="tabular-nums text-zinc-400">{latestNegotiation.simTime}</span>
@@ -346,7 +349,7 @@ export default function OwnerChatPage() {
               >
                 큰 화면 카카오맵에서 바뀐 동선 확인하기 →
               </Link>
-            </div>
+            </UiverseSpotlightCard>
           )}
 
           <QrCodeBox
