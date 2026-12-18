@@ -7,7 +7,8 @@ import { useState } from "react";
 import { cn } from "@/lib/cn";
 
 const LINKS = [
-  { href: "/", label: "개요" },
+  { href: "/", label: "홈" },
+  { href: "/demo", label: "시연 런처" },
   { href: "/chair", label: "상인회장" },
   { href: "/stage", label: "관제 화면" },
   { href: "/owner/store-5", label: "사장님" },

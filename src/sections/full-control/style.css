@@ -1,0 +1,40 @@
+@font-face{font-family:Poppins;src:url('https://assets.21st.dev/42nd/studio/575f5c8d560f5801362de56616e3dadd48eecd2e6259b4d4fff40cd43fcb4c5d/assets/poppins-regular.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:Poppins;src:url('https://assets.21st.dev/42nd/studio/575f5c8d560f5801362de56616e3dadd48eecd2e6259b4d4fff40cd43fcb4c5d/assets/poppins-medium.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:Poppins;src:url('https://assets.21st.dev/42nd/studio/575f5c8d560f5801362de56616e3dadd48eecd2e6259b4d4fff40cd43fcb4c5d/assets/poppins-semibold.woff2') format('woff2');font-weight:600;font-display:swap}
+
+.full-control-root{isolation:isolate}
+:where(.full-control-root) :where(ol,ul){list-style:revert;margin:revert;padding:revert}
+
+@scope (.full-control-root) {
+  *{box-sizing:border-box}
+  :scope{display:block;margin:0;font-family:Poppins,"Pretendard Variable","Pretendard",Arial,sans-serif;color:#000;background:#fff;font-size:16px;line-height:20px;word-break:keep-all}
+  h2,h3,p{margin:0}
+  .full-control{background:#f3f4f5;padding:72px 40px 96px}
+  .container{max-width:1440px;margin:0 auto}
+  .desktop h2.control-title{font-size:88px;font-weight:500;letter-spacing:-0.04em;line-height:1.02;max-width:8ch;color:#000}
+  .control-grid{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;justify-items:start;gap:36px;margin-top:64px}
+  .control-card{display:flex;flex-direction:column;gap:12px}
+  .control-icon{width:24px;height:24px;color:#9450fd;display:flex;align-items:center;justify-content:center}
+  .control-icon svg{width:100%;height:100%}
+  .control-card h3{font-size:17px;font-weight:600;line-height:24px;color:#111}
+  .control-card p{font-size:15.5px;line-height:1.6;color:#323338}
+  .mobile{display:none}
+  @media(min-width:1280px){.desktop h2.control-title{font-size:104px}.control-grid{gap:48px}.control-card{width:92%}}
+  @media(min-width:1440px){.desktop h2.control-title{font-size:116px}.control-grid{margin-top:76px}.control-card{width:84%}}
+  @media(max-width:991px){
+    .desktop{display:none}
+    .mobile{display:block;padding:64px 32px;background:url('https://assets.21st.dev/42nd/studio/575f5c8d560f5801362de56616e3dadd48eecd2e6259b4d4fff40cd43fcb4c5d/assets/dots.png') no-repeat 0 0/cover}
+    .mobile h2.control-title{font-size:44px;font-weight:500;letter-spacing:-0.04em;line-height:1.1;text-align:center}
+    .accordion{margin-top:32px;background:#fff;border-radius:12px;overflow:hidden}
+    .accordion-item{border-bottom:1px solid #e4e6f1;overflow:hidden}
+    .accordion-item:last-child{border:0}
+    .accordion-trigger{width:100%;display:flex;justify-content:space-between;align-items:center;padding:22px 24px;border:0;background:transparent;border-radius:12px;font:500 17px/26px Poppins,"Pretendard Variable","Pretendard",Arial,sans-serif;text-align:left;color:#000;cursor:pointer}
+    .control-plus{width:22px;height:22px;transition:transform .25s ease}
+    .accordion-trigger[aria-expanded=true] .control-plus{transform:rotate(-45deg)}
+    .accordion-panel{overflow:hidden;transition:max-height 400ms ease,opacity 400ms ease}
+    .accordion-inner{padding:0 24px 22px;font-size:15px;line-height:1.6;color:#323338}
+    .accordion-trigger:focus-visible{outline:2px solid #9450fd;outline-offset:-3px}
+  }
+  @media(max-width:767px){.mobile{padding:48px 16px}.mobile h2.control-title{font-size:36px}.accordion{margin-top:24px}}
+  @media(prefers-reduced-motion:reduce){.accordion-panel{transition:none}}
+}
