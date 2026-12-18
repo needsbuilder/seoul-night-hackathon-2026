@@ -1,0 +1,191 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>팀 회의 진행표</title><style>
+@page {
+  size: A4;
+  margin: 14mm 15mm 13mm 15mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Apple SD Gothic Neo", sans-serif;
+    font-size: 8pt; color: #888;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Apple SD Gothic Neo", "NanumGothic", sans-serif;
+  font-size: 10.2pt; line-height: 1.55; color: #222;
+  word-break: keep-all; margin: 0;
+}
+b, strong { font-weight: 700; color: #111; }
+
+.head { display: table; width: 100%; border-bottom: 1px solid #111; padding-bottom: 6px; }
+.head h1 { display: table-cell; font-size: 18pt; font-weight: 800; letter-spacing: -0.02em; margin: 0; color: #111; }
+.head .when { display: table-cell; text-align: right; vertical-align: bottom; font-size: 9.5pt; color: #555; }
+.goal { margin: 7px 0 0 0; font-size: 10pt; color: #333; }
+
+table.flow { width: 100%; border-collapse: collapse; margin: 10px 0 0 0; border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; }
+table.flow td { width: 20%; padding: 6px 8px 7px 8px; vertical-align: top; border-left: 1px solid #e3e3e3; }
+table.flow td:first-child { border-left: none; padding-left: 0; }
+table.flow .tm { font-size: 10.5pt; font-weight: 800; color: #111; line-height: 1.25; }
+table.flow .wh { font-size: 8.6pt; color: #555; line-height: 1.35; }
+
+h2 { font-size: 12.4pt; font-weight: 800; color: #111; margin: 16px 0 5px 0; padding-bottom: 3px; border-bottom: 1px solid #ccc; break-after: avoid; }
+h2 .tm { float: right; font-size: 9pt; font-weight: 500; color: #666; padding-top: 3px; }
+h2.newpage { break-before: page; margin-top: 0; }
+
+table.row { width: 100%; border-collapse: collapse; }
+table.row > tbody > tr > td { vertical-align: top; padding: 3px 0 4px 0; }
+table.row td.k { width: 13mm; font-size: 8.5pt; color: #777; padding-top: 5px; }
+table.row tr { break-inside: avoid; }
+.q { color: #111; }
+
+ul { margin: 0; padding-left: 13px; }
+ul li { margin: 0 0 3px 0; }
+ul.cl { list-style: none; padding-left: 0; }
+ul.cl li { padding-left: 17px; position: relative; }
+.cb { position: absolute; left: 0; top: 4px; width: 9px; height: 9px; border: 1px solid #555; }
+.cbi { display: inline-block; width: 9px; height: 9px; border: 1px solid #555; margin: 0 4px 0 8px; position: relative; top: 1px; }
+.bl { display: inline-block; width: 38mm; border-bottom: 1px solid #999; height: 1.1em; vertical-align: bottom; }
+.bl.s { width: 24mm; }
+.bl.l { width: 70mm; }
+.sub { display: block; font-size: 8.9pt; color: #555; margin-top: 1px; }
+.lab { font-weight: 700; color: #111; }
+
+table.split { width: 100%; border-collapse: collapse; font-size: 9.2pt; line-height: 1.4; margin: 2px 0 0 0; }
+table.split th { text-align: left; font-weight: 700; color: #111; padding: 4px 8px 4px 0; border-bottom: 1px solid #111; }
+table.split td { padding: 4px 8px 4px 0; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+table.split td.n { width: 6%; color: #555; }
+table.split td.p { width: 9%; text-align: right; padding-right: 14px; }
+table.split th.p { text-align: right; padding-right: 14px; }
+table.split tr.sum td { border-bottom: 1px solid #111; font-weight: 700; color: #111; }
+
+table.sched { width: 100%; border-collapse: collapse; font-size: 9.4pt; margin: 2px 0 0 0; }
+table.sched td { padding: 3px 8px 3px 0; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+table.sched td.d { width: 26%; font-weight: 700; color: #111; }
+
+table.todo { width: 100%; border-collapse: collapse; font-size: 9.2pt; margin: 4px 0 0 0; }
+table.todo th { text-align: left; font-weight: 700; color: #111; padding: 4px 8px 4px 0; border-bottom: 1px solid #111; }
+table.todo td { height: 22px; border-bottom: 1px solid #ddd; }
+table.todo th.w { width: 18%; } table.todo th.d { width: 20%; }
+</style></head><body>
+
+<div class="head">
+  <h1>팀 회의 진행표</h1>
+  <div class="when">12.4(금) 22:00 · 60분 · 용범, 아현 님</div>
+</div>
+<p class="goal"><b>오늘 목표</b>: 기획안 방향, 항목 분담, 마감을 모두 정하고 끝낸다. 남은 시간은 토·일·월 사흘, 제출 마감은 12.7(월) 23:59.</p>
+
+<table class="flow"><tr>
+  <td><div class="tm">22:00</div><div class="wh">1. 근황과 행정</div></td>
+  <td><div class="tm">22:10</div><div class="wh">2. 방향 확정</div></td>
+  <td><div class="tm">22:25</div><div class="wh">3. 분담과 마감</div></td>
+  <td><div class="tm">22:45</div><div class="wh">4. 아현 님께 받을 것</div></td>
+  <td><div class="tm">22:55</div><div class="wh">5. 정리</div></td>
+</tr></table>
+
+<h2>1. 근황과 행정 <span class="tm">22:00 · 10분</span></h2>
+<table class="row">
+  <tr><td class="k">말하기</td><td class="q">"오늘은 기획안 방향이랑 분담, 마감까지 다 정하고 끝내요. 먼저 지난번 이후 바뀐 것부터 짧게 볼게요."</td></tr>
+  <tr><td class="k">확인</td><td>
+    <ul class="cl">
+      <li><span class="cb"></span>회장님 감사 전화, 인용 동의 (용범)</li>
+      <li><span class="cb"></span>사당·창동 통화 내용 정리 (아현 님)</li>
+      <li><span class="cb"></span>디자인·발표 팀원 합류 여부 (모집 마감 12.3)</li>
+    </ul>
+  </td></tr>
+  <tr><td class="k">말하기</td><td class="q">"행정 세 가지도 먼저 볼게요. 기획안이랑 마감이 같아서 12.7 밤 11시 59분까지예요."</td></tr>
+  <tr><td class="k">확인</td><td>
+    <ul class="cl">
+      <li><span class="cb"></span>AIFactory 팀 병합: 아현 님 닉네임 <span class="bl s"></span> → needslab에서 병합 요청 → 아현 님 수락. 되돌릴 수 없음</li>
+      <li><span class="cb"></span>팀명 <span class="bl s"></span> 서식, 파일명(팀명_서비스명_예선기획안.pdf), 대회 페이지가 모두 같아야 함</li>
+      <li><span class="cb"></span>상금·권리 합의에 "동의합니다" 답을 받았는지</li>
+    </ul>
+  </td></tr>
+</table>
+
+<h2>2. 방향 확정 <span class="tm">22:10 · 15분</span></h2>
+<table class="row">
+  <tr><td class="k">말하기</td><td class="q">"아현 님 인터뷰 보고 정리해 봤어요. 상봉은 민원이 적고 지금 체계로 충분하다고 하셨고, 사당·창동은 상인회가 민원을 받기도 어렵다고 했잖아요. 회장님은 AI가 화난 사람을 다독이고 급한 걸 가려내면 쓸모 있다고 하셨고, 옥외영업 판별은 실용성이 없다고 하셨고요. 그래서 상생콜은 그대로 가되 이렇게 바꿔 보면 어떨까 해요."</td></tr>
+  <tr><td class="k">제안</td><td>
+    <ul>
+      <li><span class="lab">한 문장</span>: 구청 야간 당직과 상권 연락망 사이에서, AI 전화가 민원의 급한 정도를 가려 가게가 먼저 고치게 하는 현장 해결 모듈</li>
+      <li><span class="lab">접수 두 가지</span>: ① 구청 당직(AI 당직)에서 넘겨받기 ② 골목 QR을 보고 주민이 직접 전화</li>
+      <li><span class="lab">처리 세 가지</span>: 급한 건 112·120 신고 안내 / 가게가 고칠 수 있는 건 가게·담당 임원에게 전화하고 조치 사진을 받아 구청에 회신 / 나머지는 달래고 접수, 다음 날 9시 담당 부서로</li>
+      <li><span class="lab">돈 내는 곳</span>: 자치구, AI 당직 공급사(KT 등). 상인회·사장님·주민은 쓰는 사람
+        <span class="sub">상인회는 지금 야간 인력에 쓰는 돈이 0원이고, 달빛야장 20억 원 지원 용도에는 SW 항목이 없다. 지자체 AI 당직은 7곳으로 늘었지만(광주는 KT 보이스봇) 보도된 흐름은 접수·이관에서 끝난다.</span></li>
+      <li><span class="lab">상봉 역할</span>: 모범 사례이자 테스트 협조처. 문제가 큰 곳은 사당·창동·종로·을지로</li>
+      <li><span class="lab">기획안에 쓰지 않을 말</span>: "기존 AI 전화 서비스 접목"(이미 상용화된 결과물은 심사에서 빠질 수 있음), "112로 연결·이관", "최초"</li>
+    </ul>
+  </td></tr>
+  <tr><td class="k">정하기</td><td>
+    <ul class="cl">
+      <li><span class="cb"></span>서비스명: 상생콜 / <span class="bl"></span></li>
+      <li><span class="cb"></span>한 줄 소개(50자 이내): "밤 골목 민원을 AI 전화가 받아 가게가 먼저 고치게 하는 야간 상생 매니저"(42자)<br>수정안: <span class="bl l"></span></li>
+      <li><span class="cb"></span>회장님 대안(골목 통합 주문·결제)은 하지 않음
+        <span class="sub">이미 달빛야장 운영 파트너에게 간 아이디어이고, POS 연동·정산은 무박 2일 MVP로 만들기 어렵다.</span></li>
+    </ul>
+  </td></tr>
+  <tr><td class="k">묻기</td><td class="q">"이 방향에서 걸리는 거 있어요?"</td></tr>
+</table>
+
+<h2 class="newpage">3. 분담과 마감 <span class="tm">22:25 · 20분</span></h2>
+<table class="row">
+  <tr><td class="k">말하기</td><td class="q">"서식 항목을 이렇게 나눠 봤어요. 쪽수는 8쪽 안에 들어가게 잡은 안이에요."</td></tr>
+  <tr><td class="k">제안</td><td>
+    <table class="split">
+      <tr><th colspan="2">서식 항목</th><th>심사 연결</th><th class="p">쪽</th><th>담당(안)</th></tr>
+      <tr><td class="n">1</td><td>팀 정보</td><td></td><td class="p">0.3</td><td>용범</td></tr>
+      <tr><td class="n">2</td><td>아이디어 개요 (한 줄 50자, 요약 5줄)</td><td>창의성</td><td class="p">0.5</td><td>아현 님</td></tr>
+      <tr><td class="n">3</td><td>문제 정의·필요성</td><td>타당성</td><td class="p">1.0</td><td>아현 님</td></tr>
+      <tr><td class="n">4</td><td>서비스 내용 (시나리오, 핵심 기능, 차별성)</td><td>창의성·완성도</td><td class="p">1.4</td><td>용범</td></tr>
+      <tr><td class="n">5</td><td>열린데이터 활용 계획</td><td>완성도</td><td class="p">0.8</td><td>용범</td></tr>
+      <tr><td class="n">6</td><td>구현 계획 (본선 MVP 범위)</td><td>창의성·완성도</td><td class="p">0.9</td><td>용범</td></tr>
+      <tr><td class="n">7</td><td>사업화·확산 (대·중견기업 PoC 표)</td><td><b>사업성 30점</b></td><td class="p">1.4</td><td>용범 초안, 아현 님 검토</td></tr>
+      <tr><td class="n">8</td><td>시범 운영 계획 (성과 지표, 목표치)</td><td>완성도</td><td class="p">0.7</td><td>아현 님</td></tr>
+      <tr><td class="n">9</td><td>정책·제도 개선 제안 (선택)</td><td></td><td class="p">0.4</td><td>아현 님</td></tr>
+      <tr><td class="n">10</td><td>확인 및 서약</td><td></td><td class="p">0.2</td><td>용범</td></tr>
+      <tr class="sum"><td></td><td>합계</td><td></td><td class="p">7.6</td><td>합본·PDF·제출은 용범</td></tr>
+    </table>
+  </td></tr>
+  <tr><td class="k">일정</td><td>
+    <table class="sched">
+      <tr><td class="d">토 12.5 21:00</td><td>각자 맡은 항목 초안 공유</td></tr>
+      <tr><td class="d">일 12.6 밤</td><td>합쳐서 8쪽 안으로 맞추고 교차 검토</td></tr>
+      <tr><td class="d">월 12.7 21:00</td><td>제출 (마감 23:59, 마감 전까지는 다시 올릴 수 있음)</td></tr>
+    </table>
+  </td></tr>
+  <tr><td class="k">정하기</td><td>
+    <ul class="cl">
+      <li><span class="cb"></span>분담 확정. 바꿀 것: <span class="bl l"></span></li>
+      <li><span class="cb"></span>토요일 21시 짧은 통화 <span class="cbi"></span>한다 <span class="cbi"></span>카톡으로 대신</li>
+    </ul>
+  </td></tr>
+</table>
+
+<h2>4. 아현 님께 받을 것 <span class="tm">22:45 · 10분</span></h2>
+<table class="row">
+  <tr><td class="k">묻기</td><td>
+    <ul class="cl">
+      <li><span class="cb"></span>사당·창동 통화: 날짜, 상대 직함, 들은 답 그대로. 3번 문제 정의의 핵심 근거</li>
+      <li><span class="cb"></span>회장님께 녹음·인용 동의를 받았는지, 실명·직함을 써도 되는지</li>
+      <li><span class="cb"></span>인터뷰 정리의 "개발자와 함께 찾아" 문구를 사실대로 고치기</li>
+      <li><span class="cb"></span>8번 성과 지표: 접수부터 가게 조치까지 걸린 시간, 당일 해결률(지금 상봉은 연락이 안 되면 다음 날 처리), 구청으로 넘어간 비율, 같은 민원 재접수율</li>
+    </ul>
+  </td></tr>
+  <tr><td class="k">말하기</td><td class="q">"목표치는 뭘 기준으로 잡을까요?"</td></tr>
+</table>
+
+<h2>5. 정리 <span class="tm">22:55 · 5분</span></h2>
+<table class="row">
+  <tr><td class="k">말하기</td><td class="q">"정한 거 한 번만 다시 읽고 끝낼게요."</td></tr>
+  <tr><td class="k">기록</td><td>
+    <table class="todo">
+      <tr><th>할 일</th><th class="w">담당</th><th class="d">언제까지</th></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+      <tr><td></td><td></td><td></td></tr>
+    </table>
+  </td></tr>
+  <tr><td class="k">말하기</td><td class="q">"그럼 토요일 밤 9시에 초안 공유해요. 수고하셨어요."</td></tr>
+</table>
+
+</body></html>

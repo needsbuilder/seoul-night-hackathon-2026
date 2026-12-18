@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>상봉먹자골목 현장 질문지</title>
+<style>
+@page {
+  size: A4;
+  margin: 15mm 16mm 14mm 16mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font-family: "Apple SD Gothic Neo", sans-serif;
+    font-size: 8pt; color: #9ca3af;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  font-family: "Apple SD Gothic Neo", "NanumGothic", sans-serif;
+  font-size: 10.6pt; line-height: 1.55; color: #1f2937;
+  word-break: keep-all; margin: 0;
+}
+b, strong { font-weight: 700; color: #111827; }
+
+/* 머리 */
+.head { display: table; width: 100%; border-bottom: 2px solid #111827; padding-bottom: 7px; }
+.head h1 { display: table-cell; font-size: 19pt; font-weight: 800; letter-spacing: -0.02em; margin: 0; color: #111827; }
+.head .when { display: table-cell; text-align: right; vertical-align: bottom; font-size: 9.5pt; color: #6b7280; }
+
+/* 일정 띠 */
+table.plan { width: 100%; border-collapse: separate; border-spacing: 6px 0; margin: 11px -6px 0 -6px; }
+table.plan td { width: 25%; background: #f3f4f6; border-radius: 6px; padding: 8px 10px 9px 10px; vertical-align: top; }
+table.plan .tm { font-size: 12.5pt; font-weight: 800; color: #1e3a8a; line-height: 1.2; }
+table.plan .wh { font-weight: 700; color: #111827; margin-top: 2px; }
+table.plan .nt { font-size: 8.4pt; color: #6b7280; line-height: 1.35; margin-top: 1px; }
+
+.rule { margin: 9px 0 0 0; font-size: 9.2pt; color: #4b5563; }
+.rule span { margin-right: 14px; }
+.rule span::before { content: "•"; color: #1e3a8a; font-weight: 800; margin-right: 5px; }
+
+/* 구역 */
+h2 { font-size: 13pt; font-weight: 800; color: #111827; margin: 17px 0 2px 0; padding-bottom: 4px; border-bottom: 1px solid #d1d5db; break-after: avoid; }
+h2 .t { display: inline-block; background: #1e3a8a; color: #fff; font-size: 9.5pt; font-weight: 700; border-radius: 4px; padding: 1px 7px 2px 7px; margin-right: 7px; position: relative; top: -1px; }
+h2 .d { font-size: 9.2pt; font-weight: 500; color: #6b7280; margin-left: 6px; }
+h2.newpage { break-before: page; margin-top: 0; }
+
+.g { font-size: 9pt; font-weight: 700; color: #1e3a8a; margin: 13px 0 4px 0; break-after: avoid; }
+h2 { counter-reset: q; }
+ol { margin: 0; padding-left: 0; list-style: none; }
+ol li { counter-increment: q; position: relative; margin: 0 0 8px 0; padding-left: 26px; break-inside: avoid; }
+ol li::before { content: counter(q) "."; position: absolute; left: 0; width: 19px; text-align: right; font-weight: 700; color: #6b7280; }
+
+/* 두 서비스 */
+.two { margin: 11px 0 0 0; background: #f8fafc; border: 1px solid #e5e7eb; border-radius: 6px; padding: 8px 12px; font-size: 9.4pt; line-height: 1.5; break-inside: avoid; }
+.two .lab { font-size: 8.4pt; color: #6b7280; margin-bottom: 3px; }
+.two .row { display: table; width: 100%; margin-top: 2px; }
+.two .k { display: table-cell; width: 22px; font-weight: 800; color: #1e3a8a; }
+.two .v { display: table-cell; }
+
+/* 사진 */
+table.shots { width: 100%; border-collapse: collapse; margin-top: 7px; }
+table.shots td { width: 50%; padding: 3px 0; }
+.box { display: inline-block; width: 10px; height: 10px; border: 1.2px solid #6b7280; border-radius: 2px; margin-right: 8px; position: relative; top: 1px; }
+
+/* 판정표 */
+table.judge { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 9.1pt; line-height: 1.4; }
+table.judge th { text-align: left; font-weight: 700; color: #111827; padding: 5px 8px 5px 0; border-bottom: 1.2px solid #111827; }
+table.judge td { padding: 7px 8px 7px 0; border-bottom: 0.7px solid #e5e7eb; vertical-align: top; color: #374151; }
+table.judge td.grp { width: 11%; font-weight: 700; color: #1e3a8a; border-bottom: 0.7px solid #9ca3af; }
+table.judge td.what { width: 19%; font-weight: 700; color: #111827; }
+table.judge td.go, table.judge td.stop { width: 23%; }
+table.judge td.ans { width: 24%; border-left: 0.7px solid #e5e7eb; }
+table.judge tr.last td { border-bottom: 1.2px solid #9ca3af; }
+table.judge tr.last td.grp { border-bottom: 1.2px solid #9ca3af; }
+table.judge tr.gend td { border-bottom: 0.7px solid #9ca3af; }
+table.judge tr { break-inside: avoid; }
+.foot { margin-top: 6px; font-size: 8.6pt; color: #6b7280; }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>상봉먹자골목 현장 질문지</h1>
+  <div class="when">2026.11.26(목) 15:00부터</div>
+</div>
+
+<table class="plan">
+  <tr>
+    <td><div class="tm">15:00</div><div class="wh">상인회장님</div><div class="nt">30분</div></td>
+    <td><div class="tm">15:40</div><div class="wh">가게 5곳</div><div class="nt">5~10분씩</div></td>
+    <td><div class="tm">17:10</div><div class="wh">상봉2동 주민센터</div><div class="nt">동일로114길 10 · 18시 전</div></td>
+    <td><div class="tm">17:40</div><div class="wh">골목 사진 · 주민</div><div class="nt">옆 주택가까지</div></td>
+  </tr>
+</table>
+
+<div class="rule">
+  <span>야장 철이 아니니 <b>"지난 10월에는"</b>으로 묻는다</span>
+  <span>서비스 설명은 <b>맨 끝에</b> 한다</span>
+  <span>"많다"고 하면 <b>"몇 번이었어요?"</b>로 되묻는다</span>
+</div>
+
+<h2><span class="t">15:00</span>상인회장님</h2>
+
+<div class="g">시작</div>
+<ol>
+  <li>야장 하시면서 <b>밤에 제일 골치 아픈 일</b>을 하나만 꼽으면요?</li>
+  <li>올해는 언제부터 언제까지 하셨고, 몇 곳이 참여했어요?</li>
+</ol>
+
+<div class="g">밤 민원</div>
+<ol>
+  <li><b>지난 10월에 민원이 몇 건</b>쯤 있었어요? 어떤 게 제일 많았어요?</li>
+  <li>가장 최근 1건은 어떻게 처리됐어요? 누가 알렸고, 누가 가게에 전했고, 몇 분 걸렸어요?</li>
+  <li>밤 10시 넘어 들어오면 누가 받아요? 112나 구청으로 바로 간 건 어떻게 아세요?</li>
+</ol>
+
+<div class="g">허가 과정</div>
+<ol>
+  <li>2023년 허가 때 <b>가게마다 서류를 냈어요, 상인회나 구청이 한꺼번에 했어요?</b> 얼마나 걸리고 얼마 들었어요?</li>
+  <li>야장을 하고 싶었는데 <b>못 한 가게</b>가 있어요? 왜요?</li>
+  <li>다른 동네에서 "어떻게 허가받았냐"고 물어 온 적 있어요? 그쪽은 어디서 막히던가요?</li>
+</ol>
+
+<div class="g">돈과 내년</div>
+<ol>
+  <li>순찰과 청소에 사람과 돈을 얼마나 쓰세요? 달빛야장 지원금은 어디에 쓰기로 했어요?</li>
+  <li>(아래 두 서비스를 말한 뒤) 둘 중에 <b>실제로 쓰실 것 같은 건</b> 뭐예요?</li>
+  <li>내년 시즌에 시범 운영을 같이 해 볼 수 있을까요? 지난 시즌 사진과 민원 기록도 받을 수 있을까요?</li>
+</ol>
+
+<div class="two">
+  <div class="lab">10번에서 말할 두 서비스</div>
+  <div class="row"><div class="k">가</div><div class="v">밤에 주민 불편 전화를 AI가 받아 가게 사장님께 바로 알리고, 결과를 주민께 다시 알려 주는 서비스</div></div>
+  <div class="row"><div class="k">나</div><div class="v">가게 주소와 사진을 넣으면 야외 테이블을 놓을 수 있는지, 어떤 서류가 필요한지 알려 주는 서비스</div></div>
+</div>
+
+<h2 class="newpage"><span class="t">15:40</span>사장님<span class="d">5곳</span></h2>
+
+<div class="g">야장 하는 가게 3곳</div>
+<ol>
+  <li>야장 철에 테이블을 몇 개 놓으셨어요? 겨울보다 매출이 얼마나 늘어요?</li>
+  <li>지난 10월에 민원이나 지적을 받은 적 있어요? 어떻게 연락받았어요?</li>
+  <li>바쁜 시간에 <b>모르는 번호 전화</b>를 받으세요?</li>
+  <li>처음 허가받을 때 직접 하신 일이 뭐였어요?</li>
+</ol>
+
+<div class="g">야장 안 하는 가게 2곳</div>
+<ol>
+  <li>야외 테이블을 <b>안 놓는 이유</b>가 뭐예요? 알아보다 막힌 데가 있어요?</li>
+  <li>주소만 넣으면 되는지 안 되는지 알려 주는 게 있으면 쓰실까요?</li>
+</ol>
+
+<h2><span class="t">17:10</span>주민센터와 주민</h2>
+<ol style="margin-top:8px">
+  <li>(주민센터) 상생협의체 주민위원을 소개받을 수 있을까요?</li>
+  <li>지난 야장 철 밤에 제일 불편했던 게 뭐였어요?</li>
+  <li>그때 <b>어디에 알리셨어요?</b> 결과는 들으셨어요?</li>
+  <li>상인회 민원창구가 있는 걸 아세요?</li>
+</ol>
+
+<h2><span class="t">17:40</span>사진</h2>
+<table class="shots">
+  <tr>
+    <td><span class="box"></span>민원창구 번호나 상생협약 안내문</td>
+    <td><span class="box"></span>영업구역 표시선과 남은 보도 폭</td>
+  </tr>
+  <tr>
+    <td><span class="box"></span>가게와 주택 사이 거리</td>
+    <td><span class="box"></span>지난 야장 철 사진·영상 받기</td>
+  </tr>
+</table>
+
+<h2>끝나고 채우기</h2>
+<table class="judge">
+  <thead>
+    <tr><th></th><th>확인한 것</th><th>살아나는 신호</th><th>접는 신호</th><th style="padding-left:8px">들은 답</th></tr>
+  </thead>
+  <tbody>
+    <tr><td class="grp" rowspan="3">밤 민원<br>전화</td><td class="what">10월 민원 횟수</td><td class="go">주 2~3건 이상</td><td class="stop">월 1~2건 이하</td><td class="ans"></td></tr>
+    <tr><td class="what">처리의 빈틈</td><td class="go">밤에 받는 사람이 없다, 주민이 결과를 모른다</td><td class="stop">단톡방과 전화로 10분 안에 끝난다</td><td class="ans"></td></tr>
+    <tr class="gend"><td class="what">사장님의 전화</td><td class="go">받는다, 바로 치운다</td><td class="stop">모르는 번호는 안 받는다</td><td class="ans"></td></tr>
+    <tr><td class="grp" rowspan="2">야장 신고<br>진단</td><td class="what">안 하는 이유</td><td class="go">몰라서, 서류가 번거로워서</td><td class="stop">요건이 안 돼서, 필요 없어서</td><td class="ans"></td></tr>
+    <tr class="gend"><td class="what">상봉의 허가 방식</td><td class="go">가게마다 서류로 고생했다</td><td class="stop">상인회와 구청이 한꺼번에 했다</td><td class="ans"></td></tr>
+    <tr class="gend"><td class="grp">돈</td><td class="what">돈 낼 곳</td><td class="go">예산 항목이나 내는 곳 이름이 나온다</td><td class="stop">"지원금이 나오면" 수준이다</td><td class="ans"></td></tr>
+    <tr class="last"><td class="grp">그 밖</td><td class="what" colspan="3">뜻밖에 가장 많이 나온 고민</td><td class="ans"></td></tr>
+  </tbody>
+</table>
+<div class="foot">둘 다 접는 신호가 많으면 "뜻밖에 가장 많이 나온 고민"에서 다시 출발한다.</div>
+
+</body>
+</html>

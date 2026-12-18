@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>needslab_골목매니저_예선기획안</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body {
+    font-family: "Noto Sans KR", "Pretendard", "Apple SD Gothic Neo", sans-serif;
+    font-size: 9.2pt; line-height: 1.52; color: #1a1a1a;
+    word-break: keep-all; overflow-wrap: break-word;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm; padding: 11mm 14mm 10mm;
+    position: relative; overflow: hidden; page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  .hd {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-size: 7.4pt; color: #666; border-bottom: 1px solid #111;
+    padding-bottom: 1.6mm; margin-bottom: 4mm;
+  }
+  h1 { font-size: 17pt; font-weight: 700; margin: 0 0 1mm; letter-spacing: -0.02em; }
+  .sub { font-size: 9.4pt; color: #555; margin: 0 0 4.5mm; }
+  h2 {
+    font-size: 11.4pt; font-weight: 700; margin: 5mm 0 2mm; padding-top: 2mm;
+    border-top: 1px solid #111; letter-spacing: -0.01em;
+  }
+  h2:first-of-type { margin-top: 0; }
+  h3 { font-size: 9.4pt; font-weight: 700; margin: 3.2mm 0 1.3mm; }
+  h3 .g { font-weight: 400; color: #666; font-size: 8pt; }
+  p { margin: 0 0 1.6mm; }
+  table { width: 100%; border-collapse: collapse; margin: 0 0 2mm; font-size: 8.6pt; line-height: 1.46; }
+  th, td { text-align: left; vertical-align: top; padding: 1.25mm 1.6mm; border-bottom: 1px solid #d0d0d0; }
+  thead th { font-weight: 500; color: #555; border-bottom: 1px solid #111; font-size: 7.9pt; }
+  tbody th { font-weight: 600; white-space: nowrap; }
+  td.n, th.n { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .kv th { width: 30mm; color: #555; font-weight: 500; }
+  .kv.nar th { width: 16mm; }
+  .note { font-size: 7.6pt; color: #666; line-height: 1.45; margin: 0 0 1.6mm; }
+  .lead { font-size: 10.6pt; font-weight: 600; line-height: 1.5; margin: 0 0 1.5mm; }
+  ol, ul { margin: 0 0 1.6mm; padding-left: 4.6mm; }
+  li { margin-bottom: 0.9mm; }
+  b { font-weight: 600; }
+  sup { font-size: 6.4pt; color: #555; line-height: 0; }
+  .box { border: 1px solid #bdbdbd; padding: 2.2mm 2.8mm; margin: 0 0 2mm; }
+  .box p:last-child, .box table:last-child { margin-bottom: 0; }
+  .todo { background: #e9e9e9; padding: 0 1mm; }
+
+  /* 구조도 */
+  .dg { display: grid; grid-template-columns: 1fr 7mm 1.25fr 7mm 1fr; align-items: stretch; margin: 1mm 0 0; }
+  .dg .nd { border: 1px solid #111; padding: 2mm 2.4mm; font-size: 8pt; line-height: 1.42; }
+  .dg .nd b { display: block; font-size: 8.8pt; margin-bottom: 0.6mm; }
+  .dg .core { background: #f2f2f2; }
+  .dg .ar { display: flex; align-items: center; justify-content: center; font-size: 10pt; color: #111; }
+  .dg2 { display: grid; grid-template-columns: 1fr 7mm 1.25fr 7mm 1fr; margin: 0; }
+  .dg2 .dn { grid-column: 3; text-align: center; font-size: 10pt; line-height: 1; padding: 0.8mm 0; }
+  .dg2 .nd { grid-column: 3; border: 1px solid #111; padding: 1.8mm 2.4mm; font-size: 8pt; line-height: 1.42; }
+  .dg2 .nd b { font-size: 8.8pt; }
+  .strip { border-top: 1px solid #111; border-bottom: 1px solid #d0d0d0; margin-top: 2mm; padding: 1.4mm 0; font-size: 7.8pt; color: #333; }
+  .strip span { color: #666; }
+
+  /* 손님 화면 */
+  .two { display: grid; grid-template-columns: 1fr 43mm; gap: 5mm; align-items: start; }
+  .phone { width: 43mm; aspect-ratio: 9 / 19.5; border: 1px solid #111; border-radius: 4.5mm; padding: 3.4mm 2.6mm 2.4mm; font-size: 6.6pt; line-height: 1.42; display: flex; flex-direction: column; }
+  .phone .t { font-weight: 700; font-size: 8pt; margin-bottom: 1.2mm; }
+  .phone .s { color: #666; margin-bottom: 1.6mm; }
+  .phone .it { border-top: 1px solid #d0d0d0; padding: 1.3mm 0; }
+  .phone .it b { display: block; font-size: 7.2pt; }
+  .phone .lt { margin-top: auto; border-top: 1px solid #111; padding-top: 1.3mm; }
+  .phone .lt b { font-size: 7.6pt; }
+  .cap { font-size: 7.2pt; color: #666; text-align: center; margin-top: 1.2mm; }
+  .src { font-size: 6.7pt; color: #555; line-height: 1.42; columns: 2; column-gap: 6mm; margin: 0; padding-left: 0; list-style: none; }
+  .src li { margin-bottom: 0.5mm; break-inside: avoid; }
+  .sign td { padding: 1.6mm 1.6mm; }
+</style>
+</head>
+<body>
+
+<!-- ===================== 1쪽 ===================== -->
+<section class="page">
+  <div class="hd"><span>2026 서울 야간경제 활성화 해커톤 · 예선 기획안</span><span>needslab · 골목 매니저 · 1 / 8</span></div>
+  <h1>골목 매니저</h1>
+  <p class="sub">2026 서울 야간경제 활성화 해커톤 예선 기획안 · 주제 01 골목 연결</p>
+
+  <h2>1. 팀 정보</h2>
+  <table class="kv">
+    <tbody>
+      <tr><th>팀명 (등록명)</th><td>needslab</td><th>서비스명</th><td>골목 매니저</td></tr>
+      <tr><th>선택 주제</th><td>☑ 01 골목 연결 &nbsp; ☐ 02 공공 상생 &nbsp; ☐ 03 청년라이프&amp;홍보</td><th>팀 인원</th><td>3명 (최대 5인)</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th style="width:14mm">구분</th><th style="width:22mm">이름</th><th style="width:42mm">소속 (학교·직장)</th><th>담당 역할</th><th style="width:22mm">개발 가능 여부</th></tr></thead>
+    <tbody>
+      <tr><td>대표</td><td>권용범</td><td>니즈랩(NeedsLab)</td><td>개발(AI 에이전트·음성 AI), 기획안 총괄</td><td>☑</td></tr>
+      <tr><td>팀원</td><td>이아현</td><td>개인</td><td>기획, 현장 인터뷰, 데이터 분석</td><td>☐</td></tr>
+      <tr><td>팀원</td><td>최웅준</td><td>개인</td><td>발표, 기획·현장</td><td>☐</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. 아이디어 개요</h2>
+  <h3>한 줄 소개 <span class="g">(48자)</span></h3>
+  <p class="lead">상인회가 목표와 예산만 맡기면 한가한 밤 골목 행사를 AI가 기획·협상·결산하는 서비스</p>
+
+  <h3>서비스 요약</h3>
+  <ol>
+    <li>상인회가 <b>목표와 예산 한도만</b> 정하면 AI 에이전트가 그날 밤 골목 행사를 계획합니다.</li>
+    <li>사장님이 카카오톡에서 거절하거나 조건을 달면 <b>참여 가게와 시간, 동선을 다시 짭니다.</b></li>
+    <li>손님은 앱 없이 QR로 <b>다음 가게와 혜택, 막차까지 남은 시간</b>을 확인합니다.</li>
+    <li>추정매출로 약한 요일을 찾고, 문화행사와 실시간 인구·상권으로 당일 운영을 정합니다.</li>
+    <li>혜택비는 상인회 지원 예산에서 쓰고, 결과는 <b>골목 순증 매출 추정</b>으로 결산합니다.</li>
+  </ol>
+
+  <h3>대표 이미지 <span class="g">서비스 구조도</span></h3>
+  <div class="dg">
+    <div class="nd"><b>상인회장</b>목표, 예산 한도, 금지 조건을 정함<br>첫 게시와 한도 초과만 승인<br>아침 결산서 확인</div>
+    <div class="ar">→</div>
+    <div class="nd core"><b>골목 매니저 (AI 에이전트)</b>① 계획: 오늘 열지, 형태, 묶을 가게<br>② 섭외: 조건 협상, 대체 섭외<br>③ 집행: 영업 중 변경·연장·조기 종료<br>④ 결산: 골목 순증 매출 추정, 다음 계획에 반영</div>
+    <div class="ar">↔</div>
+    <div class="nd"><b>골목 사장님</b>카카오톡 답장으로 조건 협상<br>"22시 이후, 테이블 2개까지만"<br>마감 때 매출 구간 한 번 입력</div>
+  </div>
+  <div class="dg2">
+    <div class="dn">↓</div>
+    <div class="nd"><b>손님 (QR 웹, 앱 설치 없음)</b> &nbsp;행사 안내·상인회 채널 링크 → 1차 가게 QR → 2차 가게 2곳·혜택·막차까지 남은 시간 → 2차 가게 QR 인증</div>
+  </div>
+  <div class="strip"><span>판단에 쓰는 서울 열린데이터</span> &nbsp;추정매출(상권) · 문화행사 정보 · 실시간 도시데이터(인구·상권) · 생활인구(250m) · 일반음식점 인허가 · 지하철 막차 · 따릉이</div>
+</section>
+
+<!-- ===================== 2쪽 ===================== -->
+<section class="page">
+  <div class="hd"><span>2026 서울 야간경제 활성화 해커톤 · 예선 기획안</span><span>needslab · 골목 매니저 · 2 / 8</span></div>
+
+  <h2>3. 문제 정의 및 필요성</h2>
+  <h3>3-1. 해결하려는 문제와 기존 방식의 한계</h3>
+  <p><b>예산은 있는데 매일 밤 굴릴 사람이 없습니다.</b> 서울시는 달빛야장을 2026년 1기 6곳에서 2028년 25곳으로 늘리고 상권당 최대 20억 원을 지원합니다<sup>[3]</sup>. 그러나 1기 선정지인 상봉 먹자골목 상인회장은 팀 인터뷰에서 인건비 때문에 야간 상시 인력은 두지 않는다고 했고, 함께할 상대를 "20억을 쓸 수 있는 조력자"라고 표현했습니다<sup>[4]</sup>.</p>
+  <p><b>약한 요일의 매출은 토요일의 절반에 못 미칩니다.</b> 상봉역 3번 상권은 21~24시 매출 비중이 36.4%로 서울 집계(7.5%)의 4.8배인 밤 골목이지만, 월·화요일 매출은 각각 토요일의 47.5%입니다<sup>[5]</sup>. 행사 밤에도 과제가 남습니다. 드론라이트쇼가 열린 날 뚝섬한강공원 인근 상권 카드 매출이 평소보다 43.3% 늘 만큼 인파는 몰리지만<sup>[9]</sup>, 그 발길을 어느 골목과 가게로 이을지는 행사마다 사람이 따로 준비해야 합니다. 부산 공연 당일 +11.1%였던 소상공인 매출 증가 폭은 2주 뒤 +1.0%로 줄었습니다<sup>[10]</sup>.</p>
+  <p><b>기존 수단은 고정 규칙이거나 개별 가게용입니다.</b> 상봉이 포함된 BC카드 7천 원 할인은 고정 조건에 주점이 빠지며 예산이 소진되면 끝납니다<sup>[6]</sup>. 카카오 단골거리는 톡채널 개설·교육과 발송 지원금까지 제공하고<sup>[7]</sup>, KT 소마AI는 가게 한 곳의 홍보물을 만들어 게시합니다<sup>[8]</sup>. 사장님의 거절이나 조건에 맞춰 그날의 참여 가게와 동선을 다시 짜고 결산하는 상권 단위 서비스는 조사 범위에서 찾지 못했습니다.</p>
+
+  <table>
+    <thead><tr><th>상권 (2026년 2분기)</th><th class="n">분기 매출</th><th class="n">17~21시</th><th class="n">21~24시</th><th class="n">00~06시</th><th class="n">월</th><th class="n">화</th><th class="n">금</th><th class="n">토</th></tr></thead>
+    <tbody>
+      <tr><th>서울 집계</th><td class="n">-</td><td class="n">26.4%</td><td class="n">7.5%</td><td class="n">3.5%</td><td class="n">14.5%</td><td class="n">14.8%</td><td class="n">16.7%</td><td class="n">15.4%</td></tr>
+      <tr><th>상봉역 3번 (평소 밤 시범 후보)</th><td class="n">130.3억 원</td><td class="n">35.1%</td><td class="n"><b>36.4%</b></td><td class="n">15.0%</td><td class="n"><b>10.7%</b></td><td class="n"><b>10.7%</b></td><td class="n">18.6%</td><td class="n">22.5%</td></tr>
+      <tr><th>성수동카페거리 (행사 밤·본선 시연)</th><td class="n">543.9억 원</td><td class="n">32.3%</td><td class="n"><b>2.3%</b></td><td class="n">0.3%</td><td class="n">11.2%</td><td class="n">13.0%</td><td class="n">15.0%</td><td class="n">20.9%</td></tr>
+    </tbody>
+  </table>
+  <p class="note">서울시 상권분석서비스(추정매출-상권, OA-15572) 2026년 2분기 21,133행을 팀이 직접 집계했습니다. 비중은 분기 매출 대비이고 전 업종·전일 기준입니다. 요일과 시간대를 교차한 값은 제공되지 않아 따로 계산했습니다. 상봉역 3번 상권이 상봉 먹자골목과 같은 범위인지는 경계를 확인하기 전이라 추정입니다. 성수동카페거리는 낮 상권이어서 21~24시 매출이 2.3%뿐이고, 행사 밤에 손님을 더 머물게 할 여지가 큽니다.</p>
+
+  <h3>3-2. 서울시 야간경제 정책 연계성</h3>
+  <table>
+    <thead><tr><th style="width:56mm">연계 정책</th><th>기여 내용</th></tr></thead>
+    <tbody>
+      <tr><th style="white-space:normal">24시간 활력경제도시 서울<br><span style="font-weight:400;color:#555">5년 뒤 야간소비 5조 원 추가, 소상공인 야간매출 비중 50% 이상<sup>[2]</sup></span></th><td>한가한 요일과 시간대의 골목 매출을 직접 겨냥합니다. 결산서는 서울시가 정책 성과로 보겠다고 밝힌 생활인구, 체류시간, 카드소비, 상권 매출<sup>[1]</sup>을 참고한 항목으로 내고, 카드소비는 카드사 실증에서 확인합니다.</td></tr>
+      <tr><th style="white-space:normal">서울 달빛야장<br><span style="font-weight:400;color:#555">2028년 25곳, 상권당 최대 20억 원<sup>[3]</sup></span></th><td>지원 용도에 있는 홍보·마케팅을 매일 밤 실행하고 증빙까지 남기는 운영 도구가 됩니다. 상권이 25곳으로 늘어도 사람을 더 뽑지 않고 같은 방식으로 확산할 수 있습니다.</td></tr>
+      <tr><th style="white-space:normal">더 오래 머무르는 밤<br><span style="font-weight:400;color:#555">"경기와 축제를 즐긴 시민·관광객의 발길을 인근 시장과 골목상권으로 연결"<sup>[1]</sup></span></th><td>행사 밤에는 인파를 1차 가게에서 2차 가게로 잇는 캠페인을 엽니다. 1차와 2차 QR 인증 기록으로 한 팀이 들른 가게 수와 두 인증 사이의 시간을 잽니다.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">주제 범위: 운영팀 공지(12.2)는 주제 01에 대해 "메가이벤트 전제는 필수가 아닙니다"라고 밝히고, 퇴근·하교 등 일상적인 야간 유동인구를 골목상권으로 유도하는 솔루션도 취지에 부합한다고 안내했습니다<sup>[11]</sup>. 골목 매니저는 평소 밤과 행사 밤을 모두 다룹니다.</p>
+
+  <h2>4. 서비스 내용</h2>
+  <h3>4-1. 이용 대상 및 적용 장소</h3>
+  <table class="kv">
+    <tbody>
+      <tr><th>주 이용 대상</th><td>상인회장·사무국(목표 지시, 승인, 결산 확인), 골목 가게 사장님(카카오톡 답장), 야간 방문객(QR 웹)</td></tr>
+      <tr><th>적용 장소</th><td><b>평소 밤</b>: 중랑구 상봉 먹자골목(달빛야장 1기, 시범 후보). <b>행사 밤</b>: 실시간 인구·상권 데이터가 제공되는 상권. 본선 시연은 성동구 성수카페거리·뚝섬역 일대에서 하고, 실증 확장 후보는 뚝섬한강공원 행사장과 7호선 한 정거장 거리인 건대맛의거리(달빛야장 1기)</td></tr>
+      <tr><th>이용 시간대</th><td>계획과 섭외 15~17시, 집행 18~24시(막차 전 종료), 결산 다음 날 오전</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== 3쪽 ===================== -->
+<section class="page">
+  <div class="hd"><span>2026 서울 야간경제 활성화 해커톤 · 예선 기획안</span><span>needslab · 골목 매니저 · 3 / 8</span></div>
+
+  <h3 style="margin-top:0">4-2. 이용 시나리오</h3>
+  <div class="two">
+    <div>
+      <ol>
+        <li><b>지시.</b> 상인회장이 목표, 예산 한도, 금지 조건을 넣습니다. "월·화 밤 손님 늘리기, 이번 달 300만 원, 주류 할인 금지". 이후에는 승인이 필요한 일만 알림으로 받습니다.</li>
+        <li><b>계획 (15시).</b> 에이전트가 추정매출의 약한 요일·업종, 오늘 근처 문화행사, 제공 장소의 실시간 인구 예측, 날씨, 지난 캠페인 결과를 읽고 오늘 행사 여부와 방식, 묶을 가게를 정해 근거 3줄을 남깁니다.</li>
+        <li><b>섭외 (15~17시).</b> 상인회장 이름으로 사장님께 카카오톡을 보내 조건을 협상합니다. "22시 이후, 테이블 2개까지만"이면 거기에 맞추고, 빠진 자리는 다른 가게에 조건을 바꿔 다시 제안합니다. 답이 없으면 사전 동의한 사장님께만 이 시간대에 AI 전화를 한 번 겁니다.</li>
+        <li><b>집행 (18~24시).</b> 손님은 행사 안내나 상인회 채널 링크에서 첫 가게를 고릅니다. 첫 가게 QR을 찍으면 사장님이 지금 받을 수 있다고 답한 2차 가게 2곳과 혜택, 막차까지 남은 시간이 뜨고, 2차 가게 QR을 찍으면 혜택이 적용됩니다. 에이전트는 21시 반응을 보고 동선 변경, 연장, 조기 종료 중 하나를 고르고 이유를 남깁니다.</li>
+        <li><b>결산 (다음 날 오전).</b> 집행액, 2차 연결 팀 수, 같은 가게들의 마감 매출 구간 변화를 결산서로 냅니다. 핵심 숫자는 "혜택비 1원당 골목 순증 매출 추정"이고, 생활인구가 공개되면 보정합니다. 통한 조합과 안 통한 조합은 다음 계획에 반영합니다.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="phone">
+        <div class="t">2차, 어디로 갈까요?</div>
+        <div class="s">A 포차에서 1차 인증 완료 · 40분 동안 유효</div>
+        <div class="it"><b>B 고깃집</b>도보 2분 · 사장님 확인 자리 있음<br>사이드 1접시 제공</div>
+        <div class="it"><b>C 디저트 카페</b>도보 4분 · 사장님 확인 자리 있음<br>음료 1잔 제공</div>
+        <div class="it" style="color:#666">혜택은 상인회 지원 예산으로 드립니다. 2차 가게에서 QR을 한 번 더 찍어 주세요.</div>
+        <div class="lt"><b>막차까지 2시간 14분</b><br>7호선 상봉역 상행 24:53 (참고용)<br>따릉이 대여 가능 6대</div>
+      </div>
+      <div class="cap">손님 화면 스케치 (예시 값)</div>
+    </div>
+  </div>
+
+  <h3>판단 기록 예시 <span class="g">설명용 시나리오: 화요일 21:00, 2차 연결 캠페인 진행 중</span></h3>
+  <table class="kv nar">
+    <tbody>
+      <tr><th>상황</th><td>QR 사용 6건으로 목표의 40%. 포차 2곳은 만석, 고깃집 1곳은 한산. 근처 공연이 22시에 끝남.</td></tr>
+      <tr><th>판단</th><td>혜택을 키우면 예산만 빨리 줄어듭니다. 지금 문제는 만석인 포차로 손님이 몰리는 것이므로 2차 추천을 한산한 고깃집 쪽으로 돌리고, 공연이 끝나는 시각에 맞춰 사장님이 동의한 범위인 22:30까지 연장합니다. 혜택 금액은 그대로 둡니다.</td></tr>
+      <tr><th>권한</th><td>예산 한도 안이라 회장 승인 없이 실행하고, 이유를 결산서에 남깁니다.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">"사용이 적으면 할인 확대" 같은 고정 규칙은 이 상황에서 손해를 냅니다. 목표를 받아 스스로 계획하고, 사람과 협상하고, 결과를 보고 계획을 고치는 점이 규칙 프로그램과 다릅니다.</p>
+
+  <h3>4-3. 핵심 기능</h3>
+  <table>
+    <thead><tr><th style="width:31mm">기능명</th><th>설명</th><th style="width:47mm">활용 데이터</th></tr></thead>
+    <tbody>
+      <tr><th>목표·한도 지시</th><td>상인회장이 목표, 예산 한도, 금지 조건을 문장으로 넣으면 에이전트가 실행 규칙으로 바꿔 확인받습니다.</td><td>-</td></tr>
+      <tr><th>오늘 밤 계획</th><td>캠페인 진행 여부와 형태, 묶을 가게와 동선을 정하고 근거 3줄을 남깁니다. 약한 요일과 시간대는 따로 계산합니다.</td><td>추정매출(상권), 문화행사 정보, 실시간 인구(제공 장소), 날씨</td></tr>
+      <tr><th>대화형 섭외</th><td>카카오톡 대화로 사장님과 조건을 협상하고, 거절·부분 수락·무응답에 따라 대체 가게를 찾습니다. AI 전화는 보조 수단입니다.</td><td>일반음식점 인허가(가게 명부 초안), 사장님 응답</td></tr>
+      <tr><th>손님 2차 연결</th><td>1차 가게 QR에서 업태가 다르고 사장님이 지금 받을 수 있다고 답한 2곳을 추천합니다. 막차까지 남은 시간도 함께 보여 줍니다.</td><td>지하철 첫차·막차, 실시간 상권(업종별 결제 수준), 따릉이</td></tr>
+      <tr><th>영업 중 조정</th><td>21시 반응을 보고 동선 변경, 연장, 조기 종료를 정하고 이유를 기록합니다. 한도에 닿으면 스스로 끝냅니다.</td><td>QR 기록, 실시간 인구·상권(제공 장소)</td></tr>
+      <tr><th>순증 결산서</th><td>캠페인을 켠 밤과 끈 밤을 같은 요일, 같은 가게끼리 비교해 골목 순증 매출을 추정하고 정산 증빙으로 내보냅니다.</td><td>사장님 마감 입력, 생활인구(보정), 추정매출(분기 검증)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ===================== 4쪽 ===================== -->
+<section class="page">
+  <div class="hd"><span>2026 서울 야간경제 활성화 해커톤 · 예선 기획안</span><span>needslab · 골목 매니저 · 4 / 8</span></div>
+
+  <h3 style="margin-top:0">4-4. 차별성</h3>
+  <p>쿠폰·스탬프 앱은 사람이 미리 정한 혜택을 정해진 날 뿌리는 규칙 프로그램입니다. 골목 매니저는 <b>목표를 받아 스스로 계획하고, 사장님과 협상하고, 결과를 보고 계획을 고치는 에이전트</b>입니다. 채널을 지원하는 카카오 단골거리나 개별 가게 홍보물을 만드는 KT 소마AI와 달리 상권 단위 운영 자체를 맡습니다. 새 앱 없이 카카오톡과 QR 웹으로 작동하며, 사장님께 혜택 부담을 지우지 않고 골목 순증 매출 추정으로 성과를 결산합니다.</p>
+  <table>
+    <thead><tr><th style="width:16mm">단계</th><th style="width:52mm">쿠폰·스탬프 앱 (자동화)</th><th>골목 매니저 (에이전트)</th></tr></thead>
+    <tbody>
+      <tr><th>지시</th><td>운영자가 쿠폰과 기간을 미리 정함</td><td>목표와 한도만 받음. "월·화 밤 손님 늘리기, 이번 달 300만 원, 주류 할인 금지"</td></tr>
+      <tr><th>계획</th><td>정해진 날 정해진 혜택을 뿌림</td><td>약한 요일, 근처 행사 종료 시각, 날씨, 가게별 참여 이력을 보고 오늘 열지, 어떤 형태로, 어느 가게를 묶을지 정함</td></tr>
+      <tr><th>섭외</th><td>사장님이 앱에서 참여 버튼</td><td>카카오톡 대화로 조건 협상. 빠진 자리는 다른 가게에 조건을 바꿔 다시 제안</td></tr>
+      <tr><th>영업 중</th><td>예산이 다하면 끝</td><td>반응을 보고 동선 변경, 연장, 조기 종료 중 고르고 이유를 남김</td></tr>
+      <tr><th>다음 날</th><td>사용 건수 통계</td><td>골목 순증 매출 추정으로 결산하고, 통한 조합과 안 통한 조합을 다음 계획에 반영</td></tr>
+    </tbody>
+  </table>
+
+  <h3>AI가 혼자 하는 것과 사람이 정하는 것 <span class="g">권한표</span></h3>
+  <table class="kv">
+    <tbody>
+      <tr><th>AI가 혼자 결정</th><td>오늘 열지 말지, 묶을 가게와 동선, 사장님과의 조건 협상, 대체 섭외, 사장님이 동의한 범위 안의 연장·조기 종료, 결산서 작성</td></tr>
+      <tr><th>상인회장 승인</th><td>첫 대외 게시, 예산 한도 초과, 금지 조건 변경, 새 캠페인 유형, 일시 정지한 캠페인의 종료 확정</td></tr>
+      <tr><th>스스로 멈춤</th><td>혜택비보다 순증 매출 추정이 적은 캠페인은 2주 안에 일시 정지하고 회장에게 보고합니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. 서울 열린데이터 활용 계획</h2>
+  <table>
+    <thead><tr><th style="width:49mm">데이터명</th><th style="width:25mm">출처</th><th style="width:18mm">제공 형태</th><th>활용 목적·결합 방법</th></tr></thead>
+    <tbody>
+      <tr><th style="white-space:normal">서울시 상권분석서비스(추정매출-상권) OA-15572</th><td>서울 열린데이터광장</td><td>API (분기)</td><td>상권·업종별 요일 매출과 시간대 매출로 약한 요일과 약한 시간대를 찾아 주간 편성에 씁니다. 시장 규모 산정과 분기 단위 사후 검증에도 씁니다.</td></tr>
+      <tr><th style="white-space:normal">서울시 문화행사 정보 OA-15486</th><td>서울 열린데이터광장</td><td>API</td><td>오늘과 이번 주 근처 행사의 위치와 시간을 읽어 행사 밤인지 판단하고 캠페인 시간을 맞춥니다.</td></tr>
+      <tr><th style="white-space:normal">서울시 실시간 도시데이터 OA-21285 (실시간 인구 OA-21778, 실시간 상권현황 OA-22385)</th><td>서울 열린데이터광장</td><td>API (실시간)</td><td>성수카페거리·뚝섬역·건대입구역·사당역 등 제공 장소의 12시간 인구 예측으로 당일 계획을 세우고, 업종별 결제 수준을 보고 한산한 업종으로 손님을 보냅니다. 결산 교차 검증에도 씁니다.</td></tr>
+      <tr><th style="white-space:normal">행정동별 서울 생활인구(250m) OA-23016</th><td>서울 열린데이터광장</td><td>API·파일</td><td>같은 요일 대비 인구 배율로 켠 밤과 끈 밤의 비교를 보정합니다. 5일 늦게 나오므로 결산용입니다.</td></tr>
+      <tr><th style="white-space:normal">서울시 일반음식점 인허가 정보 OA-16094 (실측: 중랑구 OA-18658, 성동구 OA-18655)</th><td>서울 열린데이터광장</td><td>API</td><td>상호, 업태, 좌표로 가게 명부 초안을 만듭니다. 영업시간과 받을 조건은 사장님이 대화로 채웁니다.</td></tr>
+      <tr><th style="white-space:normal">서울교통공사 지하철 호선별 첫차와 막차 정보 OA-15492</th><td>서울 열린데이터광장</td><td>API</td><td>손님 화면의 "막차까지 남은 시간"과 캠페인 종료 시각에 씁니다. 참고용으로 표시하고 여유를 넉넉히 둡니다.</td></tr>
+      <tr><th style="white-space:normal">서울시 공공자전거 따릉이 실시간 대여정보 OA-15493</th><td>서울 열린데이터광장</td><td>API (실시간)</td><td>막차가 빠듯할 때 근처 대여 가능 대수를 대안으로 보여 줍니다.</td></tr>
+      <tr><th style="white-space:normal">기상청 단기예보</th><td>공공데이터포털</td><td>API</td><td>비 오는 날 야장 대신 실내 가게 중심으로 계획을 바꿉니다. (외부 데이터)</td></tr>
+      <tr><th style="white-space:normal">사장님 응답, 마감 매출 구간, QR 기록</th><td>직접 수집</td><td>서비스 기록</td><td>실시간 데이터가 없는 골목의 당일 판단과 결산에 씁니다. 개인정보 없이 가게 단위로만 모읍니다.</td></tr>
+    </tbody>
+  </table>
+
+</section>
+
+<!-- ===================== 5쪽 ===================== -->
+<section class="page">
+  <div class="hd"><span>2026 서울 야간경제 활성화 해커톤 · 예선 기획안</span><span>needslab · 골목 매니저 · 5 / 8</span></div>
+
+  <h3 style="margin-top:0">두 종류의 밤 <span class="g">5번 계속. 데이터가 닿는 범위에 맞춰 판단 주기를 나눕니다</span></h3>
+  <table>
+    <thead><tr><th style="width:24mm">구분</th><th style="width:60mm">평소 밤 (상봉 먹자골목)</th><th>행사 밤 (성수카페거리·뚝섬역, 건대입구역 등 제공 장소)</th></tr></thead>
+    <tbody>
+      <tr><th>판단 주기</th><td>이번 주 편성</td><td>오늘 밤 조정</td></tr>
+      <tr><th>판단 재료</th><td>추정매출의 약한 요일·업종, 문화행사, 날씨, 사장님 응답, 전날까지의 QR 기록</td><td>왼쪽 재료에 더해 실시간 인구 12시간 예측과 업종별 실시간 결제 수준</td></tr>
+      <tr><th>한계와 대응</th><td>실시간 도시데이터 121곳에 상봉이 없습니다. 사장님 카카오톡 답장이 그 공백을 채웁니다.</td><td>실시간 상권 데이터는 신한카드 내국인 결제 기준이라 추세 확인용으로만 씁니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 style="margin-top:4mm">6. 구현 계획</h2>
+  <h3>6-1. 서비스 구조 및 기술 스택</h3>
+  <table class="kv">
+    <tbody>
+      <tr><th style="width:44mm">형태</th><td>모바일 웹(손님 QR 화면, 사장님 대화 화면), 웹 대시보드(상인회장 화면, 시연용 큰 화면), 대화형 AI 에이전트(채팅, 보조로 음성)</td></tr>
+      <tr><th>주요 기술</th><td>프론트엔드 Next.js(React)·TypeScript, 백엔드 Node.js 서버와 작업 스케줄러, DB PostgreSQL(Supabase, 실시간 구독). 서울 열린데이터 Open API는 서버에서 호출해 5분 단위로 캐시합니다.</td></tr>
+      <tr><th>AI·외부 API</th><td>LLM 에이전트(도구 호출 방식). 도구는 데이터 조회 3종(매출 프로필, 행사, 실시간 장소), 메시지 발송, 조건 제안, 캠페인 조정, 결산 7개입니다. 단계마다 근거와 결정을 기록하고, 권한표의 승인 항목에서만 사람 확인을 받습니다. 음성은 팀이 보유한 AI 전화 응대 기술을, 지도는 카카오맵 API를 씁니다.</td></tr>
+      <tr><th>개발 도구</th><td>Claude Code, Codex 등 AI 코딩 도구, GitHub, Vercel</td></tr>
+    </tbody>
+  </table>
+
+  <h3>6-2. 본선 MVP 구현 범위</h3>
+  <table class="kv">
+    <tbody>
+      <tr><th style="width:44mm">본선에서 반드시 구현</th><td>
+        ① 상인회장 화면: 목표·한도 입력, 오늘의 계획과 근거, 승인 버튼, 판단 기록<br>
+        ② 사장님 대화 화면: QR로 접속하는 웹 채팅. 거절하거나 조건을 달면 에이전트가 다시 제안<br>
+        ③ 손님 화면: 1차 QR, 2차 추천과 혜택, 막차까지 남은 시간, 2차 QR 인증<br>
+        ④ 큰 화면: 골목 지도 위 손님 이동과 에이전트의 판단 이유를 실시간 표시<br>
+        ⑤ 결산서: 버튼 하나로 다음 날 아침 결산서 생성<br>
+        ⑥ 성수카페거리·뚝섬역 실시간 인구·상권 수집(5분 캐시)과 밤 시간대 재생 기능</td></tr>
+      <tr><th>시간이 남으면 구현</th><td>AI 전화 한 통(실제 발신), 비 예보에 따른 계획 변경, 본선 현장 모의화폐 환경과의 연결</td></tr>
+      <tr><th>본선 이후 고도화</th><td>상인회 카카오톡 채널 연동(사전 동의한 사장님 대상), 카드사 결제 데이터로 순증 검증, 테이블오더·POS 연동</td></tr>
+      <tr><th>사전 준비 현황</th><td>
+        · 열린데이터 실호출 확인(2026.12.6): 추정매출 2026년 2분기 21,133행, 문화행사 19,821행, 실시간 인구 121곳·실시간 상권 82곳, 중랑·성동 일반음식점 인허가, 지하철 막차<br>
+        · 상봉 먹자골목 상인회장 인터뷰 2회(11.26 전화, 12.2 현장 약 25분). 회장이 제안한 골목 통합 주문·결제를 QR 방문 방식의 가게 간 연결로 반영<br>
+        · 상봉역 3번·성수동카페거리의 요일별·시간대별 매출 집계 완료(3-1 표)<br>
+        · 팀이 보유한 AI 전화 응대 기술</td></tr>
+    </tbody>
+  </table>
+
+  <h3>심사위원과 참가자가 직접 해 보는 흐름 <span class="g">본선 시연 3분</span></h3>
+  <ol>
+    <li>상인회장 화면에 목표를 넣습니다. "오늘 밤 2차 손님 늘리기, 예산 50만 원".</li>
+    <li>현장에 있는 누구나 QR로 접속해 사장님 역할을 맡습니다. 거절하거나 "22시 이후만"처럼 조건을 달면 에이전트가 다른 가게에 조건을 바꿔 다시 제안하고, 그 이유가 큰 화면에 뜹니다.</li>
+    <li>손님 역할로 1차·2차 가게 QR을 차례로 찍으면 혜택이 적용되고, 큰 화면 지도에 이동 동선이 바로 표시됩니다.</li>
+    <li>21시 상황을 앞당겨 보여 주면 에이전트가 스스로 동선을 바꾸거나 연장합니다. 본선 금요일 밤에 모은 성수 실시간 데이터를 재생합니다.</li>
+    <li>버튼 하나로 다음 날 결산서가 나옵니다.</li>
+  </ol>
+  <p class="note">실결제와 POS 연동은 넣지 않습니다. 본선에서는 카카오톡 대신 같은 흐름의 웹 채팅을 쓰고, 전화가 어려운 환경이면 같은 협상을 채팅으로 보여 줍니다. 열린데이터 Open API는 HTTP 전용이라 서버에서 호출하고, 사용한 데이터의 출처와 수집 기간을 결과물에 표시합니다.</p>
+</section>
+
+<!-- ===================== 6쪽 ===================== -->
+<section class="page">
+  <div class="hd"><span>2026 서울 야간경제 활성화 해커톤 · 예선 기획안</span><span>needslab · 골목 매니저 · 6 / 8</span></div>
+
+  <h2>7. 사업화 및 확산 계획</h2>
+  <h3>7-1. 목표 고객, 시장, 수익 모델</h3>
+  <table>
+    <thead><tr><th style="width:26mm">누구</th><th>얻는 것</th><th style="width:58mm">내는 것</th></tr></thead>
+    <tbody>
+      <tr><th>사장님</th><td>한가한 요일·시간의 손님, 1차에서 넘어오는 2차 손님</td><td>돈은 없음. 카카오톡 답장 몇 번, 마감 때 매출 구간 한 번 입력</td></tr>
+      <tr><th>상인회</th><td>받아 놓고 집행할 사람이 없던 지원 예산을 쓰고 결산서를 받음</td><td>손님 혜택 비용(지원 예산에서)</td></tr>
+      <tr><th>자치구</th><td>야간경제 정책 성과를 골목 매출 숫자로 확인</td><td>홍보·마케팅 운영 용역비 (첫 발주 후보)</td></tr>
+      <tr><th>대·중견기업</th><td>상권 단위 실험 환경과 순증 리포트</td><td>PoC 비용</td></tr>
+    </tbody>
+  </table>
+  <p><b>시장.</b> 첫 고객은 달빛야장 상인회와 자치구입니다. 달빛야장은 2026년 6곳에서 2028년 25곳으로 늘고 상권당 최대 20억 원이 투입됩니다<sup>[3]</sup>. 2026년 가을 서울시 야간 음식문화 활성화 지원 축제가 열린 12개 자치구 22개 전통시장·상점가<sup>[12]</sup>는 확장 후보입니다. 상권 한 곳의 크기도 작지 않습니다. 상봉역 3번 상권은 분기 매출이 130.3억 원이고, 월·화요일이 수요일 수준이 될 때의 단순 격차만 분기 1.24억 원입니다<sup>[5]</sup>.</p>
+  <p><b>수익 모델.</b> 아래 금액은 유료 전환 때 검증할 제안가입니다. 첫 발주 후보는 자치구와 달빛야장 운영사이며, 시범 전에 운영비와 손님 혜택비의 집행 가능 여부를 각각 확인합니다.</p>
+  <table>
+    <thead><tr><th style="width:36mm">항목</th><th style="width:40mm">금액 (제안가)</th><th>내용</th></tr></thead>
+    <tbody>
+      <tr><th>무료 시범</th><td>8주, 0원</td><td>상인회 담당자와 함께 돌리며 사장님 응답률과 순증 매출을 먼저 확인합니다.</td></tr>
+      <tr><th>운영 용역</th><td>상권당 월 150만 원</td><td>자치구, 상인회 또는 달빛야장 운영 파트너의 홍보·마케팅 운영 용역으로 받습니다. 야간 전담 인력 한 명을 두는 비용보다 낮게 잡았습니다.</td></tr>
+      <tr><th>성과 연동</th><td>운영 용역비의 20% 가산</td><td>혜택비 1원당 순증 매출 추정이 목표를 넘은 달에만 받습니다. 혜택을 많이 쓸수록 더 받는 구조가 아닙니다.</td></tr>
+      <tr><th>기업 PoC</th><td>건당 3,000만 원 안팎 목표</td><td>카드사·플랫폼에 3개월 단위로 한 건씩 제안하고 비용은 협의합니다.</td></tr>
+    </tbody>
+  </table>
+  <p class="note">단순 계산으로 달빛야장 25곳 중 10곳과 계약하면 운영 용역만 연 1.8억 원입니다(150만 원 × 12개월 × 10곳). 시범에서는 혜택비 대비 매출 변화와 운영비를 포함한 총비용을 함께 보고합니다. 사장님 자비로 할인하면 손님을 돈 주고 사는 셈이고, 옆 가게 손님을 빼 오면 골목 전체 이득이 없습니다. 그래서 혜택 비용은 상인회 예산에서 쓰고 결산은 골목 전체 매출로 합니다.</p>
+
+  <h3>7-2. 대·중견기업 PoC 연계 가능성</h3>
+  <table>
+    <thead><tr><th style="width:30mm">협력 희망 기업 (업종)</th><th>협력 내용</th><th style="width:52mm">기대 효과</th></tr></thead>
+    <tbody>
+      <tr><th>BC카드 (카드)</th><td>상권 한 곳·3개월 비교 실증을 제안합니다. 상봉 등 10개 상권의 2만 원 이상 결제 시 7천 원 고정 할인<sup>[6]</sup>과 같은 혜택 예산을 그날 조건에 맞춰 집행해 결과를 비교합니다.</td><td>고정 할인 대비 예산 효율을 숫자로 확인. 한가한 요일과 2차 업종으로 혜택을 돌림</td></tr>
+      <tr><th>신한카드 (카드·데이터)</th><td>서울시 실시간 상권 데이터가 신한카드 결제 기준입니다. QR 기록과 사장님 입력으로 낸 순증 추정치를 실제 결제 데이터로 검증합니다.</td><td>순증 측정의 신뢰도 확보. 상권 단위 프로모션 효과 측정 상품화</td></tr>
+      <tr><th>카카오 (플랫폼)</th><td>단골거리가 상권 대표 톡채널 개설과 발송 지원금까지 제공하므로<sup>[7]</sup>, 채널에서 무엇을 언제 보낼지 정하는 운영 기능으로 결합합니다.</td><td>개설한 채널의 실제 활용률 향상</td></tr>
+      <tr><th>KT (통신)</th><td>소마AI가 가게 한 곳 단위이므로<sup>[8]</sup>, 여러 가게를 묶는 상권 캠페인 모듈로 붙입니다.</td><td>가게 단위 서비스를 상권 단위로 확장</td></tr>
+    </tbody>
+  </table>
+  <p class="note">네 곳 모두 공개 자료를 근거로 잡은 협력 희망 후보이며 아직 접촉하지 않았습니다. 카드사가 직접 하기 어려운 사장님 동의 수집과 현장 실행이 우리 몫입니다.</p>
+
+  <h3>7-3. 확산 계획</h3>
+  <ol>
+    <li><b>2027년 상반기</b>: 상봉 먹자골목에서 8주 시범 운영으로 사장님 응답률과 순증 매출을 확인합니다.</li>
+    <li><b>2027년 하반기</b>: 달빛야장 1기의 다른 상권과 야간 음식문화 활성화 지원 상권으로 넓히고, 카드사 PoC 한 건으로 순증을 결제 데이터로 검증합니다.</li>
+    <li><b>2028년</b>: 달빛야장 25곳 확대에 맞춰 자치구 용역 모델을 표준화하고, 서울 밖 전통시장·골목형상점가로 넓힙니다.</li>
+    <li>대회 뒤 사업화는 팀 대표가 운영하는 니즈랩(NeedsLab)이 이어 가며, 검증된 순증 리포트를 근거로 투자 유치를 추진합니다.</li>
+  </ol>
+</section>
+
+<!-- ===================== 7쪽 ===================== -->
+<section class="page">
+  <div class="hd"><span>2026 서울 야간경제 활성화 해커톤 · 예선 기획안</span><span>needslab · 골목 매니저 · 7 / 8</span></div>
+
+  <h2>8. 시범 운영 계획</h2>
+  <table class="kv">
+    <tbody>
+      <tr><th>운영 장소</th><td>중랑구 상봉 먹자골목(달빛야장 1기). 상인회장 인터뷰를 두 차례 했고, 시범 운영은 본선 결과물을 보여 드린 뒤 협의할 예정입니다. 행사 밤 기능은 성수카페거리·뚝섬역 일대에서 따로 점검합니다.</td></tr>
+      <tr><th>운영 기간</th><td>2027년 상반기 중 8주. 월·화요일 각각 켠 밤 4회와 끈 밤 4회를 무작위로 배정하고, 두 조건에서 같은 가게의 야간 매출 구간을 받습니다.</td></tr>
+      <tr><th>참여 대상·규모</th><td>참여 가게 20곳, 켠 밤 8일 동안 1차 인증 400팀, 2차 연결 완료 120팀</td></tr>
+      <tr><th>협력 기관</th><td>상봉 먹자골목 상인회, 중랑구, 달빛야장 운영 파트너, 순증 검증을 맡을 카드사</td></tr>
+    </tbody>
+  </table>
+  <table>
+    <thead><tr><th style="width:48mm">성과 지표</th><th>측정 방법</th><th style="width:40mm">목표치</th></tr></thead>
+    <tbody>
+      <tr><th style="white-space:normal">사장님 응답률</th><td>초대한 가게 중 당일 17시까지 카카오톡에 답한 비율</td><td>60% 이상</td></tr>
+      <tr><th style="white-space:normal">2차 연결 전환율</th><td>1차 QR을 찍은 팀 중 2차 가게 QR까지 인증한 비율</td><td>30% 이상</td></tr>
+      <tr><th style="white-space:normal">두 인증 사이의 시간</th><td>1차와 2차 QR 인증 시각의 차이. 이동 시간이 포함된 체류시간의 대리 지표입니다.</td><td>중앙값 기록 (기준선 확보)</td></tr>
+      <tr><th style="white-space:normal">혜택비 1원당 골목 순증 매출 추정</th><td>켠 밤과 끈 밤에 같은 가게들이 입력한 마감 매출 구간의 차이. 비참여 가게도 표본에 넣어 옆 가게 손님을 빼 온 효과는 제외하고, 생활인구가 공개되면 보정합니다.</td><td>3원 이상</td></tr>
+      <tr><th style="white-space:normal">약한 요일 매출 비중 (지연 지표)</th><td>다음 분기 추정매출(OA-15572)의 월·화요일 비중</td><td>각 10.7%에서 11.1%로 (수요일 수준)</td></tr>
+    </tbody>
+  </table>
+  <p class="note">8주 시범은 표본이 작아 방향을 확인하는 단계입니다. QR 사용 건수만으로는 원래 올 손님이 QR만 찍었을 가능성을 가릴 수 없으므로, 통계적 검증은 카드사 결제 데이터 PoC에서 합니다. 생활인구(OA-23016)로 그날의 유동인구 차이를 보정합니다.</p>
+
+
+  <h3>위험과 대응</h3>
+  <table>
+    <thead><tr><th style="width:52mm">위험</th><th>대응</th></tr></thead>
+    <tbody>
+      <tr><th style="white-space:normal">바쁜 사장님이 답하지 않는다</th><td>첫 연락은 상인회장 이름으로 하고, 영업 준비 시간인 15~17시에만 연락합니다. 첫 달은 상인회 담당자가 함께 돌립니다. 응답률을 시범 운영의 첫 지표로 두고, 60%에 못 미치면 연락 방식부터 고칩니다.</td></tr>
+      <tr><th style="white-space:normal">지원 예산을 손님 혜택에 쓸 수 없다</th><td>자치구와 집행 가능 여부를 먼저 확인합니다. 어렵다면 9번의 제도 개선을 제안하고, 그동안은 카드사 PoC 예산이나 가게가 스스로 정한 무료 제공 품목으로 시작합니다.</td></tr>
+      <tr><th style="white-space:normal">매출이 정말 늘었는지 가리기 어렵다</th><td>켠 밤과 끈 밤을 같은 요일, 같은 가게끼리 비교하고 참여하지 않은 가게도 표본에 넣습니다. 최종 검증은 카드사 결제 데이터로 합니다.</td></tr>
+      <tr><th style="white-space:normal">AI가 잘못 판단하거나 무리하게 연락한다</th><td>권한표로 AI 단독 결정 범위를 제한하고 모든 결정에 이유를 남깁니다. AI 전화는 사전 동의한 사장님께만 걸고 AI임을 먼저 밝힙니다.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>9. 정책·제도 개선 제안</h2>
+  <table>
+    <thead><tr><th style="width:30mm">개선 대상</th><th style="width:47mm">현황 및 문제점</th><th>개선 방안</th><th style="width:40mm">근거 데이터</th></tr></thead>
+    <tbody>
+      <tr><th style="white-space:normal">달빛야장 등 야간 상권 지원 예산의 집행 기준</th><td>지원 용도가 시설 개선, 콘텐츠, 홍보·마케팅 중심이라 손님 혜택과 운영 대행에 쓸 수 있는지가 분명하지 않습니다. 기존 혜택은 고정 규칙이고 효과가 따로 측정되지 않습니다.</td><td>홍보·마케팅 항목에 성과 연동 손님 혜택과 운영 대행 집행 근거를 명시합니다. 정산 양식에 골목 전체 순증 매출과 체류시간을 넣어 결과로 평가합니다.</td><td>추정매출의 요일 편차(월·화가 각각 토요일의 47.5%), 고정 할인 프로모션 사례<sup>[6]</sup>, 부산 사례<sup>[10]</sup></td></tr>
+      <tr><th style="white-space:normal">실시간 도시데이터 제공 장소</th><td>실시간 인구는 121곳, 실시간 상권은 82곳만 제공됩니다. 달빛야장 1기인 상봉 먹자골목은 포함되지 않아 그날 밤의 판단과 효과 확인이 어렵습니다.</td><td>달빛야장 지정 상권을 실시간 도시데이터 제공 장소에 추가합니다. 상인회가 모은 가게 단위 응답 데이터를 서울시 야간경제 성과 점검에 함께 쓰는 환류 경로를 만듭니다.</td><td>주요 121장소 목록 대조(상봉 없음), 실시간 상권 실호출 결과(82곳 응답)</td></tr>
+    </tbody>
+  </table>
+
+</section>
+
+<!-- ===================== 8쪽 ===================== -->
+<section class="page">
+  <div class="hd"><span>2026 서울 야간경제 활성화 해커톤 · 예선 기획안</span><span>needslab · 골목 매니저 · 8 / 8</span></div>
+
+  <h2>10. 확인 및 서약</h2>
+  <p>본 팀은 아래 사항을 확인함</p>
+  <p style="line-height:1.75">
+    ☑ 본 기획안은 팀 자체 작성물이며 타인의 지식재산권을 침해하지 않음<br>
+    ☑ 활용 데이터의 이용 조건(출처 표기, 상업적 이용 범위 등) 확인<br>
+    ☑ 팀원 전원 대회 페이지 개별 참가 신청 완료<br>
+    ☑ 팀원 전원 대회 규칙 확인 및 동의<br>
+    ☑ 기재 내용이 사실과 다를 경우 선발 취소 가능함을 확인
+  </p>
+  <table class="kv sign" style="width:120mm">
+    <tbody>
+      <tr><th>작성일</th><td>2026년 12월 7일</td></tr>
+      <tr><th>팀명</th><td>needslab</td></tr>
+      <tr><th>대표자</th><td>권용범 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span style="position:relative;display:inline-block">(서명)<img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAYAAADimHc4AAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAHdElNRQfqCgoHGRWtlDH3AAAAJXRFWHRkYXRlOmNyZWF0ZQAyMDI2LTEwLTEwVDA3OjI0OjU3KzAwOjAwPR/jfgAAACV0RVh0ZGF0ZTptb2RpZnkAMjAyNi0xMC0xMFQwNzoyNDo1NyswMDowMExCW8IAAAAodEVYdGRhdGU6dGltZXN0YW1wADIwMjYtMTAtMTBUMDc6MjU6MjErMDA6MDCdgC0AAABAX0lEQVR42s29d7wtV1n//15lZnY559ybDgECgQChhBIJIFIF5AtiwQJBpCtFBNsPAUEi+JWuFEUhQCgqgl1BAQMIWCihRJKQRnoIkHLvKbvMzCqf3x9rzrk3gdwbjfD7zX2t1zl3n71nz8xa6ymf53k+j5HE9+2IHVgH2YJsec1BNmAEJgIVsPFt4uc/J846E3/ZZXDBJaQLL8FechUGg0wmkTESBrDGAhaqQHTgDjkKc8e7wPF3ob/rXajudXfMHW9v4i2PxmMgWjAWzH7XpnIt3+/DfF8noGtJTU3C4gNYD8lEzLe/RT7nIvmP/zn9v34ZnXEedYrkGkLfYYHaejqTsQKnjBkuWwYylmShSplEmVBbm/JLyFgMrhrR3u2u1A9/MOYnfxzd4z7GTFcwBqJNtLSsMP3+z4Ck79sIEiGWn8pz9G//Ij39aYpHHqkelPDKOMkYZVA2KFnUO5StUYKdkQ3KDuXh/xHUYyVTSdYrY5VBsladRzOHZIzkjAJoc7XR7OTHSh/9W2lzVq7p/4Px39oBCZAAA4aMI5UlKE8WWLNkZitWkh8eyZx5VWPkmHQ1GgXCVZdj/ui9qv70L1leeT5U4ORwsUKuJSZwGCoahCX6iurYo+DYo8n3PIk0qrGra7hdu2A8BgktF3TzJdXGJm59Ay66lPS188lXXU7VLxAiCWIzwnYtlYEscBbINcvb3ZrRE3+E9PyXGn/EUfS+QkCTgQzymcAMWKPuAQvRzLEOLFNIkNz/UIL992asRQooC2URc2JLgaVElNCWmEmE1LMMuayqPZktRXTxlejZz5TsqnqQqrJ65UeKoFyjTCUddxflZz5Veu87pK99FS2XBIkNCXUt6ltijPQS3bCrsoRSZqm+XF8adlxckC88F73j3dIzf1064paSm0qMtIlRZ6xkvVqQjNOy3iX90vMUzjqLzbS9U/eisERB5LxgqUDsE1HlXnt1KHeoT/+jHfDf+0C/QOpZKBJTmQRJKEbUdgSJ5X4PRlGki89HP/E4dTWSRf2okdxUESRX9kn3oAeq/8M/kC65Am3NkAKdAovYkpXICkQFlAPKCWWRs8hRKAiFjGIqDz6Vv6VUJqW8N9LHJVKPLj4bve31yg+5n6Iz5Tq818y7HdEm66WnPkX6+lm0wzmVh0WmBTHOUBRaiqxAUMtS4Xs/AV3et+JyHG5WiU49rRakdhPlJYoBre9BL3+Z5L3UoJ5afV1rL2hZo+7Y45R+5/8qXnwx6jMKIsUlUYFOaZ9M3u8B9AoE5bLit0cWUhrG9u/9zigTWK6574qsb5MIvdCFF6Dferl0zB3Ug9pRWSQyThG0HDdKv/NbippxnUQroZSQtojLDZREyuXcQfl7PwGz7QcSEsqBqESImdRGch/oNSsr7mMfl+55NyVQz0SZFcmjANKd7ym99a3SbE+5gSBCLrtGUeQk2iD6bbE2iBfFSBx2VsoiRRGHBxCG11u15NShrlxnO1xzq1jEhBJzZZYS6oUWYq6AZtegP/9b6Q4nqGeiDVCqavWmKHjd9njpI3+rbdE7Uy6iLiRSFl1bFtD3XgQFodCS86zog3yD7dkG9IxfUgDNKqsWryXDg7/7cQp/9w9SXKeNgTx8poitljZcTRfngwwfxEkooiQMYq2IoP2GysgKJHUopWFHFhmdU0DdcnhvX8RUTMQ+7IjP7XMXkRrRX39AOu6ekqnUWyfZkTZduYf4rF+U+nVSKqJ2poRCOcci9t+PCdgWN215SG1ZZSGtM7/wC+ju91HCFBNx20zcvab8269Q32W2tldeTChl2m2TtBt+bst59dd/0CkUBRzKLtleiTtjmCxt64Tt7whp5/3LQWd022IrJqICeZiYnCNSS27Le5ZveJXi2prkUcKqN2NF66Tj76901mdp1aEgrlZHVhpE0/d6ArrywNv9fpdm6B1vk1Zvq7lDEa9kx2qppJ95vHT5+deT1UUeJ1olggKhXxS5PVhNaVu5DiJo+/u6QY5v75pemaBM2n8ScovU0ykxHwyCsK0XciArEWNPUByMh3LO7UlZDq9pGemU0BUXMv+pJ6g31TARRkuHFoceJr33vVKK+/RT7G7+BKSkokTDgs2Yi8yPQm0/rNK8z+zr1onq6V77ViVGkvfaqiqpQmk8lf7sXVLqiTGTFYrISiIpl1WXe5YSuSsrdvshR20rte2d0iK1w87rye1w0zs7IRTxF4u1oyBiFiFmFIq1FiXUz8hJBxzlHLlMdhjuUzP0/ndJh99BGVuUdIU2cYq//RotlYreyQHlnvmwyLYVtFIsuiLEg09AzionU79vq+ZQZLRUviAEolqWSuTfeHFRUha1FJET7vEgtRdfRD/ceDfY5WHQIa2E2nLuoExUQiEyl1AXUO7o+01iWAzyfT9LqOuYS6R+Xt6vFsU0rPgy0VkqVphmZLV0ErMg+pwGi+jGR9FlgXbbl9gYdl2a05/3ZdoT76nQ1FriFJtaMo30vOdJ3aCzWrFUJIfFPl9kv3MfdALiYHFsb3f1EWlOO9yItpXXPKDHPUUaoTlItpHGSM96ptrlFcPDFSG1OzK5rOhlEQfbKy4l1LbMw3KQy8VS6ZRoVcRAiGXXRRXLR1uZoFmZyM1rh4VSzE0tA3GwoIJ6krodJT4b3negkSViWNJqi05t2WWxLEzlMiF68i9JDskUh3LRIP3sY3VtEnu07Rv05LYn5rRzP326KSJI+2RaWXV9WWWhbG21Iqpn62m/pA40x0p+RUuQfv3FapXQIpNiS1RbVvdwE4odQT1dPy/yNWViTuU9KaJULBd1w0LIKv5BNyyGuFV0RC9azYv4Uiiet7pBqc6GFTeIrzgrIkR9cdZuqLxvMLZ3qfq0I9pSLqayujQ4oUv0f1+/40iGCs39VHri46VuveyiwUeSEmG5bzfcBCwokPHYbCAJVcLIok70I0MiMPnl54tT38PSTBhrgxQz7rVvhBc+w/CRL0hXXIkxFqJDjSWuX4tfrZlVjknrcVbEriUfeQg8+kHGrh2Bk2NhHI4CNI021+FfPqmwcV3ZYrWncQnyEvKY8Kj7mOo294ROpBULZFwCjGVpZuijn9TkQ5+Fc74GYQttrmNWxii1B4RlchSusgXsiolsgcogG8k2Y+cGg8Pe5x7E3cfQvfl1TPtMMLGgtC94Nu2b32B8XkFAZSLBeKoOaAIFaz8QFpQDc227+vsshW1rZ/maV0gVmg1QmzzS+96hxWVXoRPupw6n1qClQ5sj1IE0RckUnCd6FNzg3DCSmtup/ehfS6GlW5TV36lF7393wYs8ig7FUaOZQ1sWiVodt5A+/wl1KsbBVkhF1+zdQD/685KttV6jYGstQWnFKcCAkN74kEULh2bWKNFIdkWyE2XK5wNWWrWSaTQzlfSI/6OIUcYpm0Ecv/r1ksQsRWIuInux7Aha3oQdkDJLZxnnTLQJnyoyYN0cTnu/4jN/Ce9ESInKAm/8E3jmEw0nPULXXfhFViPUU0+eRyJQ1Z7cR2bWstKswnIDhwfXkPOcmWCtPoJ49oeNP/a+JJdZmszKhz4k/fRTyXELZHC2IeUWZ1ZJZoucDe7+9yZ89nMmULEiiGYv/qGPVfrP/8QJupPuTfO4J8LqLvAelh3UB8MrI9EYfPaQHJlAkGhcA64Cl0iXX01+55tw37wKax39g+6P+ezn8F3COENOK9gPvBl+5mSzMGMmGaIHQyz3fqAdsGP+9YHlACsEie7yM+nHRytblBmr9bX08leqlYinvkMJr2RQePrTpbPPpNVgy/disaNPNsgKLGNRdPmPf7+AcyA99mS1gxO27WXqgvNJl5+LLryK2SVXoq+fS/t3H5B27dbCIHmrnGNRwknorW9XtkhMtPHc56nooKILttTtmLcHGzPlogtzT9CCrGKN7VXxMzoltOcq8q2OKzu8OUKLFzxNCTTHSx5tHHKo9NUvkrefX25vFKq4/gux3/FKY+6QNgjzObrzfZQqFG2BFvY+9ylSXJT3n3KKZBoFj3TWucXOT6LXEiWxGC5c7eDuS2gz0GlGd+hxxa6+2/21raxjEiFvkSVabTHfvoEkYt5Av/wrSkw1X9mlTi3qi+2uRz1EESMddYS0GQl9i5SI/SBSpQHoGyCMbp9nXGz0gEK7gx+pi8UkTdtGQFHwi+H+1t/05oKecoj0ntO0eObPSw5lmgK93Ot4dXELhXkBMvXdFb+93nYwFW0dWSbhguU6RvhffaH4+tksEzgTGd3jAex+0x+Y3I1pnYdjbk3vPIqQfucVWsz3YMwSg4cA4wR7TUOuFsTFBlx9DdlejfndN6recyWy8O1bN8jNiabDWvBmhJlD01d4oI6ZpQ3MzRocfTjYSL2cUQN4MMGQgqetHSij1Yj3DbQWKks2gUyH6y2VHMJDVcLC9SAFwJJ8RZNhmkG+vNakAmZF15DDnHGOmJjZpYAaMHaDLjrGbz3VLO/7EFo6GFk48wrq571Em34Ei0At0H7/sjLihjsgi4UWBc+PGf3Lx5UHaDbjpNFh0nlnEPJgx/cir1/B5i3uojxC0SD9yBNUPN0Bk+ki6U/eosWdC8A1wyhiNJsU503VYYqf+ueCNA4A33zRFi/y4nPpX/9H0gt+Q/qtlyj9xiulBz60YPbOSWqLY5aFfuu3tMAUsfCnb9eWNln2QjntQBjbJnaQ2Ehhx9xt42ACx61iw6unj3tRXuwgrTtmeRKzK69EhxwrjdCGn2jxzStZpoTOOQsdcgsl0HJAB9q/+bAKjtZ+h/jJOd9AK+SM70Ueg29bwvOfgWqL7RK4itk7/4iVO90LI8g20tlMs+toVv/qbfCYp4G+QbrVbpwqOgONz3Dqu2R/+QVUCXoD09qR+oQMOGp47YtwD3moIUDnRGthOq7IX/1P7A+crJiuxbtIjgFjoc9QV5DdBNtmmlFHNA31M0424z95h7R+DYsnP5fpleuaHXZbmrSOiQnnLAFhs/BNzcQEnFIJ2htwbkyo1mC+pHIJW5e/+W2kdFRj0i7avWcxPe0f6PdehQHWnv9M8i0OwWLhLneHP3w19snPAtMVjOg3XkL92Idg3KTo3OtJHHODHRAWxeSMQi8+RalGm0NgOz/xCdoXuA6o3ReeXKpD4RoW37gItWIR5mX1xU363YcNTssRWjz9SdLLfkf69ZdJL3qpdOGXi4+Rxfr2StsqO2H5Yz+pAOotkjFqvZcmY3UU87Zd2T3g8z1alNW5+U8flprbKVRFuWcqyRZkdj5ppKZWMG4n+B+2A/zWKA6mZNldJVy6hBLg97U6vBZV+e4I0shq+RM/LrXdECfZ2gn+XPdTj5fccA1Tp+7Vr1JBFcqqj3lfkOh6E3DtoNTiReeR60aqVpUqJ40PkS4/j14RLdvyhUHMlcvDarfIqYB5eYABlEX/r6drWRV4Wi87RXnwdNULpUCeLwaIINHrGnYiYHGBfuTRmlu0rLz0rF/X/N//WVuf+7TC85+r4FFoaimKEBI5buPzQl8/j/DTj5F2Ha3MqOA1NVpQxnLVFmVtGs0sSh51k0ppyKLoatR5p8hInZ0UkeYYImWrynUjnXiS+j9/n4K6cr19ue5Og1i78io0mkr1mjZAshPp0ov2KV8VUDKVqPi+CWglUl6gJzxB2aLEqJiJb3mremU064opKRG7wXGK8xLI6AZMJlzLuoS6jE7/J0UqaYqufsurJC1I6gZ0tN/B8AvEHGgH03FLHXrIQxVsLZ30QClv7sSB9bq3lDSUxqrsvrCDFUUt6DQnqi+Y09Y6ez77mWKV1I02XvkaLa++AF27B60vWe75NvrmFaRrvomu20vaCKSrrmW+sY5mS9q9F7P1qEcpY8uqv+5SwuzqEp9I+6DyftAlSQWy2ZTQa16jObXkUNsg/fzTpDbsg3qGSbieFdS0kL7xTeLff5CQR9i6pbr7HeDZv2Q8YjGtCdkwosNVPclEgpsg44h1IhoP5jBWgFktoMIQmc8rjtBu0BgFT4+nx5HokQPXg5en6S0tsKKaTR8xsnDHo0hmVECKNIcwxwCdt5BhRIdXwqUMNNRxAqposWhlxO5jjzfeQOp71hYwOuIoukN3o9UR+ZAj4cijMYcdgQ7dTVjL2KMmNGtTUIPffQQu1xhrwcP66jF4fwTkRLCiydCop2JJoscGx8KLVTL9b/66Gd3pVmDB9xPCX7yHrb3rqO32qQCBhw5lMDR0o4w95ZWyHXiTWAZoXvY6+hpGydK4Oa5ztGPPKHuchekV59L+2ss02liAs/RxQd1WrOxuWZ5/FTUTGgRvfTnho59Q7q6lYUT0C2LV0Dz9qfDjTzAyFaZ2TAWYzJppkHqirfHbGIofgy0phZOQUYbOeUbKoAoXofOZJkWcgc5CE3LJOvQCE4hEXOyRb0gASixtZlyynMBaEhbnDAmDnEGCaGB3nEO1wsw3rARY2g2s3UWTI9aKVMFYmWjm1GkNnfIals94AoYFdTKsvuQF4tT3G9SxZSyrVPglUNsKBXDfuBT/vn9gUdVUoaf6gZOwj3+kGfUi1YYcp8QxjALMKxgRcad+UKO//xC9AiYPqZ/JEI2wMjgvYnLw9R53wd8QLHQOXADXQPrnM4lfuSPNCSeWDx8ohwlKbqhK1qEz0GDJyrQeJkRC7mGRaMKYRbuX5qI9XFc5DukTi70zVq/eLNAEAasF4Jg0nrxcMPFTWM6LHV9PcNd+E5MDUsIHWF67znh3zcp8D7HKjA/bBRlidPjaYCVMcmTvwUL6sR825rh7aHTeVyF72r/9GPVLL8IedywjIhjwjgYn6Cvwb3m3lNYZqcZ6mD3vGYzNKs4Lg0qOpSBVMMmwsJ7pYx4OF1yEVYfPFYtJy8Qcgu8W6NJvEj//KRyJcLd7UR1/Z8aNMB3wr2fC4gLmupbpWz8onXo3Y5gcBKnJVNaVfE4jnAUTIlQVEOHbl+Af+Tw1532GTdNxiIXcWlZNJlEzfdtrSX/xFqWNjtpMGGtJS8I7j08NiTmphpQgpxG9AacWY0oe7/iOx6jvRIXFYuB+D2d2+p+YyeT2kMFkQ++hVlNymVYPp/r159H/wrPxypjNPdjTThO/93tGBlLsKcpjkVGak46+o3JxapVufyf1i2uKSdonlEsQO6gnLAru3S8H/FxtyVxLogsLtBmLSXne2ahyxRw7/a/UpUjoIjOJ+Te/Tq6mJZfz5KepZFpsR44SesTDlbEKP/9EbTuJWUKveZ0SKNROKYkQlyUYc+030fG3V2gaJQpiK1+cSFkrWatkihm5nZmnGkU75J8Okb0di8c5LQblnaparW0kY7RnQGRThRbWFyOh2xxyhopRkLdjIJ1Q2GJ5h9spguIE6cijpTbuZH54MvRjw+j0T0vXXEiKUDnon/pk6vHhJSHUWyDieg8uk8YOsaSyYzCZhGUtDREFX1FPXdkpZowBKtMwX06ZWgcefA/c4rbkow/BXPEtUoo4TcHkA+4AI4gpkIAGR7SQqPGAPvJppfMvxWqKnv0Mpg95EL1xpCmMWsOGWbA776KmgrFh0c2pQsQ5h7UVMobOV5hFjyNgJobxsgfnCH2gHo9obc1avwXpcOz730nz4b9jeca/01xwFrrrfWmtZ5QXBLtGlaCtYZRWGD3p54ivfBVmCXFxFf7zXxI/eJLBg48ZOhcZvf1PyYLK1qAePfnnDBF6JaJzjMiYCpbGMuksNJ7NGsb0WIrdHyrDNCwh1WyNGlZWagiJSMI1NR1LmlDRN1BnYW2iJ1K3s6IwDwIWI0gkjDGDsgRhIWY4+2t4m+kbi3ndi4ybHENtTQFynGE3HR1Tqi6ByUycZ8gyhphwzuHUgq8HUKAFKpKtcCprI7mWEUL9mP7ua+jj/yhCxv7bORrd6QEGC3jtlB30BEZdRXr8Txn/ytcpK+Is5He+h/mDT2Qsj3UVTPdeA//yMWx2xNzT/uAPYm51DBhQ1TPOELG0BiYB5s2EQMWqoPrUmdIjnytz6rtlqch2TBqNcBjMLJUNVMOoX2LyCCpfiiRMRQ4Jm4HVip50sMcPgtp5nHOQIZPKpFmLUctGbejXKrR2KzAGGYgyzGUhTmm6jGkMoXYsnGHhRLLQ147WZaKvS+FIslgzIVqHC2Aj9C7iGEEeM/fQ3O6euD5TJ6BbFoghZ+bswgsiPU2xk4nH3RU98AfpvCNlsP/0d9DtxQPWCMwXz1Pc2gO5wo3APeWJ1JUHgV/sJVioA4xZEm3LlEiVwORM/tzH0SfeT/7l52A3WqxzuJwYxR5NJzgqYg/RWpw1KGYiGRLMmwqDAeNZzQdP7pYFYx05ZkiJGoMJ5W8LH1lbWlaype48rQNjMs4Zpgaw0DVijmiCmHQw7otRUQGjPuFjS2dgywEpApFQgakydV4wCgmZLUY2EKbglTBAqhOmjoQ6lBT1GPHeYGhQhqYaYx7/GHyyOGvJe7/F9JNfFYAngvvEB8h4gmlp+gnuUT9pUETe4+zhQEesGjwW72wxBw3IZmzYfjIZpQQkMD3OTOlsJPrM2JaLsnR0dUPTWRShNgGDyL6nF4yyRbYvxqZZ0BnPyHXkNmIbj1Gkj9A3Y5zmuGhRBcowCRUwJbktcpMYBUuqLL1JVFiw0Hzm02re8B5YfgtYYFgheENMS8aKkEc00dOvOOi38NWRhOf8IuaxDzKdXaNBmOTxzpBjTQvUNLiUQJ5KrkQKK48kagM40LJj9rO/YKYveIkksKYhf/Jv0aMfjsdD+uQXgUEB3u422MMPBVuKMYyxuIJcH3yF+gBhyrKC6GB1Y0EVR4g5ztSQGnCwaDITZ7ELj6HCbBlGEeZNZtobsBXMG6yfQhhhG49IGCNq73DdorgMOZCoMBbwBtHh7JSAo6oyLhvGOUPeJL3gFMW3/2GZMBliFBPnMCnhG0cMiZzBTgzjhQhAbGD0kU/AM58gvfO1ZsvuYrV19CND7Q1jCzklyJZeJbaw8yzMvhI0M2pYdQ7d/vbo4ovpTcR99kw84Nn4NumMc6mNwDjaB57IaNLQYfE7S73I3xuEb77jcAliBV6OygCjjHWBlEC1MA6avlgH5J6qcixMZFJ7sD3Qg12h9TBaHTEPe6lJLA2MMXQ50XgDlcAZYj0smlBERmwi1ayjAZYkxskWnONFr5V75x/CCMQU88gfoT1yN9q7ga8sChljp0XYx37wENdpP/4f0K/Tvevt1HGu0XveaxjV9DZTp4gyJCI2Fwcdmes9j4ywZnit9uiHHkS+9GJMTuiML8K1m3h98Qw5IhjhTE162IPAQMLSGMgyWHS9Gb2xI1YrEDao3IjeNJATbe5pKgh9i2MTZ9eoegu1BRMYSWQj+sozlUgeesDHvewyQJWLoRIzznuYL4kBbLAYchFdDjCZGBNVMyYkGFMRfCaf/s9q3vgOOkFzn8diPvz7ht3HshYq2nHAdJs0zS6InoXPTKIlJvB1x+q1V9I/7rlqvnQ6+b1/RnzoI+Sf+lQjNFR6gjEOcv6OZ2OGVwrgZjDGYB7+w7g/fy8OCH0P55wvq69+hVQVcaME9Q8+0ORMidSIAkRRXP+DHVUI2MpDMnQBWNnFaHoUJqyRbnEb41SBg3kNqYtw6+PJTLG7bssoghYBJ1hbZvxRd8KyQrd6C3wvnPc4LNgx3uyG6a1xfY81kGwJ99UJqCA4III3GfMH76DVHswtj2bjg39kusPvRO8rsDAKFb45jChPclDnotGtAWgIh90B/vo0w+47kgHzhjeXWBdF7ERT9GIm4YhF9Oj6wtoaW6QIwH3va3IuwqSuIJ19Ft5ecgkhBCoDvfU0t7sT1lpqDWphyFPKB3/+5LgHx5FgKlYT6Mij0Le+bIRn7I9ky8DqIrM2smBH8OH3mviF8xQecj9T+4xzKyQD62PLYW//A9Of/BNqHvIgk+pi7chaeOQPGdLzlfwucJ5GFD8gGyyWECPTDNRgcqQ+4yzaMdT3fSD1bW5LF3pqb2kb0cSIi54Nn1kBfDbgMxlYssU07WJ5i1vBjzwI3ncpnPOVstBkBzzfUFmRDNid4kWzMwnG3EAk3e62ODMmaok1EM4/E8+5X6caRHx1u1uSmgaIuFxm1uAGbXzwCbDNiIQrplgDCzLN9GjycP5xBibQAiNBu+vWjB5yjEk1uNjSe4/dmrEyWSGuHE796J80rXeMBLiIkac76USak44z0oRgKoiUkkfvyWSqeoJ6WI5gkh3hsEMYXfStwVaPNN7SGxjJEGVZVoa1guyAqVgoM8kWayqIwvgF+ctfwpvI4shDGfcjTJ1RnRnZDCaSrQf5nWdkjNmJfu0/CXY8Jt7hluSLL4boqc46G9ud+3XqZowE9vjbsQQCKuLHDx++YeDgRo5FcKUanlBALiy+z9SxxzDH0wMLRhREdJSEanAzaL3BAX5qqN2sxKZdsbNlirLDQKCCvAsYUweKzmgMCwvOGUKXWIyg1D4aqnucwF4BH/8M5pwLSEYs8RA83jR4PCZWxXqwAWOWBAs2TdDIwB/+mew5/4UQk8c+ElMZsI7e9uTckxI4W5VrTPucSYPBGovZ/58g3/mYkiGRHe7rl+Gbb+1hYXrGgI6/Jyuhh8qTTMLJFaxHDV4lqF7niJHAikCHrRrmjNjlFpiXvFru0Q+G3SNczFSuQX2PaTw2RvbfRs3OhZZjtN9Ebr9m93ufo8j2kSlAv7nPvQ27dtGSmbJJFdZISXgPNoMzIzAw/91XmkP+8S+Vwgbp0T+t+mW/wuRnHmc6P6FJgXHds8yJsab0LBlXhxI2N+m/cQH1O07T6NR3lR17yGFwyhsMNkLyVKEf0POa63zisJhxlfvOm9j/UMQfe2+y/zcUOuK3LgPZRq0bqspfdoo0pFTnPGQTq2SrbWfOpTaWzLVuQEJP/7ACUwVfYq6aGu2p0XxAFAMo1SVdJJmbN2R9yUhukO79YC21UcpIQ4t+7RQtJ1ZaPVQaMtG6Id6sV/+GxFElNFkhGVeuB6/eNyX0aRppCOa302oHMW1B4dA7avnZf9B27VknEfo5ckNqzRveoFJIcpCKmBzIL36JordKGEVvZXOO+G1Ha/cqydgB+d83hcYWm3YJWO8wEboaNjzwiAcZ/7RnYOIa46qiX8Coh0muUSrnsbmitr54zDdjtHlMnyAHCBOPww+cH5awe4xbGOZH3xpMBx6WUD774heZ/q2vwh91R5bJs1TC1AXYUwyYHIi2YxGBscXMA7YCtELzsMdh/u2Dprnfj5s6ZmyGnMH7irT7llSsESYrpHwTXFU5zCFrpEEkuQw+k/CyZCtYmRAAjwpglgG3feLMJFnkCgbZYDBdAD+lffdrTfdrT6XJAZIY+xrkyKEneJG9RTFR30w6klGowUeoLOkOt8VpgonQVxn/9J8w9srLVT3ihyA6ooGpA3oIzWFUv/Q0wy/+HM1nPy973tcgJVRNMWYMuSN0e5jYo6FfQJ3g8F30J97FxOOOY6QRBgg+UxGocwUG3GmvJ5/5DapfeIaJvjr4DWQDu1dLOgoUDCUMAYtkkd5zmpZDtF6p5E6WTDHtE0n9kNEw73fqfHfE0XZOURQx5p26r6Bc0t23S43+h6NVT4wRLfdlFigORdpBxLS3ZFzEVGgEun05mLO8XfoaSLGlUzeUT8USe9aiiLLcIi1o1TKLeacCM6grlUPdvFAihJZF3kI5sJDYijehUj4LvfdUdZVXHvKL/LbCMKmougIc7hM/CeEAI0NnAo2v6IE0gibBsoJpDMhn2MZlciZaYUruG4Tiq0d3U7yJGz+aPpIrSxyJiKXBYrB0Qwq4YzcVRWFPA+TcgzGkBBNXgkjGjbHJF6fNQjAZRajMmM4Xa8sBTaporKE1UFnwoYYA7WSCJUPqGLsVpJL/iu/gu6Wff4cYYgeeEOCLQ1+qTMxyUYTEsEOMgx0ASNDIgYE6wqIq0MmITO/Bh0CsmgEBtMNEAl3Zenlk8Dfv+YMfF78wx8K51Gf62lIDTYr0ztLRM7EjINBVAYelcsIkw8J5GgaWFACpoJe+KlE2UdZk9iQPLmVGMUPti7NXWzwR33o0alhEGPtAh2G0nx9wwGPeQoo70Jq3uMHuhbhYQtLgOme2k6fNNhjnMlsm09jMZJHRxOCyKyvfV1jSQH8FlaGYq85BY9gis3ZTLvAAh+ktqQYZz6gH6oiJHcZV4Cz1V86lVgd9RWgC45RBY3rXYuOICQEUCWMINlMtOlVqDNWIuQmM7YIqjciq6VPENpaKiLpIuzpi0i3xC6vFPU80E1TiDCnTuIYWfz1T+sZWf54tyblEzZwD+qbkQ0aMwimnaD5krGWpFKTlQA5CKgXVIXRk7StqTl/4K+mRj5Yu+BJLJZSWKLYljz6KrBa98lVaPOoR0g//hPIjHq304IdLj3iM4steKl3zjVLUFoX6OZtDuaw+9kHpcT+tcOFnBqqaIadfifjKF0q/+StS16GliNqLXvu7JfA9ZHJ3rlbniqyVQXJGCXvAEdw+xpQ4BOkTRvJ1Ie+oV4aiDKSnPE+ahSF7el5yVA+iA/qcaF/26zsUPcKLZT3UbJlKev6v7Estl0ipVJdreJAhxZ3ov+YB9WL2sEdIdk3zn36GtllMcpdQr1LL+42ziewujCm+ZB3MRmh9ZUh+PeZuild9uVSeKKF5yfXU/X5YHWPpqc/WXPtVtJ/9daLZrRm1Zp/5NymLELZoX/Takv3gthmz2JmQbsiSyAcZiVrtdkLwYOPP7LZPgzoaqZ5qOZCQ6P6PVFrsKUZJ0k1Tws//RclUiqDZtJavDjmcdPW1RbFcdCkmWKhABGyqCFZUQI8vOmBbLTSwcDD51rdJzZxJ3oDBW1ZtycBEwC1vh3v5C+k+/VGa0QiWmWk1gsuuQF//KnzjHNwTXiR95p+McoUZw5bpWGsWGJbQzmlgiBhnlnWPMetMKjDzPbDomE9X2PWKXzF6zEPFbI5JPWbqcZVBIeOip/Y1xANXSSpbmsaDN4StBc1kjSYL9TM6k8Csw2XrpJe8gtHmN8lnnM7id16lld97jWEAAA8mgrjosuFOIN36MNCDH6Zu4EGIx95ROcdhB/QoDjw4oXAvKIoU8k65T5s69EP3K17jE35KiqJXj9olm0Om8GK9H4q0h92Uw0BuNEPP+tXyWQ5TOueiHR6IkOe0Dz6xcMY98QklDT0NJuF5X6Pfzlj++D9KufAYKatQEyiUSsu0QO2cFNtiAsfENrvKjY6+JfcbLNMGs7BVVm0/5PDkQTR3C/pvXI5WJiWdnZH0rWvobsoOSKI99hjJjdWC0o8+SJa73A0rg0HoqitLOoYKtto58KkAcxaILmOtGRgLLU2uIZVsDIKKU0HB2ldVzNfxaoUNsNd5WixdtoyyJTJl8+k/SlVPEZvYzW+WIHUPXiOaboqpJsQ+I5OBCAmyc1SmYgsK/SRQZ9hSC87hZKmjhzSGakJ2Ddk4sBYNLuaNDdQQqhWsXWHqVmAZCd7RW0tUyTFVNaa/5W3gJS9ErLC0LXz2S6psPKgRoX4Tc9W3IIViQB97Z2y403HF8rEG2y0xF186vN2XEENKYG1JfqLk1MQw8Cr4UobVjQDr0ShiCCyrBqjIHSwsoI5DUmAENNmCSVj1+Dve3rR9LuWgbJYMZwszm+lGDXv7HjueEgaxpwq6ZUeSZWprYESOZWuv2uK5B2OJJdg6RPZKsIZ+UbhJDzDaGupsqZOl75cw9lQSNRAxBN+RtFWsn5OfYha2ZZwts/5KbgpebC65hCqUBOHKOjjurvh877tS40gknAHzqS9Ixx1vwJWcZCfkynSkAUrwlStJUrng6qEFvnQ+/Z+fpmZlF1WbUTLkyYTJogObCXWi6j1tNWHUz8k+M9ncJNUWekNlVnfizytYlHuaqhqCrZaQIjgxHo2IZFwSpEjyg9WsjMmQXUd/xQVMv3qh7LVzzOqUNLL4ebe9YW70aFJNjC127OmmI+r739+wdhjzZGhcjWGO6wAinXOMUyTjWBmvsIFl18Fm4DOfk9E+aCedeCK+ufudDVWtFJc4A3zuLNIvFki3NpHsSsyjHmKb5IGf0WScLOvM2T2B5SUXMH7yb5Sa2rpjV7aYWLZt9sWRyTYzYsLctYxCBlMRFBhVDWluidZQZTD0mNyRwxL185KxZ2pyjpChI+AN4CPJlOsb54ZYbdH89pvVvOGP6Npv09RQ9ZZIJvkKFw+c/GV8pnNQd7DKiNmdTtDK3/yxMXe/Cz5MSdWUfjzAY2oJNTgZ3KZh140wEex/5M99hSBoXAU54u52F2N1xDHorndHHtp6BP/0l0PCUQfGYpPH9kLGE9l20CAM1MO7+yn9AsauJWuOMZFDg8PG7cC0xcZSDRgytCtiEjNLoPcTKiDGgPE1jTLRtQRGkDK2mpKqvSSzBBux0RPGg6PuDGTPKMIoQ7KW7ndPFX/w2+T221RA7qF3dZmsOOQXHmB00TMJpTIf09JccAb8nydocsmsgICDvnEmUmtMExw+xBK08GUh0M7oAFIuFTvAgiXKYD/yN4R6hZQC/OADYO1IfET4hz2A0Tln0Lct9Hvh0gtJx96NAIzJ5NrgcsJbT05LghvTCDp6fGWo6pr08Adj3v8BoyEcF1VwB2PMToiu8SvkrQ5sz7RuMOedBw98iJJtsc01gKUyI/oEUNGGnpE7Crpx4Zj2mWrWUvlCp5uNYe57Jhj817/M9A0vJyzAULN8+YtZfe6zTFNVdC6BW6EKB1aUzcCHrAv/S7NffTkrZ/w7fPtS5i94kvKHPm4OnDwP6nrSqKERBAuVqej7wKRq4OsX0a9vMO0hNOB+6KRCBtIrkj5x+kCiWpwRvf0N6gYKr9D1O+RKads87XMhbFKgPekHJDNW+zNPUkm53m/k6491zUoB3yKwLhHXr2TJ4G1+8jPqw3aRntDD7leK5h7/EwpSqcNVQP/1JRKoo5I++jH1imgeSc/9RSVXapXjH79FSqLrZ8WhDEKpLYRUBxh9FjMtyFGkzZ7rHnBfLUDRTRXOOmtfrbEC+eLLyMaV5/ZXH5SySCntkJssVAoRlQtanN78B8WLtmgLpM98QlnCegz2xPuZ9tBDQLBFj97/V/hcKmF8VZX6YQydAWJG1VCu0UWasSdqSWNCsdUFBZUyZEE2ZmeMmRZBOfKMBW7ZMvI11oxYrBxiKk8B7yz0XUkRqae7SRKjnIl4qNeIgK1H4HoqGRg57GfPJidwhx2Le/bzTLRQ+zEEsH5Zlp0JBxxVgGk/JriMXalY+bVX0tRgmyX+zLMPGnEpKxpEHkBNCxGCi/D+DxSstIZm7VDSiScZo4w1GVhdJf7oIwEYYcj//gXsRecXoWYgugRpmxtZtIixgHoEy0hrYeNLnyQIsrHIGpI1yFoShjyMOoPrOki5KPz3f0SL3NNryWRxjRaUB9GZSM0uhKe/Yg9JM/AtPRG6vdTNCOUIbSHSSDaTpglvLUwmxJzpgVlo6SvYJJIqMLE64FBd1ofNCXqo64K+bi5ysUoOcngyaig1a0DvLMTI/LLzsF84o2jQFqrH/ThhukrOAU8qRW+rT38q+tO/o/GGFHvyu96n9rWvMDW+RI9chQkJVZ5xMEBClWP2sB9k9atnwzeuRfe6j4z34P2wAoaVsJOakdG0w7QZty4WV1yI91Dvvi3tScebiRzXjnoOTwZOuBv5s59G/3o6k+MeKqaZiVuBsEXbteAs1eohZNvgNmZ09/wB+M8vEL9xDs2H/kbmcU8w1jtMiNRmFVxXUg4PdKTM0i0Ys1J0zjvfAD2sVKtw4ok3Acst6e4+WWoiyXnSODF9x18oqyCgHTD+hSeRgWDEEMlKaLnJ/LbHlsC199Ixd5Dm1+5wxe3wyHXbRHsl8N0vr6I94aFapwBMO9Ty5jt/D1Rqm4HIyVr1dSW5wxU//o/aJr1TymwqkfdcjI65Swl6W6uOIjsXHvVVKbDWR05XSIXlZXn5ZcS1tUJRPz1CeuMbpS+fhT7/FbrPfo7uy+cSv/iFAw6deRZbZ5xB+4VPqH38T6u3w7X+5I9qh5z2ADogDvCNYinbClFo/Sp0y2MVvVW0TvHOJ0jtJkGBnCNebrBmRquMnvgj2NefxmYKrF15EemvPyn/5J81VEOmXIIt2yMsa6Zj5hpG7pY0X/igad7+HvH5r5assFR4lI0xJbVRQjnjY8Y0kOSh2k1159uQfu5Rxh1zAnMLvhFNFqudhZVj4b9ON3r3n4n//BqxCax0NVx2PulLX0Q50uduCK5sYW99DO533gS/+Qxmy2toXvz/4PukKEvtM108aG4xCVixINUYEj1QH3M8vOldQyFCdZDPZ6wrOQGty+Ag/cO/qbn6ElIyWDL+Jx8GfhXHApMmN+CKuPhS5mYseautBum2Jyi2c5QWBYxLBZefq5RuRrWo3yZNSgclxTv4KFbDpoT6HsWBLlOFNj4po/O+iqzXurXSR05XUjdA2SUFJb3nbdrafasSFzBIZjzA05WC8wrOK1qvsnr3pywr9MR9w0BP5pUf+Ejp3C+zoTwAk4Vdt5PQBRciM1brRur/9u+lmAtlgQLSFkuJLQV07FHKjJWqWqlZka64cCAcXJJyd4Mg5jG3YfL8X6B/yx9iE3DFpbiPflg85vFmbBLYFmzDJHsWBprUMFDvlFV+U9LnDnCYric1YjVX4AMLUzGJgGsYBTPUKkfIkXFVleLBJEyMpKbGJYue+mzT/NQTcGeerXzNtwku4/ueTQu7r9sqOSU5FRwlJnIqDI4iYbbWMbHCHXdnugfcy4Tjbsu4nrLWttB4fK6QWVBHC6MItCwRu9WBMWxVsEoHTMqf3/enml21zoSOHB3+OU+Bw44eYCpHMv76O2ChTDj/XFQ1yr4qtJS3v2vhiQiFy6GPYYe2OEexqcRsIDq9KZRgBxrdQLixIRXyU4XCB9RqH6X9uWcTBuINffQj2uYlKoGiGTMtSi+DOLCkb9NRZhFVaDKvR9a634gamHwHf2SbtjKkSD/0TFgqlADVZRexwJWEsQ+ephBFTO2QMRIJoUN3uZeurUoZbHYr0tfOLOcc9EiUrr8Dagztccfjf+anaP/iL5i4Bi79Oub1r1F84W+aJjV0DjDQxED0htVZBysdW/9xlla7g0OyBzqsM0zbJfIVprFwz9ubyeQ2pKbC5UA2DeBw1mCySNv2dgbR0+XpECya42PCR0s2DFQHXckBYn/OnryfhQbBgKnBEZAWFL6uCmtreqCzLRMSGDHbuIpVxlBlZqOGFQuYCoIlTcD+7msUzz2TQxtLChmedjLpLicwVC0BGjCl/XZA6gdL55JzSePx0OHCStOpdMn5XDcwhquP7FFfVt3ey9GJD5bcroPSQh5s9KBgkWwtmRXpmOO1vOg/6dv9mMn/62xi0ZNqP/5htWHQH3GreLP7sai3g1ed5vv1PtivIcR3srC3qO9Q1+/sGs1Lb4AthR3y2pl64ot+S7ITLViRPv0pBSXCwPzSXXA5OmR1aM1SSyur0gXnFzaaVArelQrZ7HdEbGLaW7buK146cG0W5vDu8U+S+o19ley5JSgyf/xzJOuLCXpzcz/dqHBwUqkFbY6R7vdwLZfzfVX0Xz2H7ar29uMfVqGpSeg/Pind/2HS37xLrTILbfcmEMpb5GuvJQ4jXXcdcc91pL17yOvraGODtLGBrr4Kra+z3JqxnPe0Gy1xfVa6gez5Nv3ea9B116BTXicxkhzafNijJW0VIySUmHn3MydLIwonEUi/8wbt8AqpHczVDqX++iKos9B0NbYGXv4Sw5//g+aXn8ekteS//Av4sUeIJz7FdM7SpIj3AX/hhUgR1qbok5+4WYknLZmRr+njdUpv+wD1+94NX/oSI+9KzRdCzlNRI/XU2WEyLMImm+/7S4783L9if3+L6qeeXpq8mRYuuwQe/Cjly/fizHznu6R9pW/bPm7bjPBdS03JhxUFwc1A5R1VSiwF4xEl/pvGTF79axBX2PKwaubUf/oh5b/+wCDmHNM73ZX+lN8wPoVSkQ84ldRG2f6GhE2baFlEUchCH/1bJVBrxpJH/WRVuujCne0c0xKd9Ai1FqUjDtHNTT3c4RnVgvi61w2UYpWWi83BYQy0XzsXDQQ1+ug/S51KfPnkp2hBI933ntqms1cQ3aVXksd1OdcNd913pKYM3BK+iMPoBofPekW8OucVqsLGOz/hXtKnPrHzXUFCZ19It7o6dIhyZfV//BOSFjvEgTMtd1qszLS4YS7dKtgNbLVKi8U/9EeNfc6zlN9xKmTw3Rb82M9oesZXjCYRR03UNTQyYFaJdsjnBUwfsFVFNKLvI5Pq4MmrodpXJ+CyRQZ6ExjlVfCBJEfTZWhU6kCMyDU0jEn1nLHtYKslbCs6D/UxtyJ88lNUV15OukllJsUh20meg50afm8yM1WsrR0Bj7yvSabB5Q5cSRXUk35Oeb4FWHoS01/9ZfTwHzYmgnEJZxxTRjvZE1PGN9AB/XZbpkWxjYPQ4hp0wgO1oKyYrkLxWc+Rwoy+FbOHnlgaONz+1kqhZJEpa6CgH0y8nAiKBKWDDJW2I13H/A/eooUfGiYsxF51zNWjyy9ha5tQ71Ona5vZffHEp2mzQrr3fdRJtGmB4mJo4DA0UEj9zRtBaDGnHQhcu2XP1rbD9aRnSZ7SOcQi3edBWqTrCMsZ7Q07P+03bkDcCjF6TJ/BLph5oD6c/KE/Nu6wI7E2U0VIp74NXvTbSg1MNyckWtanDcG7QroUoJbFZEMeGneWbAd7wOFYkHypOm+qmhwzOQMxsDt5JoCu2WDF1rh6BG0PPpdq/GwYB8jeFUs01SRnCbYv9cveFTPxZgyphXGNITJOhrqqWMngXva7in9+KjFC7QLd+Aj407cZZw/FjRrqZMg3UuZ4vQnofFuSVespcZlZUWTTQX/rO1C/6Y0EW5UWgM7Am99I9ca3COvIFtZCQ9Mt6X2mrUuIr7ais4HW9iWWZ+KBBxNcrlj6hFvfYtqM2bRAnUkkCA6za0LKPVWsyKZCfYdjwaLewPuaZbuFD6GkqCwboKZzljomstHNGsaN6PD4ZEgOSD3dH79So1e/spBwjQppk057E9z5rtQ9mOAxFG6L73ZcTwc0CmzYEbs6oFmFHBi5WAoSnniyMZdcLl7+EhyeSCC+/EV0tziKcW4wV38LPnaG6uNvaeYrNWkpXLKMXCT4wsTrD1KgYWKmNQvMfAkf+zixW7J7tIoaiLJYazHtggQ405Z6XlsS0ie7b8M89Uwv+BrpFS+VOfGe2COPwW/O8bYpWGp9UEKcAx9xlTy+muSmVOsG/uOfad7wRmIGrwYfa/TqlzF6/M8aUihU0BWMWGJ1I51ab5i7GOOMXvuxffdtIWbdLoh44YvVD/mWiVLYEWnKT1eg4uWQICt84eisihWSjTvgiDjllZECTYGfLVr++KOkebvTGjFceCb9WoEiwic/ph3w7pKraI+43dCVtVxfqIemQni19cH7BxxsRErIcwGS3a0tvJbWaGvaqDVjxV9+oaSwU8xSYIuiJ/KNtDq8/guhkK7GvFU4lbc7ASkVDy6XJjp66pOVRpUyY2XjtLDlptshc3j7IWhgW5ezkrl+O9rvNuL2OcarJS5xzx+Srjmr9G4ZvExd902Wa4dL9nbS+eeXXmDzYtaFs85A93uIxCGSHZXYq0cBU1ri3oQE3QONztWl0UMzZE+bcaFjM0hP/FH1/SYaeEwXqWR7SzM0U2kM9F0m4HoNHPpcLKTOQpVLyf7SwDiIrjI0eQ8hH1rQz6c8RvkDH8FowtIuGAvyQ07GnfxwulvvJs8CYz9mbiJWmXFvSAexRI2tsd0SsYo5qqZ72ANMMlMmGXq7oKYiUeHO+Q9Ia6S7nIDTnLae4lhQpQmYTebfvhb/rc1S4pquERxlSJCrAyfnHuzIcyv/ey+n/cRHcNFQmRIB4+eegX3HHxtTN2STyHL4oYjF50StJcGuFAKTA4qggyaXFlNsXUL9OnrxrxYSPIdmOMmja+95kvTlL6GYSCnQqy8tBcMAGcSCJsYwJNUGoa4vsYXvhs8M3x1j/O9d63cZJZLXE2NfTNPckWJLUNhxkJYa4IK03GFXT3GJzr+S7h4n7vQRW1SopVF4wW9KGtje/wfX9N9684Z62n5ZMI0sZtqL3vyHErsH768plMJrR0qnvUPbZNbqCjbTD/ZwKWroUd6LtEGrUtCXc94ZKQ21yjfzoV9vdN1+9Q3ax8QY9m8WOrAwhkJF3Cmhd79XedeKclXSdkq9caV4yu9KOQzU9N+PVoYSUk8f5rRDF9SUEvED79L6IYeq9dvKmRJPeOxPS9+4iuu2c2S0QKmnG3qVbTd4W9zId21Pxv/WBJROGJGgwFwd260I+15DVdCg7Lf7nl16FZuPfWxBXtlHbdmv3UKLD/yZpJ6UEp10o33C/lcnIC2GWV6GwdvdVtILdP5Z6N53U2KkaCaScaUqvRpJL325NsOC2dCUrSQrDaWwYRBDbb/zkPYf2xOh/+EWvyHa26kEb+YSXcpD89AFC63vPPy+m6PX/760uqK22geP93Wl7j4/pHzhueXack8X+mKFfT8moFxgHuK0CbULWpWt2yfRLzfRC35thxIgDGU/YiqdcCfpA3+tdnF1ueDFNmt6j9K+uO4N+fX3N5Fv7gR0eeh5MHQEDCr+Sc7bvSzb0pj0zneXRoW4Ndmp5ow1q6zyc56tRXv10LpXaFlY39Uvy47+nougPOA5qdDDBxVluq8d7aL0GPjEf2j9bvfZ6TTXbpulFdIt7yC96c1S3CqKeR7ZlOj2b1Orffz6/5sTILWkbsC5OqFFKubhYp3r3v3X0h1vq/XJir693biiaUqvtDvfSfrw36twZcyLTd9vFyr2SLMSqv2eT0CfWAytYFPIO40LSmPNsPNajJl2ay/t61+jRK00qSW3VnZEU4rgZkffQv1L/h/p/LNQHCJQ34Vff5/4uPm6YGO/3jZdyqx//b8IL3qhdPRtyuJgrfgkhhJQGU+kl75KW+0m0l5iV+615AclpFlpb9UL5c3vgw4Y0jPmO6uxZ5a3yrZuhz6/fSzJuDGRY0KXXYxOflpxsPCKVAq23ikJFbW6+z5AessbtPnNa8jzdmcCrqeA/xcmQFHonHPRm39f8b4/UJK4DFpYqzl+nwNZr2nxc0+RLrlsKLUVmzHvNG2OeaA4iGXhtepLae33fAccVMnte0g7Dy+LPG/Z/OY16Kkna7br0OId+339WxZ1tdPPJR57W8Wff4r03vcpf+1c+tlsX9PmHMrkbhfs7ecvlKZpcb/mzirtzM85E/3xHyk+7Rekww9VW3v1duiI4axyVahrZJxCNZGe81zpnK/QKg1ZgdrnhX8Pxg2aed7MI2ub8W6os9+P8jJEqDzhikup3nmaeMd70NVXAKW+r/ZDDqqKd7nN4+3qNbj9Lehuf0vcHX8AM51gDtuF3b0Co6bk9yyWpGVH3nMd1d696KILWJzzVew3r2WUSw5OSCJO13Dz9UIZXBeGygzUd703PPaB8Ku/Zjj0lqRmVAC/lHCu0Aq0GMYHrUP97x//uxMwENdtTwCwbxKAmJd41yAsseuxXzkbd+r7xD98kLTnWxg8wQpvMjap1NICMtCYcracC4EIFFJZEFZDSrgBfIGgCZlMxhDBxsGigtwUpK6ZHAqP/GH4xSehH36EMaMVWjPAw3G4FR9KGokGbrqbwEjz/5sJ2ClF2483c05gCigLY2sYWo6YxXXU//ZV8ekP0X/q8+QvnEGVEq5wbpCTwdoxKS92+Ney3WYcSTu7xRrohy+uq/Kdsc8DL0MF9zsJHvIA+JFHwUkPMGk6octQ24gjkLNwthpuYv+ofeGEMzeP7uj7MwGiJOXe8KwGIKR9d+FL2ZbfjlOYRDKuJNtet4XOPFvhnLMxl3yN6qyz4WsXEr99GX6HvSWzTVI1FFJCaphPoL/lLlbueAeq298Z7nwPdOJJmLvezTA6BI3KJNWmJFglKOfsQE0iM2QupIxJqVTkOUMHNN+DLfD/AjqWGZtHPtJBAAAAAElFTkSuQmCC" alt="" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:10.5mm;height:10.5mm"></span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>출처</h2>
+  <ul class="src">
+    <li>[1] 서울시 내 손안에 서울, 야간경제 활성화 종합계획 기사. 성과 지표와 "경기와 축제를 즐긴…" 문장, 달빛야장 6곳에서 25곳. https://mediahub.seoul.go.kr/archives/2019126</li>
+    <li>[2] 머니투데이 2026.8.20, 5년 후 야간소비 5조 원, 소상공인 야간매출 비중 50% 이상. https://www.mt.co.kr/policy/2026/08/20/2026082009070830687</li>
+    <li>[3] 서울시 보도자료 2026.9.14 달빛야장 선정(2028년 25개소, 상권당 최대 20억 원) https://opengov.seoul.go.kr/press/36956727, 2026.10.6 보도자료(1기 6곳 명단) https://opengov.seoul.go.kr/press/37118473</li>
+    <li>[4] 상봉 먹자골목 상인회장 인터뷰. 팀 직접 수행, 2026.11.26 전화, 2026.12.2 현장.</li>
+    <li>[5] 서울 열린데이터광장, 서울시 상권분석서비스(추정매출-상권) OA-15572, 2026년 2분기. 2026.12.6 수집, 팀 직접 집계.</li>
+    <li>[6] 서울시·서울신용보증재단 보도자료 2026.9.1, 서울 핫플 10곳 BC카드 7천 원 할인. https://www.seoul.go.kr/news/news_report.do?nttNo=465056</li>
+    <li>[7] 카카오, 단골거리 사업 소개. https://www.kakaocorp.com/page/detail/11148</li>
+    <li>[8] 토요경제 2026.11.29, KT 소마AI 정식 출시. https://sateconomy.co.kr/news/view/1065604812319424</li>
+    <li>[9] 세계일보 2026.11.17, 한강 드론 라이트쇼 성과(주변 카드 이용액 21.6%, 뚝섬 43.3% 증가). https://www.segye.com/newsView/20261117519624</li>
+    <li>[10] 경향신문 2026.7.22, 중기부의 부산 공연 전후 소상공인 매출 분석. https://www.khan.co.kr/article/202607221557001</li>
+    <li>[11] 대회 운영팀 공지 2026.12.2, 주제 1번 '골목 연결' 기획 범위 안내. https://aifactory.space/ko/competitions/9320/posts/notice/263</li>
+    <li>[12] 서울시 2026.10, 12개 자치구 22개 전통시장·상점가 야간 미식·문화축제. https://news.seoul.go.kr/economy/archives/574744</li>
+    <li>[데이터] 서울 열린데이터광장(data.seoul.go.kr): OA-15572, OA-15486, OA-21285, OA-21778, OA-22385, OA-23016, OA-16094, OA-15492, OA-15493. 인허가 실측은 중랑구 OA-18658, 성동구 OA-18655. 수집 기간 2026.11.22~12.6. 생활인구 출처: 서울특별시·KT, 서울시 통신데이터. 외부 데이터: 기상청 단기예보(공공데이터포털).</li>
+  </ul>
+</section>
+
+<script>
+  // 쪽별 넘침 확인용 (PDF 출력 전 점검)
+  window.addEventListener('load', function () {
+    var r = [];
+    document.querySelectorAll('.page').forEach(function (p, i) {
+      var last = p.lastElementChild;
+      var pr = p.getBoundingClientRect(), lr = last.getBoundingClientRect();
+      var cs = getComputedStyle(p);
+      var free = (pr.bottom - parseFloat(cs.paddingBottom)) - lr.bottom;
+      r.push((i + 1) + ':' + Math.round(free) + ':' + (p.scrollHeight <= p.clientHeight ? 'ok' : 'OVER'));
+    });
+    document.documentElement.setAttribute('data-fit', r.join(' '));
+  });
+</script>
+</body>
+</html>
