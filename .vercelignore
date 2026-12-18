@@ -8,3 +8,13 @@ docs
 .git
 node_modules
 .next
+
+output
+tmp
+.voucher-data
+tests
+
+AGENTS.md
+*.tsbuildinfo
+.env*
+.DS_Store

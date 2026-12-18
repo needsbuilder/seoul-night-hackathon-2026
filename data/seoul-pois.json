@@ -1,0 +1,835 @@
+[
+  {
+    "code": "POI001",
+    "name": "강남 MICE 관광특구",
+    "lat": 37.5103,
+    "lng": 127.0609,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI002",
+    "name": "동대문 관광특구",
+    "lat": 37.56765,
+    "lng": 127.01056,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI003",
+    "name": "명동 관광특구",
+    "lat": 37.56442,
+    "lng": 126.98078,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI004",
+    "name": "이태원 관광특구",
+    "lat": 37.53438,
+    "lng": 126.99482,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI005",
+    "name": "잠실 관광특구",
+    "lat": 37.51389,
+    "lng": 127.10773,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI006",
+    "name": "종로·청계 관광특구",
+    "lat": 37.56993,
+    "lng": 126.99378,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI007",
+    "name": "홍대 관광특구",
+    "lat": 37.55453,
+    "lng": 126.9213,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI008",
+    "name": "경복궁",
+    "lat": 37.57934,
+    "lng": 126.97934,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI009",
+    "name": "광화문·덕수궁",
+    "lat": 37.56882,
+    "lng": 126.97736,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI010",
+    "name": "보신각",
+    "lat": 37.57027,
+    "lng": 126.98324,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI011",
+    "name": "서울 암사동 유적",
+    "lat": 37.55956,
+    "lng": 127.13117,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI012",
+    "name": "창덕궁·종묘",
+    "lat": 37.57288,
+    "lng": 126.9964,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI013",
+    "name": "가산디지털단지역",
+    "lat": 37.48097,
+    "lng": 126.88116,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI014",
+    "name": "강남역",
+    "lat": 37.4985,
+    "lng": 127.02833,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI015",
+    "name": "건대입구역",
+    "lat": 37.54028,
+    "lng": 127.06919,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI016",
+    "name": "고덕역",
+    "lat": 37.55333,
+    "lng": 127.15551,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI017",
+    "name": "고속터미널역",
+    "lat": 37.50546,
+    "lng": 127.00634,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI018",
+    "name": "교대역",
+    "lat": 37.49362,
+    "lng": 127.01418,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI019",
+    "name": "구로디지털단지역",
+    "lat": 37.48375,
+    "lng": 126.89649,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI020",
+    "name": "구로역",
+    "lat": 37.50183,
+    "lng": 126.88256,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI021",
+    "name": "군자역",
+    "lat": 37.55686,
+    "lng": 127.07914,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI023",
+    "name": "대림역",
+    "lat": 37.4935,
+    "lng": 126.89475,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI024",
+    "name": "동대문역",
+    "lat": 37.57084,
+    "lng": 127.00897,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI025",
+    "name": "뚝섬역",
+    "lat": 37.54715,
+    "lng": 127.04685,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI026",
+    "name": "미아사거리역",
+    "lat": 37.61277,
+    "lng": 127.03025,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI027",
+    "name": "발산역",
+    "lat": 37.55925,
+    "lng": 126.83856,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI029",
+    "name": "사당역",
+    "lat": 37.47711,
+    "lng": 126.98202,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI030",
+    "name": "삼각지역",
+    "lat": 37.53529,
+    "lng": 126.97416,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI031",
+    "name": "서울대입구역",
+    "lat": 37.48134,
+    "lng": 126.9525,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI032",
+    "name": "서울식물원·마곡나루역",
+    "lat": 37.56623,
+    "lng": 126.82779,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI033",
+    "name": "서울역",
+    "lat": 37.55782,
+    "lng": 126.97378,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI034",
+    "name": "선릉역",
+    "lat": 37.5049,
+    "lng": 127.05055,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI035",
+    "name": "성신여대입구역",
+    "lat": 37.59283,
+    "lng": 127.01645,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI036",
+    "name": "수유역",
+    "lat": 37.64022,
+    "lng": 127.02497,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI037",
+    "name": "신논현역·논현역",
+    "lat": 37.50797,
+    "lng": 127.02364,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI038",
+    "name": "신도림역",
+    "lat": 37.50911,
+    "lng": 126.88894,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI039",
+    "name": "신림역",
+    "lat": 37.48391,
+    "lng": 126.92905,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI040",
+    "name": "신촌·이대역",
+    "lat": 37.55626,
+    "lng": 126.93727,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI041",
+    "name": "양재역",
+    "lat": 37.48501,
+    "lng": 127.03281,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI042",
+    "name": "역삼역",
+    "lat": 37.50077,
+    "lng": 127.03719,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI043",
+    "name": "연신내역",
+    "lat": 37.61836,
+    "lng": 126.92025,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI044",
+    "name": "오목교역·목동운동장",
+    "lat": 37.52785,
+    "lng": 126.87548,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI045",
+    "name": "왕십리역",
+    "lat": 37.56209,
+    "lng": 127.0387,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI046",
+    "name": "용산역",
+    "lat": 37.5327,
+    "lng": 126.96306,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI047",
+    "name": "이태원역",
+    "lat": 37.53411,
+    "lng": 126.99423,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI048",
+    "name": "장지역",
+    "lat": 37.47904,
+    "lng": 127.12461,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI049",
+    "name": "장한평역",
+    "lat": 37.56169,
+    "lng": 127.06518,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI050",
+    "name": "천호역",
+    "lat": 37.54013,
+    "lng": 127.12543,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI051",
+    "name": "총신대입구(이수)역",
+    "lat": 37.48483,
+    "lng": 126.98204,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI052",
+    "name": "충정로역",
+    "lat": 37.55983,
+    "lng": 126.96338,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI053",
+    "name": "합정역",
+    "lat": 37.54837,
+    "lng": 126.91299,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI054",
+    "name": "혜화역",
+    "lat": 37.5825,
+    "lng": 127.00185,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI055",
+    "name": "홍대입구역(2호선)",
+    "lat": 37.55664,
+    "lng": 126.92367,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI056",
+    "name": "회기역",
+    "lat": 37.59012,
+    "lng": 127.05741,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI058",
+    "name": "가락시장",
+    "lat": 37.49376,
+    "lng": 127.1161,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI059",
+    "name": "가로수길",
+    "lat": 37.52218,
+    "lng": 127.02298,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI060",
+    "name": "광장(전통)시장",
+    "lat": 37.57003,
+    "lng": 126.9998,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI061",
+    "name": "김포공항",
+    "lat": 37.56252,
+    "lng": 126.80309,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI063",
+    "name": "노량진",
+    "lat": 37.51331,
+    "lng": 126.94325,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI064",
+    "name": "덕수궁길·정동길",
+    "lat": 37.56667,
+    "lng": 126.9707,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI066",
+    "name": "북촌한옥마을",
+    "lat": 37.58033,
+    "lng": 126.98481,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI067",
+    "name": "서촌",
+    "lat": 37.57949,
+    "lng": 126.97115,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI068",
+    "name": "성수카페거리",
+    "lat": 37.5438,
+    "lng": 127.0552,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI070",
+    "name": "쌍문역",
+    "lat": 37.64733,
+    "lng": 127.03471,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI071",
+    "name": "압구정로데오거리",
+    "lat": 37.52455,
+    "lng": 127.0381,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI072",
+    "name": "여의도",
+    "lat": 37.52425,
+    "lng": 126.92648,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI073",
+    "name": "연남동",
+    "lat": 37.56255,
+    "lng": 126.92441,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI074",
+    "name": "영등포 타임스퀘어",
+    "lat": 37.51799,
+    "lng": 126.90586,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI076",
+    "name": "용리단길",
+    "lat": 37.5315,
+    "lng": 126.97032,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI077",
+    "name": "이태원 앤틱가구거리",
+    "lat": 37.53183,
+    "lng": 126.99497,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI078",
+    "name": "인사동",
+    "lat": 37.5736,
+    "lng": 126.98638,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI079",
+    "name": "창동 신경제 중심지",
+    "lat": 37.65422,
+    "lng": 127.05825,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI080",
+    "name": "청담동 명품거리",
+    "lat": 37.52425,
+    "lng": 127.04239,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI081",
+    "name": "청량리 제기동 일대 전통시장",
+    "lat": 37.5805,
+    "lng": 127.04057,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI082",
+    "name": "해방촌·경리단길",
+    "lat": 37.5411,
+    "lng": 126.98711,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI083",
+    "name": "DDP(동대문디자인플라자)",
+    "lat": 37.56706,
+    "lng": 127.00946,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI084",
+    "name": "DMC(디지털미디어시티)",
+    "lat": 37.57899,
+    "lng": 126.89066,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI085",
+    "name": "강서한강공원",
+    "lat": 37.58522,
+    "lng": 126.81982,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI086",
+    "name": "고척돔",
+    "lat": 37.49938,
+    "lng": 126.868,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI087",
+    "name": "광나루한강공원",
+    "lat": 37.54525,
+    "lng": 127.11992,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI088",
+    "name": "광화문광장",
+    "lat": 37.57316,
+    "lng": 126.97701,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI089",
+    "name": "국립중앙박물관·용산가족공원",
+    "lat": 37.52177,
+    "lng": 126.98023,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI090",
+    "name": "난지한강공원",
+    "lat": 37.56876,
+    "lng": 126.87925,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI091",
+    "name": "남산공원",
+    "lat": 37.55562,
+    "lng": 126.99316,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI092",
+    "name": "노들섬",
+    "lat": 37.51736,
+    "lng": 126.95861,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI093",
+    "name": "뚝섬한강공원",
+    "lat": 37.53063,
+    "lng": 127.06741,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI094",
+    "name": "망원한강공원",
+    "lat": 37.55001,
+    "lng": 126.91225,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI095",
+    "name": "반포한강공원",
+    "lat": 37.50672,
+    "lng": 126.98484,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI096",
+    "name": "북서울꿈의숲",
+    "lat": 37.6231,
+    "lng": 127.04391,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI098",
+    "name": "서리풀공원·몽마르뜨공원",
+    "lat": 37.50366,
+    "lng": 127.00392,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI101",
+    "name": "서울숲공원",
+    "lat": 37.54306,
+    "lng": 127.04277,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI102",
+    "name": "아차산",
+    "lat": 37.56016,
+    "lng": 127.0948,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI103",
+    "name": "양화한강공원",
+    "lat": 37.53982,
+    "lng": 126.90146,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI104",
+    "name": "어린이대공원",
+    "lat": 37.54698,
+    "lng": 127.07703,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI105",
+    "name": "여의도한강공원",
+    "lat": 37.52739,
+    "lng": 126.93336,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI106",
+    "name": "월드컵공원",
+    "lat": 37.57012,
+    "lng": 126.89275,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI107",
+    "name": "응봉산",
+    "lat": 37.5498,
+    "lng": 127.03077,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI108",
+    "name": "이촌한강공원",
+    "lat": 37.52124,
+    "lng": 126.9706,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI109",
+    "name": "잠실종합운동장",
+    "lat": 37.51112,
+    "lng": 127.0722,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI110",
+    "name": "잠실한강공원",
+    "lat": 37.51999,
+    "lng": 127.09479,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI111",
+    "name": "잠원한강공원",
+    "lat": 37.52727,
+    "lng": 127.01896,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI112",
+    "name": "청계산",
+    "lat": 37.43715,
+    "lng": 127.0637,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI114",
+    "name": "북창동 먹자골목",
+    "lat": 37.56164,
+    "lng": 126.97807,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI115",
+    "name": "남대문시장",
+    "lat": 37.55975,
+    "lng": 126.97807,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI116",
+    "name": "익선동",
+    "lat": 37.5724,
+    "lng": 126.98933,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI117",
+    "name": "신정네거리역",
+    "lat": 37.52138,
+    "lng": 126.855,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI118",
+    "name": "잠실새내역",
+    "lat": 37.51106,
+    "lng": 127.08114,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI119",
+    "name": "잠실역",
+    "lat": 37.51267,
+    "lng": 127.10071,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI120",
+    "name": "잠실롯데타워·석촌호수",
+    "lat": 37.51376,
+    "lng": 127.10638,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI121",
+    "name": "송리단길·호수단길",
+    "lat": 37.5074,
+    "lng": 127.10575,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI122",
+    "name": "신촌 스타광장",
+    "lat": 37.55631,
+    "lng": 126.93712,
+    "hasCommercial": true
+  },
+  {
+    "code": "POI123",
+    "name": "보라매공원",
+    "lat": 37.49477,
+    "lng": 126.91858,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI124",
+    "name": "서대문독립공원",
+    "lat": 37.57416,
+    "lng": 126.95755,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI125",
+    "name": "안양천",
+    "lat": 37.51734,
+    "lng": 126.87796,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI126",
+    "name": "여의서로",
+    "lat": 37.53272,
+    "lng": 126.91374,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI127",
+    "name": "올림픽공원",
+    "lat": 37.51672,
+    "lng": 127.1208,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI129",
+    "name": "송현녹지광장",
+    "lat": 37.57752,
+    "lng": 126.98523,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI130",
+    "name": "시의회 앞",
+    "lat": 37.5684,
+    "lng": 126.97694,
+    "hasCommercial": false
+  },
+  {
+    "code": "POI131",
+    "name": "숭례문",
+    "lat": 37.56061,
+    "lng": 126.97591,
+    "hasCommercial": false
+  }
+]
