@@ -1,0 +1,186 @@
+.component-variants-and-root {
+  isolation: isolate;
+  position: relative;
+}
+
+@scope (.component-variants-and-root) {
+  :scope {
+    display: block;
+    background: #f5f5f5;
+    color: #212123;
+    font-family: InterVariable, "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-feature-settings: 'liga' 1, 'calt' 1;
+    word-break: keep-all;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  .announcement {
+    position: relative;
+    isolation: isolate;
+    min-height: 176px;
+    padding: 8px 32px 48px;
+  }
+
+  .announcement__background {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to bottom, rgba(245, 245, 245, 0) 35%, #f5f5f5 100%),
+      #f5f5f5 url('https://assets.21st.dev/42nd/studio/f96afcdc42628d687fa009e613822e6761068f9ed2c0e8b898257bf0d870f996/assets/orbs.webp') no-repeat center -527px;
+    background-size: 100% 100%, 3840px auto;
+  }
+
+  .promo__banner {
+    will-change: transform;
+    background: #ffffff;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: row;
+    max-width: 792px;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 4px #00000014, 0 4px 12px #00000008, 0 1px 2px #00000012;
+    transition: transform 0.35s cubic-bezier(0.455, 0.03, 0.515, 0.955), box-shadow 0.35s ease;
+  }
+
+  .promo__banner:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 6px #00000016, 0 10px 24px #0000000f, 0 1px 3px #00000014;
+  }
+
+  .promo__banner__link {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+  }
+
+  .promo__banner__link:focus-visible {
+    outline: 2px solid #555dff;
+    outline-offset: -4px;
+    border-radius: 20px;
+  }
+
+  .promo__preview {
+    aspect-ratio: 16 / 9;
+    flex: 0 0 clamp(200px, 30%, 240px);
+    align-self: stretch;
+    width: clamp(200px, 30%, 240px);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+      linear-gradient(to right, rgba(255, 255, 255, 0.48) 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.48) 1px, transparent 1px) 0 0 / 22px 22px,
+      linear-gradient(135deg, #d8e5ff 0%, #eadfff 52%, #f8dfeb 100%);
+  }
+
+  .promo__tile {
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(33, 33, 35, 0.14), 0 1px 3px rgba(33, 33, 35, 0.1);
+  }
+
+  .promo__chip {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    color: #212123;
+    background: rgba(255, 255, 255, 0.88);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .promo__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    border-left: 1px solid #00000014;
+    padding: 18px 28px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .promo__title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    margin: 0;
+    color: #151515;
+  }
+
+  .promo__blurb {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 23px;
+    margin: 0;
+    color: #52525b;
+  }
+
+  .promo__cta-inline {
+    color: #212123;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-decoration-color: #00000033;
+    text-underline-offset: 4px;
+    transition: color 0.125s ease-out;
+  }
+
+  .promo__banner:hover .promo__cta-inline {
+    color: #0000007a;
+  }
+
+  @media (max-width: 1023px) {
+    .announcement {
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+    .promo__banner {
+      max-width: 680px;
+    }
+    .promo__preview {
+      flex: 0 0 clamp(200px, 36%, 240px);
+      width: clamp(200px, 36%, 240px);
+    }
+  }
+
+  @media (max-width: 767px) {
+    .announcement {
+      padding: 4px 16px 36px;
+    }
+    .announcement__background {
+      background-position: 0 0, center -567px;
+    }
+    .promo__banner {
+      flex-direction: column;
+    }
+    .promo__preview {
+      flex: auto;
+      width: 100%;
+      aspect-ratio: 16 / 7;
+    }
+    .promo__text {
+      border-left: 0;
+      border-top: 1px solid #00000014;
+      padding: 18px 20px;
+      flex: auto;
+    }
+  }
+}

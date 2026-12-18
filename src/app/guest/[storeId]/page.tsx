@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, Bike, Check, Loader2, Sparkles, Train } from "lucide-react";
+import { ArrowLeft, Bike, Check, Loader2, Train } from "lucide-react";
 import { TopNav } from "@/components/TopNav";
 import { QrCodeBox } from "@/components/QrCodeBox";
 import { formatLastTrainCountdown } from "@/lib/time";
@@ -88,38 +88,38 @@ export default function GuestPassPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-paper">
       <div className="hidden lg:block">
         <TopNav onReset={loadAll} />
       </div>
 
-      <main className="mx-auto flex w-full max-w-[1180px] flex-1 items-start justify-center gap-10 lg:px-10 lg:py-8">
-        <div className="flex min-h-dvh w-full flex-col overflow-hidden bg-white lg:min-h-0 lg:w-[404px] lg:shrink-0 lg:rounded-[2.25rem] lg:border lg:border-line lg:shadow-[0_20px_50px_rgba(17,24,39,0.12)]">
+      <main className="mx-auto flex w-full max-w-[1180px] flex-1 items-start justify-center gap-10 lg:px-8 lg:py-9">
+        <div className="flex min-h-dvh w-full flex-col overflow-hidden bg-white lg:min-h-0 lg:w-[404px] lg:shrink-0 lg:rounded-[2.25rem] lg:border lg:border-black/10 lg:shadow-[0_24px_56px_rgba(21,21,21,0.12)]">
           <header className="bg-white px-5 pt-5">
             <div className="flex items-center justify-between text-xs text-ink-3">
               <Link href="/" className="flex items-center gap-1 hover:text-ink lg:invisible" aria-label="처음 화면으로">
                 <ArrowLeft className="size-4" /> 처음
               </Link>
-              <span className="rounded-full bg-sunken px-2.5 py-0.5 font-medium tabular-nums text-ink-2">
+              <span className="rounded-full bg-paper px-2.5 py-0.5 font-medium tabular-nums text-ink-2">
                 {state?.campaign.simulatedTime ?? "19:30"} 기준 · 40분 유효
               </span>
             </div>
-            <h1 className="mt-4 text-2xl font-semibold tracking-tight text-ink">
+            <h1 className="font-display mt-4 text-2xl font-semibold tracking-tight text-[#1c1c1e]">
               {step === 3 ? "3차까지 성수에서 즐기셨어요" : step === 2 ? "2차 혜택이 적용됐어요" : "2차, 어디로 갈까요?"}
             </h1>
             <p className="mt-1 text-sm text-ink-2">
-              <span className="font-semibold text-accent">{from?.name ?? "제주한잔"}</span> 1차 인증 완료
+              <span className="font-semibold text-ink">{from?.name ?? "제주한잔"}</span> 1차 인증 완료
             </p>
 
             <div className="mt-5" aria-label={`3단계 중 ${step}단계`}>
               <div className="flex gap-1.5">
                 {[1, 2, 3].map((n) => (
-                  <span key={n} className={cn("h-1.5 flex-1 rounded-full", n <= step ? "bg-accent" : "bg-line")} />
+                  <span key={n} className={cn("h-1.5 flex-1 rounded-full", n <= step ? "bg-[#151515]" : "bg-black/10")} />
                 ))}
               </div>
               <div className="mt-2 grid grid-cols-3 text-xs">
                 {["1차 인증", "2차 혜택", "3차 잔류 보너스"].map((label, i) => (
-                  <span key={label} className={i + 1 <= step ? "font-semibold text-accent" : "text-ink-3"}>
+                  <span key={label} className={i + 1 <= step ? "font-semibold text-ink" : "text-ink-3"}>
                     {label}
                   </span>
                 ))}
@@ -128,14 +128,14 @@ export default function GuestPassPage() {
           </header>
 
           <div className="flex-1 px-5 py-5">
-            {error && <p className="mb-4 rounded-xl border border-bad/40 bg-bad-soft px-3.5 py-2.5 text-sm text-bad">{error}</p>}
+            {error && <p className="mb-4 rounded-xl border border-bad/30 bg-bad-soft px-3.5 py-2.5 text-sm text-bad">{error}</p>}
 
             {!trip && (
               <>
                 <p className="text-xs font-medium text-ink-3">지금 자리가 있고 1차와 업종이 다른 추천 가게 두 곳</p>
                 <ul className="mt-3 space-y-3">
                   {options.map((s) => (
-                    <li key={s.id} className="rounded-2xl border border-line bg-sunken/70 p-4">
+                    <li key={s.id} className="rounded-2xl border border-black/8 bg-paper p-4">
                       <div className="flex items-baseline justify-between gap-3">
                         <h2 className="text-lg font-semibold text-ink">{s.name}</h2>
                         <span className="shrink-0 rounded-full bg-white px-2.5 py-0.5 text-xs font-medium text-ink-2 shadow-2xs">
@@ -148,7 +148,7 @@ export default function GuestPassPage() {
                         <p className="mt-0.5 text-xs text-ink-3">혜택비는 상인회가 부담합니다</p>
                       </div>
                       {s.conditions && (
-                        <p className="mt-2 text-xs font-medium text-accent">조건: {s.conditions}</p>
+                        <p className="mt-2 text-xs font-semibold text-accent">조건: {s.conditions}</p>
                       )}
                       <button
                         type="button"
@@ -167,7 +167,7 @@ export default function GuestPassPage() {
 
             {trip && (
               <div className="animate-fade-in">
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-3 py-1 text-xs font-semibold text-[#00854d]">
+                <div className="inline-flex items-center gap-1.5 rounded-full bg-ok-soft px-3 py-1 text-xs font-semibold text-[#0e7c4f]">
                   <Check className="size-3.5" aria-hidden="true" />
                   <span>
                     {trip.guestCode} · {step === 3 ? "3차 인증 완료" : "2차 인증 완료"}
@@ -178,7 +178,7 @@ export default function GuestPassPage() {
                     ? `${trip.fromStoreName} → ${trip.toStoreName} → ${trip.thirdStoreName}`
                     : `${trip.fromStoreName} → ${trip.toStoreName}`}
                 </p>
-                <p className="mt-1 text-2xl font-semibold tracking-tight text-ink">
+                <p className="font-display mt-1 text-2xl font-semibold tracking-tight text-[#1c1c1e]">
                   {step === 3 ? trip.thirdStoreName : trip.toStoreName}
                 </p>
                 <div className="ai-iridescent-card-light mt-4 rounded-2xl p-4 shadow-sm">
@@ -186,17 +186,15 @@ export default function GuestPassPage() {
                   <p className="mt-1.5 text-base font-semibold text-ink">
                     {step === 3 ? trip.thirdBenefitText : trip.benefitText}
                   </p>
-                  <p className="mt-2 text-xs font-medium tabular-nums text-accent">
+                  <p className="mt-2 text-xs font-semibold tabular-nums text-accent">
                     상인회 지원 {trip.benefitCostWon.toLocaleString()}원 · 자동 정산
                   </p>
                 </div>
 
                 {step === 2 && thirdOption && (
-                  <div className="mt-5 rounded-2xl bg-sunken p-4">
-                    <span className="inline-flex rounded-full bg-accent-pill px-2.5 py-0.5 text-xs font-semibold text-accent">
-                      다른 동네로 가기 전에 한 곳 더
-                    </span>
-                    <h3 className="mt-2 text-lg font-semibold text-ink">{thirdOption.name}</h3>
+                  <div className="mt-5 rounded-2xl bg-paper p-4">
+                    <span className="sketch-badge">다른 동네로 가기 전에 한 곳 더</span>
+                    <h3 className="mt-2.5 text-lg font-semibold text-ink">{thirdOption.name}</h3>
                     <p className="text-xs text-ink-3">
                       {thirdOption.displayCategory} · 도보 {thirdOption.walkMinFromHub}분 · 3차 보너스 5,000원
                     </p>
@@ -213,7 +211,7 @@ export default function GuestPassPage() {
                 )}
 
                 <div className="mt-5 flex items-center gap-4 text-sm">
-                  <Link href="/stage" className="font-semibold text-accent underline underline-offset-4">
+                  <Link href="/stage" className="font-semibold text-ink underline underline-offset-4 hover:text-accent">
                     관제 화면에서 내 동선 보기
                   </Link>
                   <button type="button" onClick={() => setTrip(null)} className="text-ink-3 hover:text-ink">
@@ -224,10 +222,10 @@ export default function GuestPassPage() {
             )}
           </div>
 
-          <footer className="space-y-2.5 border-t border-line bg-sunken/70 px-5 py-4 text-sm">
+          <footer className="space-y-2.5 border-t border-black/8 bg-paper px-5 py-4 text-sm">
             <div className="flex items-center justify-between gap-3">
               <span className="flex items-center gap-2 text-ink-2">
-                <Train className="size-4 text-accent" aria-hidden="true" />
+                <Train className="size-4 text-ink" aria-hidden="true" />
                 막차까지 <span className="font-semibold text-ink">{countdown.remainingText}</span>
               </span>
               <span className="text-xs tabular-nums text-ink-3">
@@ -248,11 +246,8 @@ export default function GuestPassPage() {
 
         <aside className="hidden flex-1 space-y-6 lg:block">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
-              <Sparkles className="size-3.5" aria-hidden="true" />
-              손님 역할 체험 · 2차·3차 QR 릴레이
-            </span>
-            <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink">
+            <span className="sketch-badge">손님 역할 체험 · 2차·3차 QR 릴레이</span>
+            <h2 className="font-display mt-3.5 text-3xl font-semibold tracking-tight text-[#1c1c1e]">
               1차에서 끝나지 않게, 성수 안에서 이어지게
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-ink-2">
@@ -262,7 +257,7 @@ export default function GuestPassPage() {
             </p>
           </div>
 
-          <div className="rounded-3xl bg-sunken p-5">
+          <div className="sketch-card p-5">
             <p className="text-xs font-semibold text-ink-3">1차 가게 바꾸기</p>
             <div className="mt-3 flex flex-wrap gap-2">
               {primaries.map((s) => (
@@ -274,10 +269,10 @@ export default function GuestPassPage() {
                     router.push(`/guest/${s.id}`);
                   }}
                   className={cn(
-                    "rounded-full px-3.5 py-1.5 text-sm transition-colors",
+                    "rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors",
                     s.id === from?.id
-                      ? "bg-accent font-medium text-white shadow-xs"
-                      : "bg-white text-ink-2 hover:bg-accent-soft hover:text-accent"
+                      ? "bg-[#151515] text-white shadow-xs"
+                      : "bg-paper text-ink-2 hover:bg-sunken hover:text-ink"
                   )}
                 >
                   {s.name}

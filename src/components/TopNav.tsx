@@ -9,12 +9,12 @@ import { cn } from "@/lib/cn";
 
 const LINKS = [
   { href: "/", label: "홈" },
-  { href: "/demo", label: "시연 런처" },
   { href: "/chair", label: "상인회장" },
   { href: "/stage", label: "관제 화면" },
-  { href: "/owner/store-5", label: "사장님" },
-  { href: "/guest/store-1", label: "손님" },
-  { href: "/settlement", label: "결산" },
+  { href: "/owner/store-5", label: "사장님 협상" },
+  { href: "/guest/store-1", label: "손님 릴레이" },
+  { href: "/settlement", label: "결산서" },
+  { href: "/demo", label: "시연 런처" },
 ];
 
 export function TopNav({ dark = false, onReset }: { dark?: boolean; onReset?: () => void }) {
@@ -43,18 +43,17 @@ export function TopNav({ dark = false, onReset }: { dark?: boolean; onReset?: ()
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 border-b backdrop-blur-md",
-        dark ? "border-night-line bg-night/95" : "border-line bg-white/95"
+        "sticky top-0 z-40 border-b backdrop-blur-xl",
+        dark ? "border-night-line bg-night/90" : "border-black/8 bg-paper/90"
       )}
     >
-      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center gap-4 px-5 sm:px-10">
-        <Link href="/" className="flex shrink-0 items-center gap-2.5">
-          <AlleyMark size={28} />
+      <div className="mx-auto flex h-[76px] max-w-[1400px] items-center gap-4 px-5 sm:px-8">
+        <Link href="/" className="flex shrink-0 items-center gap-2.5 transition-opacity hover:opacity-75">
+          <AlleyMark size={28} variant={dark ? "warm" : "obsidian"} />
           <span className="flex items-baseline gap-1.5">
-            <span className={cn("text-[17px] font-bold tracking-tight", dark ? "text-night-ink" : "text-ink")}>
+            <span className={cn("text-[17px] font-bold tracking-tight", dark ? "text-night-ink" : "text-[#151515]")}>
               골목 매니저
             </span>
-            <span className={cn("hidden text-xs sm:inline", dark ? "text-night-ink-3" : "text-ink-3")}>needslab</span>
           </span>
         </Link>
 
@@ -67,14 +66,14 @@ export function TopNav({ dark = false, onReset }: { dark?: boolean; onReset?: ()
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors",
+                  "rounded-xl px-3 py-2 text-sm whitespace-nowrap transition-all",
                   active
                     ? dark
-                      ? "bg-accent/20 font-semibold text-accent-bright"
-                      : "bg-[#eceff8] font-semibold text-accent"
+                      ? "bg-night-3 font-semibold text-white shadow-xs"
+                      : "bg-white font-semibold text-[#151515] shadow-[0_1px_3px_rgba(0,0,0,0.08)]"
                     : dark
-                      ? "text-night-ink-2 hover:bg-night-2 hover:text-night-ink"
-                      : "text-ink-2 hover:bg-[#eceff8] hover:text-accent"
+                      ? "font-medium text-night-ink-2 hover:bg-night-2 hover:text-night-ink"
+                      : "font-semibold text-[#151515]/70 hover:text-[#151515]"
                 )}
               >
                 {item.label}
@@ -90,10 +89,10 @@ export function TopNav({ dark = false, onReset }: { dark?: boolean; onReset?: ()
             disabled={resetting}
             title="시연 데이터를 처음 상태로 되돌립니다"
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-medium transition-colors",
+              "inline-flex items-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors",
               dark
                 ? "border-night-line bg-night-2 text-night-ink-2 hover:bg-night-3 hover:text-night-ink"
-                : "border-line-strong bg-white text-ink-2 hover:bg-sunken hover:text-ink"
+                : "border-black/10 bg-white text-ink-2 shadow-[0_1px_2px_rgba(0,0,0,0.05)] hover:bg-[#fafaf9] hover:text-ink"
             )}
           >
             <RotateCcw className={cn("size-3.5", resetting && "animate-spin")} aria-hidden="true" />
@@ -103,10 +102,10 @@ export function TopNav({ dark = false, onReset }: { dark?: boolean; onReset?: ()
           {pathname !== "/stage" && (
             <Link
               href="/stage"
-              className="hidden items-center gap-1.5 rounded-full bg-accent px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-accent-hover md:inline-flex"
+              className="sketch-btn-dark hidden items-center gap-1.5 rounded-2xl px-4 py-2 text-xs font-semibold text-white transition-all md:inline-flex"
             >
               관제 화면
-              <ArrowRight className="size-3.5" aria-hidden="true" />
+              <ArrowRight className="size-3.5 opacity-70" aria-hidden="true" />
             </Link>
           )}
         </div>

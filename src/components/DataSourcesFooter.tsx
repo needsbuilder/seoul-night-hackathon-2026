@@ -3,8 +3,13 @@ import { AlleyMark } from "@/components/AlleyLogo";
 
 export function DataSourcesFooter({ dark = false, fetchedAt }: { dark?: boolean; fetchedAt?: string }) {
   return (
-    <footer className={cn("border-t py-8 text-xs", dark ? "border-night-line bg-night text-night-ink-3" : "border-line bg-white text-ink-3")}>
-      <div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+    <footer
+      className={cn(
+        "border-t py-8 text-xs",
+        dark ? "border-night-line bg-night text-night-ink-3" : "border-black/10 bg-paper text-ink-3"
+      )}
+    >
+      <div className="mx-auto flex max-w-[1280px] flex-col gap-4 px-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div className="max-w-3xl space-y-1.5 leading-relaxed">
           <p className={cn("font-semibold", dark ? "text-night-ink-2" : "text-ink")}>
             데이터 출처: 서울 열린데이터광장 (서버 프록시 호출 · 5분 캐시)
@@ -16,7 +21,7 @@ export function DataSourcesFooter({ dark = false, fetchedAt }: { dark?: boolean;
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-2.5 sm:text-right">
-          <AlleyMark size={22} />
+          <AlleyMark size={22} variant="mono" />
           <div>
             <p className={cn("font-semibold", dark ? "text-night-ink-2" : "text-ink")}>골목 매니저 · needslab</p>
             {fetchedAt && <p className="tabular-nums">데이터 갱신 {fetchedAt}</p>}

@@ -1,0 +1,202 @@
+@keyframes about-the-company-rainbow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 100% 0;
+  }
+}
+
+.about-the-company-root {
+  isolation: isolate;
+  position: relative;
+}
+
+@scope (.about-the-company-root) {
+  :scope {
+    display: block;
+    background: #f5f5f5;
+    color: #212123;
+    font-family: InterVariable, "Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    word-break: keep-all;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  h3, p {
+    margin: 0;
+  }
+
+  .about-shell {
+    padding: 0 32px;
+  }
+
+  .about {
+    perspective: 30rem;
+    padding-top: 32px;
+    padding-bottom: 16px;
+    position: relative;
+    overflow-x: clip;
+  }
+
+  .about__card {
+    backdrop-filter: blur(30px);
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    margin: 0 auto;
+    padding: 40px 28px 72px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 4px #00000014, 0 4px 10px #00000006, 0 1px 2px #00000012;
+  }
+
+  .about__card::after {
+    content: "";
+    background-image: linear-gradient(90deg, #fcc1c1 0%, #efd3e0 17%, #ddc8f5 33%, #c8cff9 50%, #b6ecb7 67%, #f9dda5 83%, #ffc399 100%);
+    background-position: 0 0;
+    background-size: 200% 200%;
+    width: 100%;
+    height: 18px;
+    animation: about-the-company-rainbow 4s linear infinite alternate;
+    display: block;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+  }
+
+  .about__text {
+    order: 2;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .about__graphic {
+    order: 1;
+    width: 120px;
+    height: auto;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .about__title {
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+    margin-bottom: 16px;
+    font-family: Reckless, "Noto Serif KR", Georgia, serif;
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.18;
+    color: #1c1c1e;
+  }
+
+  .about__blurb {
+    margin-bottom: 20px;
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #4b4b52;
+  }
+
+  .dataset-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+
+  .dataset-chip {
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 500;
+    color: #3f3f46;
+    background: #f3f2f0;
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .about__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #212123;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    text-decoration: none;
+    transition: color 0.125s ease-out;
+  }
+
+  .about__cta:hover,
+  .about__cta:active {
+    color: #0000007a;
+  }
+
+  .about__cta::after {
+    content: "";
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg width='24' height='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cg stroke='black' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13 8l4 4-4 4M15.5 12h-9'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: contain;
+    width: 22px;
+    height: 22px;
+    display: inline-block;
+  }
+
+  @media (min-width: 768px) {
+    .about__card {
+      flex-direction: row;
+      gap: 40px;
+      padding: 64px 48px 82px;
+    }
+    .about__text {
+      order: 1;
+    }
+    .about__graphic {
+      order: 2;
+      width: 220px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .about__card {
+      gap: 72px;
+      max-width: 1040px;
+      padding: 76px 76px 88px;
+    }
+    .about__graphic {
+      width: 268px;
+    }
+    .about__blurb {
+      font-size: 18px;
+      line-height: 1.62;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .about-shell {
+      padding: 0 16px;
+    }
+    .about__title {
+      font-size: 30px;
+      line-height: 1.24;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .about__cta,
+    .about__card::after {
+      animation: none;
+      transition-duration: 1ms;
+    }
+  }
+}

@@ -76,14 +76,14 @@ export default function StagePage() {
       <TopNav dark onReset={loadState} />
 
       <main className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-5 px-5 py-5 sm:px-10">
-        <section className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-night-line bg-night-2 px-5 py-4">
+        <section className="flex flex-wrap items-center justify-between gap-3 rounded-[20px] border border-night-line bg-night-2 px-5 py-4">
           <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
-            <h1 className="text-xl font-semibold tracking-tight text-white">성수 골목 관제</h1>
+            <h1 className="font-display text-2xl font-semibold tracking-tight text-white">성수 골목 관제</h1>
             <span className="rounded-full bg-night-3 px-3 py-1 text-xs font-medium tabular-nums text-night-ink-2">
               지금 {state?.campaign.simulatedTime ?? "19:30"} · 종료 {state?.campaign.endTime ?? "22:00"}
             </span>
             {state?.campaign.retentionRelayActive && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-accent/25 px-3 py-1 text-xs font-medium text-[#c2c2ff]">
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#f7bd2f]/18 px-3 py-1 text-xs font-semibold text-[#f7bd2f] ring-1 ring-[#f7bd2f]/35">
                 <Sparkles className="size-3" aria-hidden="true" />
                 3차 잔류 보너스 켜짐
               </span>
@@ -218,7 +218,7 @@ export default function StagePage() {
               </div>
               <div className="rounded-2xl border border-night-line bg-night-2 p-4">
                 <dt className="text-xs text-night-ink-3">3차 잔류</dt>
-                <dd className="mt-1.5 text-2xl font-semibold tabular-nums text-[#3ae89a]">
+                <dd className="mt-1.5 text-2xl font-semibold tabular-nums text-[#f7bd2f]">
                   {third}
                   <span className="ml-0.5 text-sm font-normal text-night-ink-2">팀</span>
                 </dd>
@@ -241,7 +241,7 @@ export default function StagePage() {
                 </p>
                 <h2 className="mt-1.5 text-base font-semibold leading-snug text-white">{latest.title}</h2>
                 <p className="mt-2 text-sm leading-relaxed text-night-ink-2">{latest.reasoning}</p>
-                <p className="mt-2.5 text-xs font-medium text-[#b3b3ff]">{latest.actionTaken}</p>
+                <p className="mt-2.5 text-xs font-semibold text-[#f7bd2f]">{latest.actionTaken}</p>
               </section>
             )}
 
