@@ -485,11 +485,13 @@ export async function runTimeJump21h(state: AppState): Promise<{ state: AppState
     backup.conditions = "21시 포차 만석 대체 · 22:30까지 운영";
   }
 
-  const completedCount = state.trips.filter((t) => t.stage === "redeemed_2nd").length;
-  const situationText = `21:00 중간 점검 - 2차 QR 인증 ${completedCount}건(목표의 40%). 포차(투다리)는 만석(9/9), 고깃집(연무장 숯불구이)은 한산(3/10). 성수 인근 저녁 팝업·공연이 22:00 종료 예정.`;
+  const completedCount = state.trips.filter(
+    (t) => t.stage === "redeemed_2nd" || t.stage === "redeemed_3rd"
+  ).length;
+  const situationText = `21:00 중간 점검 - 2차 QR 인증 ${completedCount}건(목표의 40%). 포차(투다리)는 만석(9/9), 고깃집(연무장 숯불구이)은 한산(3/10). 성수동 21시 이후 타 상권 이탈 위험 구간 진입 및 인근 행사 22:00 종료 예정.`;
 
   let reasoning =
-    "혜택 금액을 키우면 예산만 빨리 줄어듭니다. 지금 문제는 만석인 포차로 손님이 몰리는 것이므로 2차 추천을 한산한 고깃집(연무장 숯불구이)과 대체 가게(용용선생 마라도원)로 돌리고, 인근 행사 종료 시각에 맞춰 사장님이 동의한 범위인 22:30까지 연장합니다. 혜택 금액은 그대로 유지합니다.";
+    "혜택 금액을 키우면 예산만 빨리 줄어듭니다. 만석인 포차 대신 한산한 고깃집(연무장 숯불구이)과 대체 가게(용용선생 마라도원)로 동선을 돌리고 22:30까지 연장합니다. 동시에 21시 이후 다른 상권으로 빠져나가는 2차 손님을 붙잡기 위해 한산한 심야 3차 가게(와인바·심야식당) 잔류 릴레이 보너스를 동적으로 발동합니다.";
   let modelUsed = "fallback-deterministic";
 
   const client = getClient();
@@ -505,7 +507,7 @@ export async function runTimeJump21h(state: AppState): Promise<{ state: AppState
             content: `21:00 중간 점검 상황입니다:
 ${situationText}
 현재 성수 실시간 혼잡도: ${live.seongsu?.population?.congestLevel || "약간 붐빔"}, 남은 예산: ${(state.campaign.budgetLimitWon - state.campaign.budgetSpentWon).toLocaleString()}원.
-왜 고정 규칙처럼 '할인 확대'를 하지 않고, (1) 만석 포차를 빼고 한산한 연무장 숯불구이·용용선생으로 동선을 돌리며 (2) 22시 행사 종료에 맞춰 22:30까지 연장하는지 2~3문장으로 명쾌하게 판단 이유를 작성하세요. 긴 줄표(—) 금지.`,
+왜 고정 규칙처럼 '할인 확대'를 하지 않고, (1) 만석 포차를 빼고 한산한 연무장 숯불구이·용용선생으로 동선을 돌리며 (2) 22:30 연장 및 타 상권 이탈 방지를 위한 '3차 심야 잔류 릴레이 보너스'를 동적 발동하는지 2~3문장으로 명쾌하게 판단 이유를 작성하세요. 긴 줄표(—) 금지.`,
           },
         ],
       });
@@ -526,11 +528,11 @@ ${situationText}
     simTime: "21:00",
     phase: "adjust",
     authority,
-    title: "21:00 자율 조정: 할인 확대 대신 동선 전환 · 22:30 연장",
+    title: "21:00 자율 조정: 동선 전환 · 22:30 연장 · 3차 이탈 방지 릴레이 ON",
     situation: situationText,
     reasoning,
     actionTaken:
-      "투다리 2차 추천 일시 중단 -> 연무장 숯불구이·용용선생 마라도원 우선 배정, 종료 시각 22:00 -> 22:30 연장 (혜택 금액 동결, 예산 한도 내 단독 실행)",
+      "투다리 추천 제외 -> 연무장 숯불구이·용용선생 우선 배정, 22:30 연장 및 2차 완료 팀 대상 '3차 성수 잔류 릴레이 보너스' 동적 활성화 (예산 한도 내 단독 실행)",
     toolsUsed: ["fetch_realtime_place", "fetch_cultural_events", "adjust_campaign"],
     affectedStoreIds: ["store-6", "store-4", "store-7"],
   };
@@ -542,6 +544,7 @@ ${situationText}
       status: "adjusted_21h",
       simulatedTime: "21:00",
       endTime: "22:30",
+      retentionRelayActive: true,
     },
     stores: workingStores,
     decisions: [decision, ...state.decisions],
@@ -554,7 +557,10 @@ ${situationText}
  * 4) Next-morning net-incremental settlement report (Proposal page 3, 5, 7!)
  */
 export async function runGenerateSettlement(state: AppState): Promise<{ state: AppState; modelUsed: string }> {
-  const redeemed = state.trips.filter((t) => t.stage === "redeemed_2nd");
+  const redeemed = state.trips.filter(
+    (t) => t.stage === "redeemed_2nd" || t.stage === "redeemed_3rd"
+  );
+  const thirdRoundRetentions = state.trips.filter((t) => t.stage === "redeemed_3rd").length;
   const totalPrimary = Math.max(state.trips.length + 8, redeemed.length * 3); // simulate realistic 1차 check-ins alongside live scans
   const secondaryRedemptions = Math.max(redeemed.length, 6);
   const spentBenefitWon = redeemed.reduce((acc, t) => acc + t.benefitCostWon, 0) || state.campaign.budgetSpentWon;
@@ -643,6 +649,7 @@ export async function runGenerateSettlement(state: AppState): Promise<{ state: A
     remainingBudgetWon: Math.max(0, state.campaign.budgetLimitWon - spentBenefitWon),
     primaryCheckIns: totalPrimary,
     secondaryRedemptions,
+    thirdRoundRetentions,
     conversionRatePct,
     medianDwellMin,
     grossAlleySalesEstimateWon,

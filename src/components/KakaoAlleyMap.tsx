@@ -140,8 +140,10 @@ export function KakaoAlleyMap({
     const maps = window.kakao.maps;
     const storeById = new Map(stores.map((s) => [s.id, s]));
 
-    // Draw movement lines (glow underlayer + crisp gold top stroke)
-    const redeemed = trips.filter((t) => t.stage === "redeemed_2nd" && t.toStoreId);
+    // Draw movement lines (1st -> 2nd in gold, 2nd -> 3rd retention relay in emerald)
+    const redeemed = trips.filter(
+      (t) => (t.stage === "redeemed_2nd" || t.stage === "redeemed_3rd") && t.toStoreId
+    );
     redeemed.forEach((trip, idx) => {
       const from = storeById.get(trip.fromStoreId);
       const to = trip.toStoreId ? storeById.get(trip.toStoreId) : null;
@@ -167,6 +169,21 @@ export function KakaoAlleyMap({
       });
       line.setMap(mapRef.current);
       overlaysRef.current.push(line);
+
+      if (trip.stage === "redeemed_3rd" && trip.thirdStoreId) {
+        const third = storeById.get(trip.thirdStoreId);
+        if (third) {
+          const line3 = new maps.Polyline({
+            path: [new maps.LatLng(to.lat, to.lng), new maps.LatLng(third.lat, third.lng)],
+            strokeWeight: 4.5,
+            strokeColor: "#10b981",
+            strokeOpacity: 0.95,
+            strokeStyle: "solid",
+          });
+          line3.setMap(mapRef.current);
+          overlaysRef.current.push(line3);
+        }
+      }
     });
 
     // Draw clean, non-overlapping compact pins

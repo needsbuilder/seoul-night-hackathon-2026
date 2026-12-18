@@ -138,6 +138,61 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true, trip: completedTrip, state: saved });
     }
 
+    if (body.action === "redeem_3rd") {
+      const toStore = state.stores.find((s) => s.id === body.toStoreId);
+      if (!toStore) {
+        return NextResponse.json({ ok: false, error: "3차 가게를 찾을 수 없습니다." }, { status: 404 });
+      }
+      const bonusCost = 5000;
+      if (state.campaign.budgetSpentWon + bonusCost > state.campaign.budgetLimitWon) {
+        return NextResponse.json(
+          { ok: false, error: "상인회 예산 한도에 도달해 3차 릴레이 보너스가 종료되었습니다." },
+          { status: 400 }
+        );
+      }
+
+      const nextTrips = [...state.trips];
+      const idx = body.tripId
+        ? nextTrips.findIndex((t) => t.id === body.tripId)
+        : nextTrips.findIndex((t) => t.stage === "redeemed_2nd");
+
+      if (idx < 0) {
+        return NextResponse.json({ ok: false, error: "먼저 2차 QR 인증을 완료해 주세요." }, { status: 400 });
+      }
+
+      const thirdBenefitText = `성수 잔류 3차 릴레이 보너스 · ${toStore.defaultBenefit.split("(")[0].trim()} + 심야 웰컴 혜택`;
+      const updatedTrip = {
+        ...nextTrips[idx],
+        thirdStoreId: toStore.id,
+        thirdStoreName: toStore.name,
+        stage: "redeemed_3rd" as const,
+        thirdBenefitText,
+        benefitCostWon: nextTrips[idx].benefitCostWon + bonusCost,
+        estimatedSpendWon: nextTrips[idx].estimatedSpendWon + Math.round(toStore.avgTicket * 0.85),
+        thirdRedeemedAt: timeStr,
+        dwellMinutes: (nextTrips[idx].dwellMinutes || 35) + 38,
+      };
+      nextTrips[idx] = updatedTrip;
+
+      const nextStores = state.stores.map((s) =>
+        s.id === toStore.id
+          ? { ...s, usedTables: s.usedTables + 1, occupancy: Math.min(s.capacity, s.occupancy + 1) }
+          : s
+      );
+
+      const saved = await saveState({
+        ...state,
+        campaign: {
+          ...state.campaign,
+          budgetSpentWon: state.campaign.budgetSpentWon + bonusCost,
+        },
+        stores: nextStores,
+        trips: nextTrips,
+      });
+
+      return NextResponse.json({ ok: true, trip: updatedTrip, state: saved });
+    }
+
     return NextResponse.json({ ok: false, error: "Invalid action" }, { status: 400 });
   } catch (err) {
     console.error("/api/guest/visit error:", err);

@@ -155,14 +155,14 @@ export default function SettlementPage() {
               </div>
 
               <div className="flex flex-col justify-between rounded-3xl bg-[#f7f6f2] p-5 sm:col-span-3">
-                <div className="text-xs font-bold text-zinc-500">2차 연결 · 체류</div>
+                <div className="text-xs font-bold text-zinc-500">2차·3차 잔류 연결</div>
                 <div>
                   <div className="font-display tabular-nums text-2xl font-extrabold text-[#111318]">
                     {report.secondaryRedemptions}팀{" "}
                     <span className="text-sm font-bold text-amber-700">({report.conversionRatePct}%)</span>
                   </div>
                   <div className="mt-1 tabular-nums text-[11px] text-zinc-500">
-                    인증 간격 중앙값 {report.medianDwellMin}분
+                    3차 잔류 {report.thirdRoundRetentions ?? 0}팀 · 중앙 {report.medianDwellMin}분
                   </div>
                 </div>
               </div>
@@ -259,8 +259,11 @@ export default function SettlementPage() {
 
             {/* Next Plan Callout */}
             <section className="rounded-2xl bg-[#111318] p-5 text-white">
-              <div className="text-[11px] font-bold text-amber-400">2. 에이전트의 다음 주 계획 자동 반영 제안</div>
+              <div className="text-[11px] font-bold text-amber-400">2. 에이전트의 다음 주 계획 자동 반영 및 카드사 PoC 확장</div>
               <p className="mt-2 text-sm leading-relaxed text-zinc-200">{report.nextPlanRecommendation}</p>
+              <p className="mt-3 border-t border-white/10 pt-3 text-xs leading-relaxed text-zinc-400">
+                <strong className="text-amber-300">카드사 PoC 확장(BC·신한카드):</strong> 본선 이후 카드 결제망이 연동되면 POS 설치 없이도 상권 내 누적 10만·20만 원 도달 시 AI가 한산한 요일·이탈 시간대에만 동적 구간 페이백을 발동해 타 상권 이탈을 원천 차단합니다.
+              </p>
             </section>
           </div>
         )}

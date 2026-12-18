@@ -61,7 +61,9 @@ export default function StagePage() {
   }
 
   const latestDecision = state?.decisions?.[0];
-  const redeemedTrips = (state?.trips || []).filter((t) => t.stage === "redeemed_2nd");
+  const redeemedTrips = (state?.trips || []).filter(
+    (t) => t.stage === "redeemed_2nd" || t.stage === "redeemed_3rd"
+  );
   const acceptedCount = (state?.stores || []).filter((s) => s.role === "secondary" && s.status === "accepted").length;
   const seongsuPop = live?.seongsu?.population;
   const ttukseomPop = live?.ttukseom?.population;
@@ -94,6 +96,11 @@ export default function StagePage() {
               <span>
                 종료 <strong className="text-amber-400">{state?.campaign.endTime || "22:00"}</strong>
               </span>
+              {state?.campaign.retentionRelayActive && (
+                <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-300">
+                  3차 이탈방지 릴레이 ON
+                </span>
+              )}
             </div>
           </div>
 
@@ -350,9 +357,17 @@ export default function StagePage() {
                         <span className="font-extrabold text-amber-400">{t.guestCode}</span>
                         <span className="truncate">
                           {t.fromStoreName} → <strong className="text-white">{t.toStoreName}</strong>
+                          {t.stage === "redeemed_3rd" && t.thirdStoreName && (
+                            <>
+                              {" "}
+                              → <strong className="text-emerald-300">{t.thirdStoreName}</strong>
+                            </>
+                          )}
                         </span>
                       </div>
-                      <span className="ml-2 shrink-0 tabular-nums text-[11px] text-zinc-400">{t.redeemedAt}</span>
+                      <span className="ml-2 shrink-0 tabular-nums text-[11px] text-zinc-400">
+                        {t.stage === "redeemed_3rd" ? `3차 · ${t.thirdRedeemedAt}` : t.redeemedAt}
+                      </span>
                     </div>
                   ))}
 

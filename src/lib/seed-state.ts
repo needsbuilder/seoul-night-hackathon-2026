@@ -53,6 +53,7 @@ export function createInitialState(): AppState {
       requiresChairApproval: false,
       approvalReason: null,
       weatherMode: "clear",
+      retentionRelayActive: false,
       createdAt: now,
       updatedAt: now,
     },

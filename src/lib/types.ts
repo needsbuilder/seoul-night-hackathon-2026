@@ -43,6 +43,7 @@ export interface Campaign {
   requiresChairApproval: boolean;
   approvalReason: string | null;
   weatherMode: "clear" | "rain";
+  retentionRelayActive: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -77,12 +78,16 @@ export interface GuestTrip {
   fromStoreName: string;
   toStoreId?: string;
   toStoreName?: string;
-  stage: "checked_in_1st" | "redeemed_2nd";
+  thirdStoreId?: string;
+  thirdStoreName?: string;
+  stage: "checked_in_1st" | "redeemed_2nd" | "redeemed_3rd";
   benefitText?: string;
+  thirdBenefitText?: string;
   benefitCostWon: number;
   estimatedSpendWon: number;
   checkedInAt: string;
   redeemedAt?: string;
+  thirdRedeemedAt?: string;
   dwellMinutes?: number;
 }
 
@@ -94,6 +99,7 @@ export interface SettlementReport {
   remainingBudgetWon: number;
   primaryCheckIns: number;
   secondaryRedemptions: number;
+  thirdRoundRetentions: number;
   conversionRatePct: number;
   medianDwellMin: number;
   grossAlleySalesEstimateWon: number;
