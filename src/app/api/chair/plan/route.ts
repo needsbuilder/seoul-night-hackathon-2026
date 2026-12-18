@@ -3,6 +3,7 @@ import { runPlanCampaign } from "@/lib/agent";
 import { getState, saveState } from "@/lib/store";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
 export async function POST(req: Request) {
   try {

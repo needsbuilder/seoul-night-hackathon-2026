@@ -307,7 +307,6 @@ ${standbyStores.map((s) => `- ${s.id}: ${s.name} (${s.displayCategory}, 도보 $
 
       let resp = await client.chat.completions.create({
         model: MODEL_ID,
-        reasoning_effort: "low",
         messages,
         tools: AGENT_TOOLS.filter((t) =>
           ["fetch_realtime_place", "propose_terms", "send_owner_message"].includes(
@@ -407,7 +406,6 @@ ${standbyStores.map((s) => `- ${s.id}: ${s.name} (${s.displayCategory}, 도보 $
 
         resp = await client.chat.completions.create({
           model: MODEL_ID,
-          reasoning_effort: "low",
           messages,
         });
         msg = resp.choices[0]?.message;
