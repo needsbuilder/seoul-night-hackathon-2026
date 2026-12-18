@@ -82,6 +82,10 @@ try {
   await seen("60명이 문제없이 이용할 매장을 찾고 있어요");
   await click("바로 보기");
   await seen("60명이 덜 붐비게 먹을 10곳을 골랐어요");
+  await click("10곳에 제안 보내기");
+  await click("2곳 확정, 8곳 답변 대기");
+  await role("참가자");
+  await seen("지금 사용 가능한 매장 2곳");
   await role("사장님");
   await click("매장 등록");
   await p.locator("[name=name]").fill("시연 매장");

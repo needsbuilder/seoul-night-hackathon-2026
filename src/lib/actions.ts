@@ -26,6 +26,7 @@ import { recruit, plan } from "./planner";
 import { preference, respond } from "./negotiation";
 import { newShopCode, shopId } from "./seed";
 import { resolveVenue } from "./location";
+import { sampleReplies } from "./demo";
 import { VENUE } from "./seoul";
 export type Payload = Record<string, unknown>;
 export async function mutate(space: Space, a: Payload) {
@@ -150,6 +151,7 @@ export async function mutate(space: Space, a: Payload) {
         : "자유식권 " + issued(e) + "장 발행",
     );
     recruit(space, e);
+    sampleReplies(space, e);
     return;
   }
   if (a.action === "register") {
@@ -189,6 +191,7 @@ export async function mutate(space: Space, a: Payload) {
     const candidates = plan(space, e);
     check(candidates.length, "새로 제안할 매장이 없어요.");
     candidates.forEach((c) => invite(e, c));
+    sampleReplies(space, e);
     return;
   }
   if (a.action === "time") {

@@ -5,7 +5,7 @@ import { mutate } from "../src/lib/actions";
 import { finder } from "../src/lib/finder";
 import { plan } from "../src/lib/planner";
 import { crowding, basis } from "../src/lib/spread";
-import { kinds } from "../src/lib/market";
+import { accepted, balance, kinds, status } from "../src/lib/market";
 
 async function fresh(values: Record<string, unknown> = {}) {
   const space = seed(crypto.randomUUID());
@@ -107,4 +107,36 @@ test("다른 동네에는 성수 측정값을 쓰지 않고, 실시간 값이면
   } as never;
   assert.equal(finder(space, e).title[0], "지금 강남역");
   assert.equal(crowding(e, kinds[1]).samples, 0);
+});
+
+test("새 행사의 첫 제안은 업종이 다른 두 곳이 확정된 채로 시작하고 바로 식권을 쓸 수 있다", async () => {
+  for (const auto of [false, true]) {
+    const { space, e } = await fresh({ auto });
+    if (!auto) await mutate(space, { action: "sendPlan", event: e.id });
+    const done = accepted(e);
+    assert.equal(done.length, 2);
+    assert.equal(e.deals.filter((d) => status(e, d) === "답변 대기").length, 8);
+    assert.equal(sum(e.deals), 60);
+    const groups = finder(space, e).groups.filter((g) =>
+      g.rows.some((x) => done.some((d) => d.id === x.s.id)),
+    );
+    assert.equal(groups.length, 2);
+    const shop = space.shops.find((s) => s.id === done[0].id)!;
+    await mutate(space, {
+      action: "use",
+      event: e.id,
+      shop: shop.id,
+      code: shop.code,
+      ticket: "1",
+      amount: "8000",
+    });
+    assert.equal(balance(e, 1), e.price - 8000);
+  }
+});
+test("이미 확정된 매장이 있는 행사에서는 추가 제안이 저절로 확정되지 않는다", async () => {
+  const space = seed(crypto.randomUUID()),
+    e = space.events[0],
+    before = accepted(e).length;
+  await mutate(space, { action: "sendPlan", event: e.id });
+  assert.equal(accepted(e).length, before);
 });

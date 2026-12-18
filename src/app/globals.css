@@ -1398,9 +1398,45 @@ nav button {
   height: 11px;
   border-radius: 50%;
 }
+.finderGroup h3 span {
+  color: var(--dim);
+  font-size: 14px;
+  font-weight: 620;
+}
 .finderGroup h3 b {
   margin-left: auto;
   font-weight: 720;
+}
+.finderGroup em {
+  margin-left: 2px;
+  padding: 1px 7px;
+  border-radius: 7px;
+  background: #dff6ec;
+  color: #075f49;
+  font-size: 12px;
+  font-weight: 720;
+  font-style: normal;
+  animation: finder-agreed 0.36s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.finderAgreed {
+  animation: finder-agreed 0.36s cubic-bezier(0.3, 1.7, 0.5, 1);
+}
+.finderAgreed circle {
+  fill: #0f9d6b;
+  stroke: white;
+  stroke-width: 2.5;
+}
+.finderAgreed path {
+  fill: none;
+  stroke: white;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@keyframes finder-agreed {
+  from {
+    transform: scale(0);
+  }
 }
 .finderGroup > div {
   display: flex;
@@ -1408,7 +1444,7 @@ nav button {
   gap: 0 16px;
 }
 .finderGroup button {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   gap: 4px;
   min-height: 32px;

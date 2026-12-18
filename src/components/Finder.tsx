@@ -1,4 +1,11 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+} from "react";
 import { ArrowRight, RotateCcw, Send } from "lucide-react";
 import { finder, type Found } from "@/lib/finder";
 import { status, type EventData, type Shop } from "@/lib/market";
@@ -353,6 +360,30 @@ export function Finder() {
   }, [searching]);
 
   const deals = e.deals.filter((d) => d.status !== "declined");
+  // 새로 확정된 매장은 한 곳씩 차례로 표시한다.
+  const agreed = deals.filter((d) => d.status === "accepted");
+  const seen = useRef(agreed.length);
+  const [shown, setShown] = useState(agreed.length);
+  useLayoutEffect(() => {
+    const from = seen.current;
+    seen.current = agreed.length;
+    if (
+      agreed.length <= from ||
+      matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setShown(agreed.length);
+      return;
+    }
+    const timers = Array.from({ length: agreed.length - from }, (_, i) =>
+      setTimeout(() => setShown(from + i + 1), 900 + i * 1000),
+    );
+    return () => timers.forEach(clearTimeout);
+  }, [agreed.length]);
+  const confirmed = new Set(agreed.slice(0, shown).map((d) => d.id));
+  const waiting =
+    deals.filter((d) => status(e, d) === "답변 대기").length +
+    agreed.length -
+    confirmed.size;
   return (
     <section
       ref={root}
@@ -457,7 +488,7 @@ export function Finder() {
               className="finderPin"
               role="button"
               tabIndex={searching ? -1 : 0}
-              aria-label={`${s.name} ${p.row.count}명 배정, 상세 보기`}
+              aria-label={`${s.name} ${p.row.count}명 ${confirmed.has(s.id) ? "확정" : "배정"}, 상세 보기`}
               onClick={() => !searching && open("매장 상세", s)}
               onKeyDown={(ev) => {
                 if (searching || (ev.key !== "Enter" && ev.key !== " ")) return;
@@ -484,6 +515,16 @@ export function Finder() {
               >
                 {shortName(s)}
               </text>
+              {!searching && confirmed.has(s.id) && (
+                <g
+                  transform={`translate(${p.x + radius(n) * 0.78} ${p.y - radius(n) * 0.78})`}
+                >
+                  <g className="finderAgreed">
+                    <circle r="11" />
+                    <path d="M-4.5 .3l3.2 3.2L4.8-3.2" />
+                  </g>
+                </g>
+              )}
             </g>
           );
         })}
@@ -532,7 +573,8 @@ export function Finder() {
               <h3>
                 <i style={{ background: g.color }} />
                 {g.name}
-                <b>{g.count}명</b>
+                <span>{g.rows.length}곳</span>
+                <b>{g.count}명 배정</b>
               </h3>
               <small>
                 {g.reason} {g.sales}
@@ -541,6 +583,7 @@ export function Finder() {
                 {g.rows.map(({ s, count }) => (
                   <button key={s.id} onClick={() => open("매장 상세", s)}>
                     {shortName(s)} <b>{count}명</b>
+                    {confirmed.has(s.id) && <em>확정</em>}
                   </button>
                 ))}
               </div>
@@ -567,9 +610,10 @@ export function Finder() {
                   className="btn soft full"
                   onClick={() => go("운영 현황")}
                 >
-                  제안한 {deals.length}곳 중{" "}
-                  {deals.filter((d) => status(e, d) === "답변 대기").length}곳
-                  답변 대기
+                  <span aria-live="polite">
+                    {confirmed.size > 0 && `${confirmed.size}곳 확정, `}
+                    {waiting}곳 답변 대기
+                  </span>
                   <ArrowRight />
                 </button>
               )
