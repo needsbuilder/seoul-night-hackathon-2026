@@ -60,7 +60,7 @@ test("정산 우려에 조건 제시 후 매장 확인, 시간과 인원 제한,
   await assert.rejects(send("use", 3, { ticket: "25", code: "000000" }));
   for (let i = 25; i <= 32; i++) await use(i);
   assert.equal(status(e, d), "인원 마감");
-  assert.equal(e.uses.filter((u) => u.shop === d.id).length * e.price, 120000);
+  assert.equal(e.uses.filter((u) => u.shop === d.id).length * e.price, 240000);
   await assert.rejects(use(33));
   await assert.rejects(
     send("use", 0, { ticket: "25", code: space.shops[0].code }),
@@ -71,10 +71,10 @@ test("자동 섭외, 거절 후 대체 및 중복 제안 방지", async () => {
   const { space, e, send } = fixture();
   assert.equal(gap(e), 25);
   await send("auto");
-  assert.equal(e.deals[5].count, 7);
-  assert.ok(!rank(space, e).find((x) => x.s.id === e.deals[5].id));
+  assert.equal(e.deals[7].count, 7);
+  assert.ok(!rank(space, e).find((x) => x.s.id === e.deals[7].id));
   await send("decline");
-  assert.ok(e.deals.length >= 7);
+  assert.ok(e.deals.length >= 9);
   assert.equal(new Set(e.deals.map((d) => d.id)).size, e.deals.length);
 });
 test("매장이 직접 신청한 경우 승인 필요", async () => {
@@ -155,7 +155,7 @@ test("12명 제안을 8명으로 확정하면 나머지 4명만 추가 섭외", 
   await send("auto");
   assert.equal(e.deals[3].count, 12);
   await send("terms", 3, { from: "21:00", until: "00:00", count: "8" });
-  assert.equal(e.deals.length, 7);
+  assert.equal(e.deals.length, 9);
   assert.equal(e.deals.at(-1)?.count, 4);
   assert.equal(e.deals.at(-1)?.status, "invited");
 });
@@ -183,7 +183,7 @@ test("자유 문장 분류 결과는 허용 항목으로 제한하고 오류 시
     await send("plan", 0, { text: "가까운 곳" });
     assert.equal(e.preference?.mode, "기본 규칙");
     assert.equal(e.preference?.criterion, "가까운 거리");
-    assert.equal(space.events[0].uses.length, 24);
+    assert.equal(space.events[0].uses.length, 35);
   } finally {
     globalThis.fetch = previous;
     if (key == null) delete process.env.OPENAI_API_KEY;
@@ -200,7 +200,7 @@ test("복합 협상(시작·종료 시각 + 인원 + 정산 우려)을 함께 �
   assert.equal(d.draft?.until, 1380);
   assert.equal(d.draft?.count, 6);
   assert.match(d.messages.at(-1)!.text, /21:00 ~ 23:00/);
-  assert.match(d.messages.at(-1)!.text, /90,000원/);
+  assert.match(d.messages.at(-1)!.text, /180,000원/);
 
   await send("chat", 3, {
     text: "정산이 좀 걱정되는데 9시부터 5명만 먼저 받아볼게요",
@@ -208,7 +208,7 @@ test("복합 협상(시작·종료 시각 + 인원 + 정산 우려)을 함께 �
   assert.equal(d.draft?.from, 1260);
   assert.equal(d.draft?.count, 5);
   assert.match(d.messages.at(-1)!.text, /2026-12-23/);
-  assert.match(d.messages.at(-1)!.text, /75,000원/);
+  assert.match(d.messages.at(-1)!.text, /150,000원/);
 });
 
 test("서울 열린데이터 2종 결합(실시간 스냅샷, 야간 매출 공백) 및 상권 전환", () => {

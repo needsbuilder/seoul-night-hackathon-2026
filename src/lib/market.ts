@@ -63,6 +63,8 @@ export type EventData = {
     mode: string;
   };
   auto: boolean;
+  /** 시연용 사용 기록이 있는 식권. 참가자 화면을 열면 먼저 보여준다 */
+  sample?: number;
   deals: Deal[];
   uses: Use[];
   logs: { time: number; text: string; at?: number }[];

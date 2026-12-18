@@ -27,7 +27,7 @@ function Create() {
     newEvent = modal === "새 행사 등록";
   const [venueText, setVenueText] = useState(e.venue || "KT&G 상상플래닛"),
     [people, setPeople] = useState("60"),
-    [price, setPrice] = useState("15000");
+    [price, setPrice] = useState("30000");
   const budget = Number(people) * Number(price);
   const areaOptions = Array.from(
     new Set([

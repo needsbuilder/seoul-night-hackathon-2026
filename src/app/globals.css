@@ -1535,7 +1535,6 @@ nav button {
 }
 .walletBar {
   display: flex;
-  gap: 2px;
   height: 22px;
   margin: 16px 0 8px;
   border-radius: 8px;
@@ -1545,13 +1544,14 @@ nav button {
 .walletBar i {
   flex: none;
   background: #c9cede;
+  box-shadow: inset -2px 0 white;
 }
 .walletBar i:nth-child(even) {
   background: #dde1ec;
 }
 .walletBar i.rest {
-  flex: 0 1 auto;
   background: var(--purple);
+  box-shadow: none;
 }
 .walletEnds {
   color: var(--dim);

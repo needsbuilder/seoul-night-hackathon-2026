@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import {
+  balance,
   issued,
   shopsFor,
   status,
@@ -64,12 +65,12 @@ export default function Home() {
     if (started.current) return;
     started.current = true;
     const q = new URLSearchParams(location.search);
-    const id = q.get("space") || localStorage.getItem("voucher-space-v4");
+    const id = q.get("space") || localStorage.getItem("voucher-space-v5");
     const init = id ? api(undefined, id) : api({ action: "start" });
     init
       .then((data) => {
         if (!data) return;
-        localStorage.setItem("voucher-space-v4", data.id);
+        localStorage.setItem("voucher-space-v5", data.id);
         const event =
           data.events.find(
             (x) =>
@@ -129,7 +130,7 @@ export default function Home() {
             <button
               className="btn"
               onClick={() => {
-                localStorage.removeItem("voucher-space-v4");
+                localStorage.removeItem("voucher-space-v5");
                 location.href = "/";
               }}
             >
@@ -153,6 +154,7 @@ export default function Home() {
     space.shops[0];
   const actual =
     ticket ||
+    (e.sample && balance(e, e.sample) > 0 ? e.sample : 0) ||
     Array.from({ length: issued(e) }, (_, i) => i + 1).find(
       (n) => !e.uses.some((u) => u.ticket === n),
     ) ||
