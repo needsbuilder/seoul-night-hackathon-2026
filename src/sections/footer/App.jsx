@@ -66,7 +66,7 @@ export default function App() {
                 데이터 출처: 서울 열린데이터광장(생활인구 250m OA-23016, 실시간 도시데이터, 상권분석 추정매출, 서울
                 따릉이) · 공공누리 출처 표기 준수
               </p>
-              <p>2026 서울 야간경제 활성화 해커톤 (Dopamine Seoul 24) 본선 · 팀 needslab (권용범 · 이아현 · 최웅준)</p>
+              <p>2026 서울 야간경제 활성화 해커톤 (Dopamine Seoul 24) 본선 · 팀 needslab</p>
             </div>
           </div>
 
