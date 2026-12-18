@@ -26,7 +26,13 @@ export function seed(id: string): Space {
       id: shopId(),
       info,
       name: info.name,
-      kind: kinds[["한식", "고깃집"].includes(info.category) ? 0 : 1],
+      kind: kinds[
+        info.category === "카페"
+          ? 2
+          : ["한식", "고깃집"].includes(info.category)
+            ? 0
+            : 1
+      ],
       area: areas[0],
       distance: info.distance,
       max: [15, 10, 10, 12, 10, 8, 8, 10, 12, 14][i],

@@ -1,7 +1,7 @@
 import { createContext, useContext, type FormEvent } from "react";
 import { type Space, type Shop, type EventData } from "@/lib/market";
 /** 이 브라우저가 쓰는 시연 공간의 저장 이름. 시연 기록이 바뀌면 올린다 */
-export const SPACE_KEY = "voucher-space-v5";
+export const SPACE_KEY = "voucher-space-v6";
 export type Page =
   "운영 현황" | "매장 찾기" | "정산 관리" | "사장님" | "참가자";
 export type Modal =

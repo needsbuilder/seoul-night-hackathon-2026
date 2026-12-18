@@ -21,19 +21,23 @@ type Spot = {
   ty: number;
   anchor: "start" | "middle" | "end";
 };
-const shortName = (s: Shop) =>
-  s.name
+const shortName = (s: Shop) => {
+  const short = s.name
     .replace(
       /\s*(성수역점|성수점|성수|홍대점|홍대본점|홍대입구역직영점|강남점|삼성점|여의도점)$/,
       "",
     )
     .slice(0, 10);
+  // 영문 약자만 남으면 지점 이름까지 적는다.
+  return /^[A-Z]{2,4}$/.test(short) ? s.name : short;
+};
 const radius = (n: number) => 13 + Math.sqrt(n) * 2.4;
 // 성수 시범 매장은 서로 붙어 있어 핀과 이름 자리를 손으로 맞췄다. [핀x, 핀y, 글자x, 글자y, 정렬]
 const tuned: Record<string, [number, number, number, number, Spot["anchor"]]> = {
   "꿉당 성수": [-17, 0, -21, 6, "end"],
-  "멘츠루 성수": [17, -2, 21, -8, "start"],
-  Tenba: [-15, 9, -22, 10, "end"],
+  "멘츠루 성수": [14, 12, 0, 35, "middle"],
+  "RSG 성수": [12, -16, -6, -36, "middle"],
+  정든식당: [32, 28, 23, 8, "start"],
   "Casa Agio": [15, -4, 0, -22, "middle"],
   "멘노아지 성수점": [0, -6, -20, 2, "end"],
   "육전국밥 성수역점": [0, 0, -20, 6, "end"],
@@ -517,7 +521,7 @@ export function Finder() {
               </text>
               {!searching && confirmed.has(s.id) && (
                 <g
-                  transform={`translate(${p.x + radius(n) * 0.78} ${p.y - radius(n) * 0.78})`}
+                  transform={`translate(${p.x + radius(n) * 0.6 + 8} ${p.y - radius(n) * 0.6 - 8})`}
                 >
                   <g className="finderAgreed">
                     <circle r="11" />

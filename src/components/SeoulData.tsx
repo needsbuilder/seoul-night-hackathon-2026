@@ -60,12 +60,12 @@ export function AlleyMap() {
   > = {
     "꿉당 성수": { pinDx: -5, tx: -12, ty: -10, anchor: "end" },
     "멘츠루 성수": { pinDx: 6, tx: 12, ty: -10, anchor: "start" },
-    Tenba: { tx: -12, ty: 14, anchor: "end" },
+    "RSG 성수": { pinDx: -4, tx: 0, ty: -13, anchor: "middle" },
     "Casa Agio": { tx: 0, ty: 20, anchor: "middle" },
     "멘노아지 성수점": { tx: -11, ty: -9, anchor: "end" },
     "육전국밥 성수역점": { tx: 12, ty: 4, anchor: "start" },
     "백옥 성수": { tx: -12, ty: 4, anchor: "end" },
-    성수다락: { tx: -12, ty: 4, anchor: "end" },
+    정든식당: { pinDx: 15, tx: 12, ty: 4, anchor: "start" },
     키키: { tx: 12, ty: 4, anchor: "start" },
     "뼈탄집 성수역점": { tx: 0, ty: -13, anchor: "middle" },
   };

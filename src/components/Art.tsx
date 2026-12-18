@@ -138,7 +138,8 @@ export function Dish({ shop: s }: { shop: Shop }) {
   const meat = cat === "고깃집",
     fish = cat === "이자카야",
     noodle = cat.includes("라멘"),
-    western = cat === "양식";
+    western = cat === "양식",
+    cafe = cat.includes("카페");
   return (
     <svg aria-hidden="true" viewBox="0 0 54 54" className="dish">
       <rect
@@ -150,11 +151,13 @@ export function Dish({ shop: s }: { shop: Shop }) {
             ? "#ffebe0"
             : fish
               ? "#e3edfc"
-              : western
-                ? "#eae6ff"
-                : noodle
-                  ? "#ffeecd"
-                  : "#def2eb"
+              : cafe
+                ? "#f9e8f2"
+                : western
+                  ? "#eae6ff"
+                  : noodle
+                    ? "#ffeecd"
+                    : "#def2eb"
         }
       />
       <ellipse cx="27" cy="40" rx="16" ry="3" fill="#24172c" opacity=".12" />
@@ -200,6 +203,26 @@ export function Dish({ shop: s }: { shop: Shop }) {
               />
             </g>
           ))}
+        </g>
+      ) : cafe ? (
+        <g>
+          <ellipse cx="26" cy="39" rx="17" ry="4" fill="#fff" />
+          <path
+            d="M37 25q9-1 8 5t-11 5"
+            fill="none"
+            stroke="#8f2f6f"
+            strokeWidth="3"
+          />
+          <path d="M12 22h27q0 12-6 16H18q-6-4-6-16" fill="#b5368a" />
+          <ellipse cx="25.5" cy="22" rx="13.5" ry="4" fill="#fff" />
+          <ellipse cx="25.5" cy="22" rx="11" ry="2.8" fill="#6b4030" />
+          <path
+            d="M21 15q-3-3 0-6m9 6q-3-3 0-6"
+            fill="none"
+            stroke="#d9a3c6"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
         </g>
       ) : western ? (
         <g>

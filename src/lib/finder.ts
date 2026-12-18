@@ -13,6 +13,7 @@ import { plan } from "./planner";
 import { basis, openShops, type Share } from "./spread";
 
 const types = [
+  { name: "카페", color: "#b5368a", match: /카페|커피/ },
   { name: "주점", color: "#6045e5", match: /이자카야|주점/ },
   { name: "양식", color: "#0b8a69", match: /양식/ },
   { name: "라멘", color: "#1f6fd6", match: /라멘/ },

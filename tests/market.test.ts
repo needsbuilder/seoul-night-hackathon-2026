@@ -40,7 +40,8 @@ test("팀 조사 자료와 심야 마감", () => {
   e.now = 1500;
   assert.equal(slots(e, space.shops[2])?.until, 1560);
   assert.equal(slots(e, space.shops[3])?.until, 1620);
-  assert.equal(slots(e, space.shops[9]), undefined);
+  assert.equal(slots(e, space.shops[9])?.until, 1560);
+  assert.equal(slots(e, space.shops[0]), undefined);
 });
 test("정산 우려에 조건 제시 후 매장 확인, 시간과 인원 제한, 중복 방지", async () => {
   const { space, e, send } = fixture();
@@ -143,8 +144,10 @@ test("혼밥 조건은 2인 이상 매장을 제외하고 협의 중 인원을 �
     mode: "기본 규칙",
     criterion: localCriterion("혼밥으로"),
   };
+  const pair = space.shops.at(-1)!;
+  pair.info = { ...pair.info!, note: "2인 이상" };
   const candidates = plan(space, e);
-  assert.ok(!candidates.find((c) => c.s.name === "Tenba"));
+  assert.ok(!candidates.find((c) => c.s === pair));
   assert.equal(
     candidates.reduce((n, c) => n + c.count, 0),
     7,

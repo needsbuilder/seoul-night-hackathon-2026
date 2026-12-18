@@ -39,15 +39,16 @@ test("새 행사 60명을 시안과 같은 인원으로 나누고 문구를 보�
   assert.deepEqual(
     f.groups.map((g) => [g.name, g.count]),
     [
-      ["주점", 22],
-      ["양식", 12],
-      ["라멘", 6],
-      ["한식·고깃집", 20],
+      ["카페", 13],
+      ["주점", 10],
+      ["양식", 7],
+      ["라멘", 7],
+      ["한식·고깃집", 23],
     ],
   );
   assert.match(f.groups[0].reason, /가장 한산/);
-  assert.match(f.groups[3].reason, /가장 붐벼/);
-  assert.match(f.groups[2].reason, /21:30에는 닫아/);
+  assert.match(f.groups[4].reason, /가장 붐벼/);
+  assert.match(f.groups[3].reason, /21:30에는 닫아/);
   // 위 요약은 붐볐다고 하는데 목록은 한산하다고 하지 않는다.
   assert.ok(plan(space, e).every((c) => !/실시간/.test(c.reason)));
   assert.equal(sum(f.used), 60);
@@ -109,12 +110,15 @@ test("다른 동네에는 성수 측정값을 쓰지 않고, 실시간 값이면
   assert.equal(crowding(e, kinds[1]).samples, 0);
 });
 
-test("새 행사의 첫 제안은 업종이 다른 두 곳이 확정된 채로 시작하고 바로 식권을 쓸 수 있다", async () => {
+test("새 행사의 첫 제안은 RSG 성수와 정든식당이 확정된 채로 시작하고 바로 식권을 쓸 수 있다", async () => {
   for (const auto of [false, true]) {
     const { space, e } = await fresh({ auto });
     if (!auto) await mutate(space, { action: "sendPlan", event: e.id });
     const done = accepted(e);
-    assert.equal(done.length, 2);
+    assert.deepEqual(
+      done.map((d) => space.shops.find((s) => s.id === d.id)!.name).sort(),
+      ["RSG 성수", "정든식당"],
+    );
     assert.equal(e.deals.filter((d) => status(e, d) === "답변 대기").length, 8);
     assert.equal(sum(e.deals), 60);
     const groups = finder(space, e).groups.filter((g) =>
@@ -139,4 +143,17 @@ test("이미 확정된 매장이 있는 행사에서는 추가 제안이 저절�
     before = accepted(e).length;
   await mutate(space, { action: "sendPlan", event: e.id });
   assert.equal(accepted(e).length, before);
+});
+test("두 곳이 없는 동네에서는 업종이 다른 두 곳이 확정된다", async () => {
+  const { space, e } = await fresh();
+  for (const s of space.shops)
+    if (["RSG 성수", "정든식당"].includes(s.name)) s.name += " 옆집";
+  await mutate(space, { action: "sendPlan", event: e.id });
+  const done = accepted(e).map((d) => d.id);
+  assert.equal(done.length, 2);
+  assert.equal(
+    finder(space, e).groups.filter((g) => g.rows.some((x) => done.includes(x.s.id)))
+      .length,
+    2,
+  );
 });

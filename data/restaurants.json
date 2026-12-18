@@ -78,17 +78,17 @@
     "place": "ChIJH1XKTgClfDURoVQ8VFB131U"
   },
   {
-    "category": "양식",
-    "name": "성수다락",
-    "distance": 240,
-    "fri": "11:30~21:15",
-    "sat": "11:00~21:15",
-    "menu": "다락 오므라이스, 크랩 리조또, 로제 미트소스",
-    "note": "한식 퓨전 양식. 웨이팅이 있어 일찍 가기",
-    "address": "서울 성동구 뚝섬로9길 20 2층",
-    "lat": 37.5398972,
-    "lng": 127.0562192,
-    "place": "ChIJbS0WnoulfDUROvcR0nVjN18"
+    "category": "한식",
+    "name": "정든식당",
+    "distance": 167,
+    "fri": "11:00~22:00",
+    "sat": "12:00~22:00",
+    "menu": "정든국수, 정든보쌈정식, 투뿔 한우 육회비빔밥",
+    "note": "지리산 흑돼지를 올린 국수가 대표 메뉴. 평일 브레이크타임 15:00~17:00",
+    "address": "서울 성동구 연무장15길 11 C동 2층",
+    "lat": 37.5428217,
+    "lng": 127.058906,
+    "place": "https://www.google.com/maps/search/?api=1&query=%EC%A0%95%EB%93%A0%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A515%EA%B8%B8%2011"
   },
   {
     "category": "양식",
@@ -117,16 +117,16 @@
     "place": "ChIJMZ0MiL2lfDUR8ENoEV0PbDs"
   },
   {
-    "category": "이자카야",
-    "name": "Tenba",
-    "distance": 393,
-    "fri": "17:30~24:00",
-    "sat": "17:30~24:00",
-    "menu": "숙성회 모둠, 고등어 봉초밥, 전복찜",
-    "note": "2인 이상, 캐치테이블 예약(국내 번호 필요)",
-    "address": "서울 성동구 연무장길 41-22 1층",
-    "lat": 37.5432938,
-    "lng": 127.0542181,
-    "place": "ChIJyXPQPVilfDUR2NBIxY6Rdhw"
+    "category": "카페",
+    "name": "RSG 성수",
+    "distance": 167,
+    "fri": "11:00~02:00",
+    "sat": "11:00~02:00",
+    "menu": "아메리카노, 카페라떼, R라떼",
+    "note": "바이크 용품도 함께 파는 라이더 카페",
+    "address": "서울 성동구 연무장15길 11 C동 110호",
+    "lat": 37.5428217,
+    "lng": 127.058906,
+    "place": "https://www.google.com/maps/search/?api=1&query=RSG%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A515%EA%B8%B8%2011"
   }
 ]
