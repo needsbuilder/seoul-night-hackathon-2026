@@ -421,8 +421,7 @@ export function Directory() {
       </div>
       {!rows.length && <p>검색 결과가 없어요.</p>}
       <small>
-        실제 매장 정보에 시연용 수용 인원과 제휴 상태를 적용했습니다. 거리는
-        직선 기준입니다.
+        거리는 직선 기준입니다.
       </small>
     </section>
   );
@@ -625,7 +624,7 @@ export function Plan() {
           className="btn primary"
           disabled={busy || text !== (e.preference?.text || "")}
           onClick={() =>
-            run("sendPlan", {}, "시연 공간 안에서만 제안을 보냈어요.")
+            run("sendPlan", {}, `${candidates.length}곳에 제안을 보냈어요.`)
           }
         >
           {candidates.length}곳에 제안 보내기
@@ -634,7 +633,7 @@ export function Plan() {
         <small>새로 제안할 매장이 없어요.</small>
       )}
       <small>
-        매장을 눌러 제안 조건을 확인할 수 있어요. 실제 매장에 연락하지 않습니다.
+        매장을 눌러 제안 조건을 확인할 수 있어요.
       </small>
     </>
   );

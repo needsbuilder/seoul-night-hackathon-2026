@@ -15,7 +15,7 @@ export type Modal =
   | "식권 사용"
   | "데이터 출처"
   | "매장 QR"
-  | "시연 안내"
+  | "이용 안내"
   | "활동 기록"
   | "섭외 계획";
 export type App = {

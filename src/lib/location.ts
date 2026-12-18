@@ -249,7 +249,7 @@ export async function resolveVenue(
           fri: `11:00~${closeLabel}`,
           sat: `11:00~${closeLabel}`,
           menu: leafMenu,
-          note: "카카오맵 실시간 조회 매장 (영업시간·수용인원은 시연 기준)",
+          note: "카카오맵 실시간 조회 매장 (영업시간·최대 인원은 예시)",
           address: item.road_address_name || item.address_name || poi.name,
           lat: Number(item.y),
           lng: Number(item.x),

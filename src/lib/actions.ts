@@ -135,7 +135,7 @@ export async function mutate(space: Space, a: Payload) {
     );
     check(
       issued(e) > 0 && issued(e) <= 500,
-      "시연 행사당 식권 1 ~ 500장을 발행할 수 있어요.",
+      "행사당 식권 1 ~ 500장을 발행할 수 있어요.",
     );
     if (!resolved || resolved.useCuratedSeongsu) {
       check(

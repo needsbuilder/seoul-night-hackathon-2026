@@ -16,7 +16,7 @@ try {
   await click("추천 섭외안 보기");
   await seen("기본 추천 · 1곳");
   await click("1곳에 제안 보내기");
-  await seen("시연 공간 안에서만 제안을 보냈어요.");
+  await seen("1곳에 제안을 보냈어요.");
   await role("사장님");
   await click("정산은 믿어도 되나요?");
   await p.getByText(/부담되시면/).waitFor();

@@ -134,7 +134,7 @@ export default function Home() {
                 location.href = "/";
               }}
             >
-              새 시연 열기
+              새로 열기
             </button>
           </>
         ) : (
@@ -266,9 +266,9 @@ export default function Home() {
           <div className="tools">
             <button
               className="icon"
-              title="시연 안내"
-              aria-label="시연 안내"
-              onClick={() => open("시연 안내")}
+              title="이용 안내"
+              aria-label="이용 안내"
+              onClick={() => open("이용 안내")}
             >
               <HelpCircle />
             </button>
@@ -385,7 +385,7 @@ export default function Home() {
           <Guest />
         )}
         <footer>
-          시연용 공간입니다. 실제 제휴나 송금이 이루어지지 않습니다.{" "}
+          서울 열린데이터광장의 공공데이터를 사용합니다.{" "}
           <button onClick={() => open("데이터 출처")}>데이터 출처</button>
         </footer>
       </main>

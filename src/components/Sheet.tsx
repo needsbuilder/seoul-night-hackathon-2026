@@ -183,7 +183,7 @@ function Create() {
         </>
       ) : (
         <small>
-          등록한 매장은 시연 공간에 공개되고 조건이 맞는 행사 제안을 받을 수
+          등록한 매장은 운영진에게 공개되고 조건이 맞는 행사 제안을 받을 수
           있어요.
         </small>
       )}
@@ -267,9 +267,6 @@ function Detail() {
         이 매장 사장님으로 보기
         <ArrowRight />
       </button>
-      <small>
-        제휴 여부와 인원은 시연용입니다. 실제 매장으로 발송되지 않습니다.
-      </small>
     </>
   );
 }
@@ -451,7 +448,7 @@ export function Sheet({ error }: { error: string }) {
           {modal === "식권 사용" && <Redeem />}
           {modal === "공유하기" && <Share />}
           {modal === "활동 기록" && <Timeline all />}
-          {modal === "시연 안내" && (
+          {modal === "이용 안내" && (
             <>
               <h3>행사와 성수 골목 매장을 AI로 연결해요</h3>
               <p>
@@ -477,8 +474,7 @@ export function Sheet({ error }: { error: string }) {
                 </li>
               </ol>
               <small>
-                상단에서 역할을 자유롭게 전환하며 전체 흐름을 체험해 볼 수
-                있어요.
+                상단에서 역할을 바꿔 가며 전체 흐름을 볼 수 있어요.
               </small>
               <button
                 className="btn primary"
@@ -491,7 +487,7 @@ export function Sheet({ error }: { error: string }) {
                   )
                 }
               >
-                사장님 AI 협상 체험하기
+                사장님 AI 협상 보기
               </button>
               <button
                 className="btn"
@@ -506,7 +502,7 @@ export function Sheet({ error }: { error: string }) {
                   location.href = "/";
                 }}
               >
-                별도 공간에서 시연 다시 시작
+                처음부터 다시 시작
               </button>
             </>
           )}
@@ -558,10 +554,17 @@ export function Sheet({ error }: { error: string }) {
               <div className="sourceBlock">
                 <b>팀 현장 조사(성수 10곳) · 카카오 로컬 API(서울 전역)</b>
                 <p>
-                  기본 시연은 팀 현장 조사 ‘성수 상상플래닛 근처 맛집’ 10곳
+                  기본 매장은 팀 현장 조사 ‘성수 상상플래닛 근처 맛집’ 10곳
                   (2026.12.18 Google 지도 조회)을 쓰며, 새 행사에 서울 다른
                   장소를 입력하면 카카오 로컬 API로 주변 실제 음식점을 자동
                   조회합니다.
+                </p>
+              </div>
+              <div className="sourceBlock">
+                <b>예시 값</b>
+                <p>
+                  매장별 최대 인원, 제휴 상태와 답변, 식권 사용 기록은 예시
+                  값입니다. 실제 매장에 제안을 보내거나 송금하지 않습니다.
                 </p>
               </div>
               <small>

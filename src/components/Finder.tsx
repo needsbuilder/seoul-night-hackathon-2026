@@ -598,7 +598,7 @@ export function Finder() {
                 className="btn primary full"
                 disabled={busy}
                 onClick={() =>
-                  run("sendPlan", {}, "시연 공간 안에서만 제안을 보냈어요.")
+                  run("sendPlan", {}, `${f.pending}곳에 제안을 보냈어요.`)
                 }
               >
                 <Send />
@@ -628,7 +628,7 @@ export function Finder() {
           : `, ${seoulMeta.citydata.collectedFrom.slice(0, 16).replace("T", " ")}~${seoulMeta.citydata.lastUpdated.slice(11, 16)} 수집`}
         ), {seoulMeta.sales.name}({seoulMeta.sales.id},{" "}
         {seoulMeta.sales.quarter}). 한산한 정도는 동네와 업종 단위로 추정한
-        값이고, 매장별 최대 인원은 시연용 값입니다.
+        값입니다.
       </small>
     </section>
   );

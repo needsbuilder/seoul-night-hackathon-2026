@@ -322,9 +322,9 @@ export function Guest() {
     <div className="stack">
       <Wallet />
       <label className="row">
-        시연 참가자
+        식권 번호
         <select
-          aria-label="시연 참가자"
+          aria-label="식권 번호"
           value={ticket}
           onChange={(ev) => pick(Number(ev.target.value))}
         >

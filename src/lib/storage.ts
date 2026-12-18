@@ -12,7 +12,7 @@ export class Conflict extends Error {}
 export async function read(id: string): Promise<Space> {
   check(
     typeof id === "string" && /^[a-f0-9-]{36}$/.test(id),
-    "잘못된 체험 링크예요.",
+    "잘못된 링크예요.",
   );
   if (db) {
     const [row] = await db`SELECT payload FROM voucher_spaces WHERE id=${id}`;

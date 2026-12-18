@@ -10,7 +10,7 @@ export async function GET(req: Request) {
       ? new Response(null, { status: 204 })
       : Response.json(s);
   } catch {
-    return fail("체험 공간을 찾을 수 없어요.", 404);
+    return fail("공간을 찾을 수 없어요.", 404);
   }
 }
 export async function POST(req: Request) {
