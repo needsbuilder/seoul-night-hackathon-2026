@@ -1,7 +1,8 @@
 import { useEffect, useState, useRef } from "react";
 import { Camera, Copy } from "lucide-react";
-import { amount, balance } from "@/lib/market";
+import { amount, balance, clock } from "@/lib/market";
 import { useApp } from "./context";
+import { Dish } from "./Art";
 export function QR({ value }: { value: string }) {
   const [url, set] = useState("");
   useEffect(() => {
@@ -71,14 +72,52 @@ export function Share() {
 export function codeFor(id: string, event: string, shop: string, code: string) {
   return ["alley", id, event, shop, code].join("/");
 }
+/** 금액을 넣고 매장 직원에게 보여주면 직원이 눌러 확인한다. 매장 QR 스캔도 같은 확인이다 */
 export function Redeem() {
   const { s, space, e, ticket, busy, run } = useApp();
   const left = balance(e, ticket);
   const [sum, setSum] = useState(0),
-    [code, set] = useState(""),
+    [showing, show] = useState(false),
+    [ready, setReady] = useState(false),
+    [stamped, stamp] = useState(false),
     [scan, start] = useState(false),
     [hint, warn] = useState("");
-  const video = useRef<HTMLVideoElement>(null);
+  const video = useRef<HTMLVideoElement>(null),
+    locked = useRef(false);
+  // 도장이 찍히는 동안 화면이 새로 고쳐져도 최신 상태로 보낸다
+  const latest = useRef(run);
+  useEffect(() => {
+    latest.current = run;
+  });
+  // 금액 화면에서 두 번 눌러도 확인까지 이어지지 않게 잠시 막는다
+  useEffect(() => {
+    if (!showing) return;
+    const timer = setTimeout(() => setReady(true), 450);
+    return () => {
+      clearTimeout(timer);
+      setReady(false);
+    };
+  }, [showing]);
+  async function confirm() {
+    if (locked.current) return;
+    locked.current = true;
+    start(false);
+    stamp(true);
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      await new Promise((done) => setTimeout(done, 900));
+    const ok = await latest.current("use", {
+      ticket: String(ticket),
+      code: s.code,
+      amount: String(sum),
+    });
+    if (ok) return;
+    locked.current = false;
+    stamp(false);
+  }
+  const scanned = useRef(confirm);
+  useEffect(() => {
+    scanned.current = confirm;
+  });
   useEffect(() => {
     if (!scan) return;
     let active = true,
@@ -108,14 +147,13 @@ export function Redeem() {
           const result = jsqr(ctx.getImageData(0, 0, w, h).data, w, h);
           if (!result) return;
           if (result.data === codeFor(space.id, e.id, s.id, s.code)) {
-            set(s.code);
             warn("");
-            start(false);
+            scanned.current();
           } else warn("다른 QR이에요. 이 행사와 매장의 QR을 비춰 주세요.");
         }, 220);
       } catch {
         if (active) {
-          warn("카메라를 열 수 없어요. 매장에 표시된 숫자를 입력해 주세요.");
+          warn("카메라를 열 수 없어요. 직원 확인을 받아 주세요.");
           start(false);
         }
       }
@@ -127,8 +165,72 @@ export function Redeem() {
       stream?.getTracks().forEach((t) => t.stop());
     };
   }, [scan, space.id, e.id, s.id, s.code]);
+  if (showing)
+    return (
+      <>
+        <div className="checkLive">직원분께 이 화면을 보여 주세요</div>
+        <div className={"checkCard" + (stamped ? " stamped" : "")}>
+          <div className="row">
+            <Dish shop={s} />
+            <b>{s.name}</b>
+          </div>
+          <strong>{amount(sum)}</strong>
+          <div className="between">
+            <span>
+              식권 #{ticket} · {clock(e.now)}
+            </span>
+            <span>쓰고 나면 {amount(left - sum)} 남음</span>
+          </div>
+          {stamped && (
+            <i className="checkStamp" role="status">
+              직원
+              <br />
+              확인
+            </i>
+          )}
+        </div>
+        {scan && <video muted playsInline ref={video} />}
+        {hint && <small>{hint}</small>}
+        <button
+          className="btn primary checkButton"
+          disabled={!ready || stamped || busy}
+          onClick={confirm}
+        >
+          직원 확인
+        </button>
+        <small className="checkNote">
+          매장 직원이 누르는 버튼이에요. 확인하면 취소할 수 없어요.
+        </small>
+        <div className="between">
+          <button
+            className="link"
+            disabled={stamped}
+            onClick={() => {
+              start(false);
+              show(false);
+            }}
+          >
+            금액 고치기
+          </button>
+          <button
+            className="link"
+            disabled={stamped}
+            onClick={() => start(!scan)}
+          >
+            <Camera />
+            {scan ? "스캔 중지" : "매장 QR로 확인"}
+          </button>
+        </div>
+      </>
+    );
   return (
-    <>
+    <form
+      className="stack"
+      onSubmit={(ev) => {
+        ev.preventDefault();
+        show(true);
+      }}
+    >
       <div className="between">
         <h3>{s.name}</h3>
         <b>남은 금액 {amount(left)}</b>
@@ -167,42 +269,12 @@ export function Redeem() {
         {sum > left
           ? `남은 금액보다 ${amount(sum - left)} 많아요. 넘는 금액은 매장에서 직접 결제해 주세요.`
           : sum
-            ? `쓰고 나면 ${amount(left - sum)} 남아요. 확정하면 취소할 수 없어요.`
-            : "금액을 넣고 매장 QR을 스캔하거나 6자리 매장 코드를 입력하세요."}
+            ? `쓰고 나면 ${amount(left - sum)} 남아요.`
+            : "금액을 넣고 매장 직원에게 보여 주세요."}
       </p>
-      {scan && <video muted playsInline ref={video} />}
-      <button className="btn" onClick={() => start(!scan)}>
-        <Camera />
-        {scan ? "스캔 중지" : "매장 QR 스캔"}
+      <button className="btn primary" disabled={!sum || sum > left}>
+        직원에게 보여주기
       </button>
-      {hint && <small>{hint}</small>}
-      <form
-        className="stack"
-        onSubmit={(ev) => {
-          ev.preventDefault();
-          run("use", { ticket: String(ticket), code, amount: String(sum) });
-        }}
-      >
-        <input
-          required
-          pattern="[0-9]{6}"
-          maxLength={6}
-          inputMode="numeric"
-          placeholder="매장 코드 6자리"
-          value={code}
-          onChange={(ev) => set(ev.target.value)}
-        />
-        <details>
-          <summary>한 기기로 시연하기</summary>
-          <button type="button" className="link" onClick={() => set(s.code)}>
-            시연용 코드 입력
-          </button>
-        </details>
-        <button className="btn primary" disabled={busy || code.length !== 6 || !sum || sum > left}
-        >
-          {sum ? amount(sum) + " 쓰기" : "금액을 입력해 주세요"}
-        </button>
-      </form>
-    </>
+    </form>
   );
 }

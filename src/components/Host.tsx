@@ -101,7 +101,7 @@ function Assistant() {
               "추가 사용으로 건수가 일치해요. 매장 재확인을 기다리고 있어요."
             ) : (
               <>
-                매장 기록과 QR 사용량이{" "}
+                매장 기록과 식권 사용 기록이{" "}
                 {Math.abs(problem.expected! - countAt(e, problem.id))}건 달라요.
                 매장 의견을 확인해 주세요.
               </>
@@ -449,7 +449,7 @@ export function Ledger() {
     const csv = [
       [
         "매장",
-        "QR 사용 건수",
+        "식권 사용 건수",
         "정산 예정액",
         "매장 기록",
         "대조 상태",
@@ -503,13 +503,13 @@ export function Ledger() {
       <p>
         {e.payer} · {e.due} 지급 예정
         <br />
-        QR 사용 {e.uses.length}건 · 잔여 예산{" "}
+        식권 사용 {e.uses.length}건 · 잔여 예산{" "}
         {amount(e.budget - spent(e))}
       </p>
       <div className="notice">
         {rows.some((r) => mismatch(e, r.d))
           ? "기록이 다른 매장을 위에 모았어요. 명세서에서 차이와 매장 의견을 확인하세요."
-          : "매장별 QR 기록과 사장님이 입력한 건수를 대조합니다."}
+          : "매장별 식권 사용 기록과 사장님이 입력한 건수를 대조합니다."}
       </div>
       <div>
         {rows.map(({ d, s, n, sum }) => (

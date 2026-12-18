@@ -23,7 +23,7 @@ import {
   type Space,
   type Shop,
 } from "@/lib/market";
-import { Context, type Modal, type Page } from "@/components/context";
+import { Context, SPACE_KEY, type Modal, type Page } from "@/components/context";
 import { Dashboard, Directory, Ledger } from "@/components/Host";
 import { Owner, Guest } from "@/components/People";
 import { Sheet } from "@/components/Sheet";
@@ -65,12 +65,12 @@ export default function Home() {
     if (started.current) return;
     started.current = true;
     const q = new URLSearchParams(location.search);
-    const id = q.get("space") || localStorage.getItem("voucher-space-v5");
+    const id = q.get("space") || localStorage.getItem(SPACE_KEY);
     const init = id ? api(undefined, id) : api({ action: "start" });
     init
       .then((data) => {
         if (!data) return;
-        localStorage.setItem("voucher-space-v5", data.id);
+        localStorage.setItem(SPACE_KEY, data.id);
         const event =
           data.events.find(
             (x) =>
@@ -130,7 +130,7 @@ export default function Home() {
             <button
               className="btn"
               onClick={() => {
-                localStorage.removeItem("voucher-space-v5");
+                localStorage.removeItem(SPACE_KEY);
                 location.href = "/";
               }}
             >

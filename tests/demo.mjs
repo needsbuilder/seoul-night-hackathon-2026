@@ -47,12 +47,22 @@ try {
     };
   }, src);
   await p.locator("[name=amount]").fill("5000");
-  await seen("쓰고 나면 2,000원 남아요. 확정하면 취소할 수 없어요.");
-  await click("매장 QR 스캔");
-  await click("5,000원 쓰기");
+  await seen("쓰고 나면 2,000원 남아요.");
+  await click("직원에게 보여주기");
+  await click("매장 QR로 확인");
   await p.getByText("육전국밥 성수역점에서 5,000원 썼어요").waitFor();
   await seen("2,000원");
   await seen("30,000원 중 2,000원 남음");
+  await p
+    .locator("section")
+    .filter({ hasText: "곰탕·돼지국밥" })
+    .getByRole("button", { name: "식권 사용" })
+    .click();
+  await p.locator("[name=amount]").fill("1000");
+  await click("직원에게 보여주기");
+  await click("직원 확인");
+  await p.getByText("백옥 성수에서 1,000원 썼어요").waitFor();
+  await seen("30,000원 중 1,000원 남음");
   await role("사장님");
   await click("정산 대조");
   await p.locator("[name=expected]").fill("2");
@@ -61,7 +71,7 @@ try {
   await seen("차이를 운영진에게 알렸어요.");
   await role("운영진");
   await click("정산 관리");
-  await seen("453,000원");
+  await seen("454,000원");
   await p.getByText("확인 필요", { exact: true }).click();
   await click("매장에 확인 요청");
   await seen("매장에 확인 요청을 보냈어요.");
@@ -104,7 +114,7 @@ try {
   }
   assert.deepEqual(errors, []);
   console.log(
-    "OK · 제안, 협상, QR 영상 인식, 사용, 정산 이의, 신규 행사, 매장 찾기, 신규 매장, 지원 승인, 공간 공유, 골목 분포도, 열린데이터 2종, 모바일 너비",
+    "OK · 제안, 협상, QR 영상 인식, 직원 확인, 정산 이의, 신규 행사, 매장 찾기, 신규 매장, 지원 승인, 공간 공유, 골목 분포도, 열린데이터 2종, 모바일 너비",
   );
 } catch (err) {
   console.error((await p.locator("body").innerText()).slice(-650));

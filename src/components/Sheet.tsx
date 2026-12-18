@@ -16,7 +16,7 @@ import {
   span,
   status,
 } from "@/lib/market";
-import { fields, useApp } from "./context";
+import { fields, SPACE_KEY, useApp } from "./context";
 import { Conditions, Details, Messages } from "./People";
 import { plan } from "@/lib/planner";
 import { Badge, Timeline, Plan } from "./Host";
@@ -293,7 +293,7 @@ function Statement() {
             "새 사용 건이 추가되어 양쪽 건수가 일치합니다. 매장 재확인이 필요해요."
           ) : (
             <>
-              매장 {d.expected}건과 QR {n}건이 {Math.abs(n - d.expected!)}건
+              매장 {d.expected}건과 식권 기록 {n}건이 {Math.abs(n - d.expected!)}건
               달라요. 아래 기록의 시각과 금액을 대조해 주세요.
             </>
           )}
@@ -367,7 +367,7 @@ function Statement() {
                 name="text"
                 required
                 defaultValue={
-                  "QR 기록은 " +
+                  "식권 사용 기록은 " +
                   n +
                   "건입니다. 방문 시각과 식권 번호를 대조해 주세요."
                 }
@@ -443,9 +443,8 @@ export function Sheet({ error }: { error: string }) {
             <>
               <h3>{s.name}</h3>
               <QR value={codeFor(space.id, e.id, s.id, s.code)} />
-              <strong>{s.code}</strong>
               <p>
-                참가자 화면에서 이 매장을 고르고 식권 사용을 눌러 스캔해 주세요.
+                직원이 바쁠 때는 참가자가 이 QR을 스캔해도 사용이 확인돼요.
               </p>
             </>
           )}
@@ -469,11 +468,11 @@ export function Sheet({ error }: { error: string }) {
                   AI가 조건을 정리하고 확정합니다.
                 </li>
                 <li>
-                  <b>참가자</b> · 쓸 금액을 넣고 매장 QR로 확정하면
+                  <b>참가자</b> · 쓸 금액을 넣고 직원 확인을 받으면
                   남은 금액이 바로 줄어듭니다.
                 </li>
                 <li>
-                  <b>정산</b> · 양측 QR 사용 기록을 대조하고 불일치 건만 따로
+                  <b>정산</b> · 양측 사용 기록을 대조하고 불일치 건만 따로
                   확인합니다.
                 </li>
               </ol>
@@ -498,12 +497,12 @@ export function Sheet({ error }: { error: string }) {
                 className="btn"
                 onClick={() => go("참가자")}
               >
-                참가자 QR 식권 화면 보기
+                참가자 식권 화면 보기
               </button>
               <button
                 className="link"
                 onClick={() => {
-                  localStorage.removeItem("voucher-space-v4");
+                  localStorage.removeItem(SPACE_KEY);
                   location.href = "/";
                 }}
               >

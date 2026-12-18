@@ -221,7 +221,7 @@ export async function mutate(space: Space, a: Payload) {
       e,
       s.name +
         (d.issue
-          ? " 정산 차이 접수 · 매장 " + d.expected + "건 / QR " + n + "건"
+          ? " 정산 차이 접수 · 매장 " + d.expected + "건 / 식권 기록 " + n + "건"
           : " 사용 기록 대조 완료 · " + amount(paidAt(e, d.id))),
     );
     return;

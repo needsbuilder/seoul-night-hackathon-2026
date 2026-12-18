@@ -120,7 +120,7 @@ const usesAt = (e: EventData, id: string) =>
 const total = (e: EventData, uses: Use[]) =>
   uses.reduce((n, u) => n + paid(e, u), 0);
 export const paid = (e: EventData, u: Use) => u.amount ?? e.price;
-/** 매장의 QR 사용 건수 (정산 대조 기준) */
+/** 매장의 식권 사용 건수 (정산 대조 기준) */
 export const countAt = (e: EventData, id: string) => usesAt(e, id).length;
 /** 매장에 다녀간 사람 수 (인원 한도 기준). 같은 식권으로 다시 써도 한 명 */
 export const visitors = (e: EventData, id: string) => tickets(usesAt(e, id));
@@ -281,7 +281,7 @@ export function payment(e: EventData) {
     e.payer +
     "에서 " +
     e.due +
-    "에 QR로 쓴 금액에 맞춰 정산해 드려요."
+    "에 실제로 쓴 식권 금액에 맞춰 정산해 드려요."
   );
 }
 export function log(e: EventData, text: string) {

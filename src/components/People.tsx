@@ -71,7 +71,7 @@ export function Conditions() {
       <br />
       {e.payer}에서 {e.due} 지급 예정
       <br />
-      QR 사용 기록 기준 정산
+      식권 사용 기록 기준 정산
     </div>
   );
 }
