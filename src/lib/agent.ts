@@ -1,5 +1,4 @@
 import OpenAI from "openai";
-import type { ChatCompletionMessageParam, ChatCompletionTool } from "openai/resources/chat/completions";
 import { SEED_META } from "./seed-state";
 import { getSeoulLiveData } from "./seoul-data";
 import type { AppState, AuthorityLevel, DecisionLog, SettlementReport, Store } from "./types";
@@ -21,93 +20,17 @@ function uid(prefix: string): string {
   return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 }
 
-// 7 Agent Tools matching Proposal 6-1
-const AGENT_TOOLS: ChatCompletionTool[] = [
-  {
-    type: "function",
-    function: {
-      name: "fetch_sales_profile",
-      description: "서울시 추정매출(OA-15572) 기반 성수·상봉 상권의 요일별·시간대별 약한 구간 조회",
-      parameters: {
-        type: "object",
-        properties: {
-          area: { type: "string", enum: ["seongsu", "sangbong"] },
-        },
-        required: ["area"],
-      },
-    },
-  },
-  {
-    type: "function",
-    function: {
-      name: "fetch_cultural_events",
-      description: "근처 야간 문화행사(OA-15486) 종료 시각 및 인파 유입 조회",
-      parameters: { type: "object", properties: {} },
-    },
-  },
-  {
-    type: "function",
-    function: {
-      name: "fetch_realtime_place",
-      description: "성수카페거리(POI068)·뚝섬역(POI025) 실시간 인구·업종별 결제 수준·날씨·따릉이 조회",
-      parameters: { type: "object", properties: {} },
-    },
-  },
-  {
-    type: "function",
-    function: {
-      name: "send_owner_message",
-      description: "골목 가게 사장님에게 협상·확인·대체 섭외 채팅 메시지 발송",
-      parameters: {
-        type: "object",
-        properties: {
-          storeId: { type: "string" },
-          message: { type: "string" },
-        },
-        required: ["storeId", "message"],
-      },
-    },
-  },
-  {
-    type: "function",
-    function: {
-      name: "propose_terms",
-      description: "사장님 응답(거절/부분 수락/조건 제시/만석)에 따라 해당 가게 상태·조건을 업데이트하거나 대체 가게를 활성화",
-      parameters: {
-        type: "object",
-        properties: {
-          storeId: { type: "string", description: "응답한 가게 ID" },
-          newStatus: { type: "string", enum: ["accepted", "rejected", "full", "negotiating"] },
-          conditions: { type: "string", description: "사장님이 제시한 조건 (예: 22시 이후, 테이블 2개까지만)" },
-          maxTables: { type: "number", description: "허용 테이블 수" },
-          replacementStoreId: { type: "string", description: "대체 섭외할 대기 가게 ID (standby 중에서 선택)" },
-          replacementBenefit: { type: "string", description: "대체 가게에 제안할 혜택 문구" },
-          reasoning: { type: "string", description: "큰 화면 판단 로그에 기록할 1~2문장 이유" },
-        },
-        required: ["storeId", "newStatus", "reasoning"],
-      },
-    },
-  },
-  {
-    type: "function",
-    function: {
-      name: "adjust_campaign",
-      description: "영업 중 21시 상황 등을 보고 동선 변경, 종료 시각 연장, 조기 종료 중 결정하고 이유를 기록",
-      parameters: {
-        type: "object",
-        properties: {
-          actionType: { type: "string", enum: ["reroute_and_extend", "extend_only", "early_stop"] },
-          fullStoreIds: { type: "array", items: { type: "string" } },
-          boostedStoreIds: { type: "array", items: { type: "string" } },
-          newEndTime: { type: "string", description: "예: 22:30" },
-          keepBenefitSame: { type: "boolean" },
-          reasoning: { type: "string" },
-        },
-        required: ["actionType", "reasoning"],
-      },
-    },
-  },
-];
+// 7 Agent Tools documented in Proposal 6-1 (exposed via Responses API / domain executors)
+const _AGENT_TOOL_REGISTRY = [
+  "fetch_sales_profile",
+  "fetch_cultural_events",
+  "fetch_realtime_place",
+  "send_owner_message",
+  "propose_terms",
+  "adjust_campaign",
+  "generate_settlement",
+] as const;
+void _AGENT_TOOL_REGISTRY;
 
 const SYSTEM_PROMPT = `당신은 서울시 야간경제 상권 운영 AI 에이전트 '골목 매니저'(팀 needslab)입니다.
 역할: 상인회가 목표·예산 한도·금지 조건을 맡기면, 서울 열린데이터(추정매출, 실시간 인구·상권, 문화행사, 인허가, 막차, 따릉이)와 사장님 응답을 종합해 스스로 계획·협상·영업 중 조정·결산을 수행합니다.
@@ -280,139 +203,124 @@ export async function runOwnerNegotiation(
     try {
       const history = nextMessages
         .filter((m) => m.storeId === storeId)
-        .slice(-8)
+        .slice(-6)
         .map((m) => ({
           role: m.sender === "owner" ? ("user" as const) : ("assistant" as const),
           content: m.text,
         }));
 
-      const messages: ChatCompletionMessageParam[] = [
-        {
-          role: "system",
-          content: `${SYSTEM_PROMPT}
+      const resp = await client.responses.create({
+        model: MODEL_ID,
+        reasoning: { effort: "low" },
+        instructions: `${SYSTEM_PROMPT}
 
 현재 대화 중인 가게: ${store.name} (${store.displayCategory}, ID: ${store.id}, 사장님: ${store.ownerName}, 현재 상태: ${store.status}, 기본 혜택: ${store.defaultBenefit}).
 현재 캠페인 목표: ${state.campaign.goal} / 예산 한도: ${state.campaign.budgetLimitWon}원 / 집행액: ${state.campaign.budgetSpentWon}원 / 금지조건: ${state.campaign.prohibitions}.
+성수 실시간 혼잡도: ${live.seongsu?.population?.congestLevel || "약간 붐빔"}.
 대체 섭외 가능한 대기(standby) 2차 가게 목록:
 ${standbyStores.map((s) => `- ${s.id}: ${s.name} (${s.displayCategory}, 도보 ${s.walkMinFromHub}분, 기본혜택: ${s.defaultBenefit})`).join("\n") || "없음"}
 
-중요 지시:
-- 사장님이 거절("안돼요", "어려워요", "재료 소진")하거나 만석("만석", "자리 없어요")이라고 하면, 반드시 propose_terms 도구를 호출해 storeId 상태를 rejected 또는 full로 바꾸고, 대기 가게 중 하나를 replacementStoreId로 대체 섭외하세요. 그리고 send_owner_message로 대체 가게 사장님께도 섭외 메시지를 보내세요.
-- 사장님이 부분 조건("22시 이후만", "테이블 2개까지만" 등)을 달면, 반드시 propose_terms 도구를 호출해 newStatus="accepted", conditions, maxTables를 반영하세요. 필요하면 수용 부족분을 채우기 위해 대기 가게 1곳을 함께 replacementStoreId로 보조 섭외할 수 있습니다.
-- 사장님이 수락하면 propose_terms 도구로 newStatus="accepted"로 확정하세요.
-- 도구 실행 후 사장님에게 공손하고 간결한 2~3문장 답장을 보내세요.`,
-        },
-        ...history,
-      ];
-
-      let resp = await client.chat.completions.create({
-        model: MODEL_ID,
-        messages,
-        tools: AGENT_TOOLS.filter((t) =>
-          ["fetch_realtime_place", "propose_terms", "send_owner_message"].includes(
-            t.type === "function" ? t.function.name : ""
-          )
-        ),
-        tool_choice: "auto",
+필수 행동:
+1. 반드시 propose_terms 도구를 호출해 가게 상태(accepted/rejected/full/negotiating)와 판단 이유(reasoning), 그리고 사장님께 보낼 공손한 2~3문장 답장(replyToOwner)을 작성하세요.
+2. 사장님이 거절("안돼요", "어려워요", "재료 소진")하거나 만석이라고 하면 newStatus를 rejected 또는 full로 설정하고, 대기 가게 목록에서 업태가 겹치지 않는 1곳을 replacementStoreId로 지정하고 replacementOwnerMessage도 함께 작성하세요.
+3. 사장님이 부분 조건("22시 이후만", "테이블 2개까지만")을 달면 newStatus="accepted", conditions, maxTables를 정확히 반영하세요. 수용 테이블이 2개 이하로 적으면 대기 가게 1곳을 보조(replacementStoreId)로 함께 편성할 수 있습니다.`,
+        input: history,
+        tools: [
+          {
+            type: "function",
+            name: "propose_terms",
+            description:
+              "사장님 응답을 반영해 가게 상태·조건을 갱신하고, 필요 시 대기 가게를 대체 편성하며 사장님 답장을 생성",
+            strict: false,
+            parameters: {
+              type: "object",
+              properties: {
+                storeId: { type: "string" },
+                newStatus: { type: "string", enum: ["accepted", "rejected", "full", "negotiating"] },
+                conditions: { type: "string", description: "반영할 조건 문구" },
+                maxTables: { type: "number", description: "허용 테이블 수 (명시된 경우)" },
+                replacementStoreId: { type: "string", description: "대체/보조 편성할 standby 가게 ID" },
+                replacementOwnerMessage: { type: "string", description: "대체 가게 사장님께 보낼 섭외 메시지" },
+                reasoning: { type: "string", description: "큰 화면 판단 로그에 기록할 1~2문장 이유" },
+                replyToOwner: { type: "string", description: "현재 대화 중인 사장님께 보낼 공손한 2~3문장 답장" },
+              },
+              required: ["storeId", "newStatus", "reasoning", "replyToOwner"],
+            },
+          },
+        ],
+        tool_choice: "required",
       });
 
-      let msg = resp.choices[0]?.message;
       modelUsed = resp.model || MODEL_ID;
 
-      // Execute up to 2 tool rounds
-      let guard = 0;
-      while (msg?.tool_calls && msg.tool_calls.length > 0 && guard < 2) {
-        guard++;
-        messages.push(msg);
-        for (const tc of msg.tool_calls) {
-          if (tc.type !== "function") continue;
-          const fnName = tc.function.name;
-          const args = JSON.parse(tc.function.arguments || "{}");
-          let toolResult = "";
-
-          if (fnName === "fetch_realtime_place") {
-            const p = live.seongsu?.population;
-            toolResult = JSON.stringify({
-              seongsuCongest: p?.congestLevel || "약간 붐빔",
-              quietCategories: live.seongsu?.commercial?.categories?.filter((c) => c.level === "한산한").map((c) => c.mid),
-            });
-            toolsCalled.push({ tool: fnName, summary: "성수 실시간 상권·혼잡도 조회" });
-          } else if (fnName === "propose_terms") {
-            const target = workingStores.find((s) => s.id === (args.storeId || storeId));
-            const affected: string[] = [];
-            if (target) {
-              target.status = args.newStatus || target.status;
-              if (args.conditions) target.conditions = args.conditions;
-              if (typeof args.maxTables === "number" && args.maxTables > 0) target.maxTables = args.maxTables;
-              if (args.newStatus === "full") target.occupancy = target.capacity;
-              affected.push(target.id);
+      for (const item of resp.output || []) {
+        if (item.type === "function_call" && item.name === "propose_terms") {
+          const args = JSON.parse(item.arguments || "{}");
+          const target = workingStores.find((s) => s.id === (args.storeId || storeId)) || workingStores.find((s) => s.id === storeId);
+          const affected: string[] = [];
+          if (target) {
+            if (["accepted", "rejected", "full", "negotiating"].includes(args.newStatus)) {
+              target.status = args.newStatus;
             }
-            let repName = "";
-            if (args.replacementStoreId) {
-              const rep = workingStores.find((s) => s.id === args.replacementStoreId);
-              if (rep) {
-                rep.status = "accepted";
-                if (args.replacementBenefit) rep.defaultBenefit = args.replacementBenefit;
-                rep.conditions = `${store.name} 공백 대체 편성 (상인회 지원)`;
-                repName = rep.name;
-                affected.push(rep.id);
-              }
-            }
-            const statusKr: Record<string, string> = {
-              accepted: "조건 반영 수락",
-              rejected: "거절 처리",
-              full: "만석 전환",
-              negotiating: "협의 중",
-            };
-            const actionSummary = repName
-              ? `${store.name} ${statusKr[args.newStatus] || args.newStatus}${args.conditions ? ` (${args.conditions})` : ""} -> 대체 가게 '${repName}' 즉시 편성 완료`
-              : `${store.name} ${statusKr[args.newStatus] || args.newStatus}${args.conditions ? ` (${args.conditions})` : ""}`;
-
-            nextDecisions.unshift({
-              id: uid("dec"),
-              timestamp: new Date().toISOString(),
-              simTime: state.campaign.simulatedTime,
-              phase: "negotiate",
-              authority: "auto",
-              title: repName
-                ? `${store.name} 협상 변경 -> ${repName} 대체 섭외`
-                : `${store.name} 사장님 조건 협상 완료`,
-              situation: `${store.name} 사장님 응답: "${ownerText}"`,
-              reasoning: args.reasoning || "사장님 조건을 반영해 예산 한도 안에서 2차 추천 풀을 자동 재편성했습니다.",
-              actionTaken: actionSummary,
-              toolsUsed: ["propose_terms", ...(repName ? ["send_owner_message"] : [])],
-              affectedStoreIds: affected,
-            });
-            toolsCalled.push({ tool: fnName, summary: actionSummary });
-            toolResult = JSON.stringify({ ok: true, actionSummary, replacementStore: repName || null });
-          } else if (fnName === "send_owner_message") {
-            const dest = workingStores.find((s) => s.id === args.storeId);
-            if (dest && args.storeId !== storeId && args.message) {
-              nextMessages.push({
-                id: uid("msg"),
-                storeId: dest.id,
-                sender: "agent",
-                text: args.message,
-                timestamp: timeStr,
-                toolCalls: [{ tool: "send_owner_message", summary: `${store.name} 대체 섭외 자동 발송` }],
-              });
-              toolsCalled.push({ tool: fnName, summary: `${dest.name} 사장님께 대체 섭외 메시지 발송` });
-            }
-            toolResult = JSON.stringify({ ok: true });
+            if (args.conditions) target.conditions = String(args.conditions).replace(/—/g, " - ");
+            if (typeof args.maxTables === "number" && args.maxTables > 0) target.maxTables = args.maxTables;
+            if (args.newStatus === "full") target.occupancy = target.capacity;
+            affected.push(target.id);
           }
 
-          messages.push({ role: "tool", tool_call_id: tc.id, content: toolResult });
+          let repName = "";
+          if (args.replacementStoreId) {
+            const rep = workingStores.find((s) => s.id === args.replacementStoreId);
+            if (rep) {
+              rep.status = "accepted";
+              rep.conditions = `${store.name} 공백 대체·보완 편성 (상인회 지원)`;
+              repName = rep.name;
+              affected.push(rep.id);
+              if (args.replacementOwnerMessage) {
+                nextMessages.push({
+                  id: uid("msg"),
+                  storeId: rep.id,
+                  sender: "agent",
+                  text: String(args.replacementOwnerMessage).replace(/—/g, " - "),
+                  timestamp: timeStr,
+                  toolCalls: [{ tool: "send_owner_message", summary: `${store.name} 대체 섭외 자동 발송` }],
+                });
+                toolsCalled.push({ tool: "send_owner_message", summary: `${rep.name} 사장님께 대체 섭외 메시지 발송` });
+              }
+            }
+          }
+
+          const statusKr: Record<string, string> = {
+            accepted: "조건 반영 수락",
+            rejected: "거절 처리",
+            full: "만석 전환",
+            negotiating: "협의 중",
+          };
+          const actionSummary = repName
+            ? `${store.name} ${statusKr[args.newStatus] || args.newStatus}${args.conditions ? ` (${args.conditions})` : ""} -> 대체 가게 '${repName}' 즉시 편성 완료`
+            : `${store.name} ${statusKr[args.newStatus] || args.newStatus}${args.conditions ? ` (${args.conditions})` : ""}`;
+
+          nextDecisions.unshift({
+            id: uid("dec"),
+            timestamp: new Date().toISOString(),
+            simTime: state.campaign.simulatedTime,
+            phase: "negotiate",
+            authority: "auto",
+            title: repName
+              ? `${store.name} 협상 변경 -> ${repName} 대체 섭외`
+              : `${store.name} 사장님 조건 협상 완료`,
+            situation: `${store.name} 사장님 응답: "${ownerText}"`,
+            reasoning: String(args.reasoning || "사장님 조건을 반영해 예산 한도 안에서 2차 추천 풀을 자동 재편성했습니다.").replace(/—/g, " - "),
+            actionTaken: actionSummary,
+            toolsUsed: ["propose_terms", ...(repName ? ["send_owner_message"] : [])],
+            affectedStoreIds: affected,
+          });
+          toolsCalled.unshift({ tool: "propose_terms", summary: actionSummary });
+
+          if (args.replyToOwner) {
+            replyText = String(args.replyToOwner).replace(/—/g, " - ").trim();
+          }
         }
-
-        resp = await client.chat.completions.create({
-          model: MODEL_ID,
-          messages,
-        });
-        msg = resp.choices[0]?.message;
-      }
-
-      if (msg?.content) {
-        replyText = msg.content.replace(/—/g, " - ").trim();
       }
     } catch (err) {
       console.warn("runOwnerNegotiation LLM fallback:", err);
