@@ -5,6 +5,7 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent,
 } from "react";
 import { ArrowRight, RotateCcw, Send } from "lucide-react";
 import { finder, type Found } from "@/lib/finder";
@@ -20,6 +21,8 @@ type Spot = {
   tx: number;
   ty: number;
   anchor: "start" | "middle" | "end";
+  /** 확정되어 불이 켜질 때 옮겨 갈 자리 */
+  lit?: [number, number];
 };
 const shortName = (s: Shop) => {
   const short = s.name
@@ -42,6 +45,11 @@ const tuned: Record<string, [number, number, number, number, Spot["anchor"]]> = 
   "멘노아지 성수점": [0, -6, -20, 2, "end"],
   "육전국밥 성수역점": [0, 0, -20, 6, "end"],
   "뼈탄집 성수역점": [0, 0, 0, -24, "middle"],
+};
+// 같은 건물에 있는 두 곳은 불 켜진 가게가 겹치지 않게 자리를 벌린다.
+const litSpots: Record<string, [number, number]> = {
+  "RSG 성수": [447, 130],
+  정든식당: [514, 248],
 };
 const textWidth = (s: string) =>
   [...s].reduce((n, c) => n + (/[가-힣]/.test(c) ? 16 : 9), 0);
@@ -74,7 +82,15 @@ function layout(e: EventData, rows: Row[], label: string) {
     spots = placed.map((p) => {
       const [dx, dy, tx, ty, anchor] = tuned[p.row.s.name] ?? [0, 0, -22, 6, "end"];
       const { x, y } = at(p);
-      return { row: p.row, x: x + dx, y: y + dy, tx, ty, anchor };
+      return {
+        row: p.row,
+        x: x + dx,
+        y: y + dy,
+        tx,
+        ty,
+        anchor,
+        lit: litSpots[p.row.s.name],
+      };
     });
   else {
     const pts = placed.map((p) => ({ row: p.row, ...at(p) }));
@@ -165,6 +181,49 @@ const shirts = ["#ff8a5b", "#6fd1b5", "#ffd23f", "#8fb7ff", "#ff9ec4", "#b9a8f5"
 const skins = ["#ffd9bd", "#f6c19b", "#ffe6d2"];
 const ink = "#2b1a4a";
 const pop = "cubic-bezier(.3,1.7,.5,1)";
+
+/** 확정된 가게. 자리가 좁으면 작게 그리고 이름은 원래 자리에 둔다 */
+function Shopfront({ spot: p, big }: { spot: Spot; big: boolean }) {
+  const [x, y] = p.lit ?? [p.x, p.y];
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <g className="finderLit">
+        <g transform={`scale(${big ? 0.94 : 0.6})`}>
+          <circle r="92" fill="url(#finderGlow)" />
+          <ellipse cy="30" rx="54" ry="10" fill="#ffd84a" opacity=".5" />
+          <rect x="-32" y="-22" width="64" height="52" rx="3" fill="#fff1c4" />
+          <rect x="-27" y="-6" width="36" height="26" rx="3" fill="#ffc928" />
+          <rect x="14" y="-6" width="14" height="36" rx="2" fill="#7a3d1e" />
+          <circle cx="25" cy="13" r="1.6" fill="#ffd84a" />
+          {[0, 1, 2, 3, 4, 5].map((i) => (
+            <path
+              key={i}
+              d={`M${i * 12 - 36}-32h12v16a6 6 0 0 1-12 0z`}
+              fill={i % 2 ? "#fff" : "#ff5a4d"}
+            />
+          ))}
+          <path
+            d="M-36-32h72"
+            stroke={ink}
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+          <text className="finderCount finderLitCount" x="-9" y="14">
+            {p.row.count}
+          </text>
+        </g>
+        <text
+          className="finderName finderLitName"
+          x={big ? 0 : p.tx}
+          y={big ? -40 : p.ty}
+          textAnchor={big ? "middle" : p.anchor}
+        >
+          {shortName(p.row.s)}
+        </text>
+      </g>
+    </g>
+  );
+}
 
 export function Finder() {
   const { space, e, open, go, run, busy, finding, find } = useApp();
@@ -388,10 +447,42 @@ export function Finder() {
     deals.filter((d) => status(e, d) === "답변 대기").length +
     agreed.length -
     confirmed.size;
+  // 제안을 보내면 지도가 밤이 되고, 확정된 가게에만 불이 켜진다.
+  const night =
+    !searching && deals.length > 0 && (!f.pending || agreed.length > 0);
+  const lit = (p: Spot) => night && confirmed.has(p.row.s.id);
+  const roomy = (p: Spot) => {
+    const [x, y] = p.lit ?? [p.x, p.y];
+    const others = [
+      ...spots.filter((q) => q !== p).map((q) => q.lit ?? [q.x, q.y]),
+      [center.x - venueWidth / 2, center.y + 28],
+      [center.x + venueWidth / 2, center.y + 28],
+      ...(station ? [[station.x, station.y]] : []),
+    ];
+    return y > 76 && others.every(([a, b]) => Math.hypot(a - x, b - y) >= 75);
+  };
+  const pinProps = ({ row: { s, count } }: Spot) => ({
+    className: "finderPin",
+    role: "button",
+    tabIndex: searching ? -1 : 0,
+    "aria-label": `${s.name} ${count}명 ${confirmed.has(s.id) ? "확정" : "배정"}, 상세 보기`,
+    onClick: () => {
+      if (!searching) open("매장 상세", s);
+    },
+    onKeyDown: (ev: KeyboardEvent) => {
+      if (searching || (ev.key !== "Enter" && ev.key !== " ")) return;
+      ev.preventDefault();
+      open("매장 상세", s);
+    },
+  });
   return (
     <section
       ref={root}
-      className={"panel finder" + (searching ? " searching" : "")}
+      className={
+        "panel finder" +
+        (searching ? " searching" : "") +
+        (night ? " finderNight" : "")
+      }
       aria-busy={searching}
     >
       <svg
@@ -400,9 +491,18 @@ export function Finder() {
         role="group"
         aria-label={`${venue} 주변 매장과 배정 인원`}
       >
+        <defs>
+          <radialGradient id="finderGlow">
+            <stop stopColor="#ffd84a" stopOpacity=".75" />
+            <stop offset=".45" stopColor="#ffb52e" stopOpacity=".28" />
+            <stop offset="1" stopColor="#ffb52e" stopOpacity="0" />
+          </radialGradient>
+        </defs>
         {rings.map((m, i) => (
           <circle
             key={m}
+            className="finderRing"
+            data-outer={i > 0}
             cx={center.x}
             cy={center.y}
             r={m * scale}
@@ -417,7 +517,10 @@ export function Finder() {
           </text>
         ))}
         {station && (
-          <g transform={`translate(${station.x - 4} ${station.y})`}>
+          <g
+            className="finderStation"
+            transform={`translate(${station.x - 4} ${station.y})`}
+          >
             <rect
               x="-42"
               y="-14"
@@ -469,7 +572,10 @@ export function Finder() {
               </g>
             </g>
           ))}
-        <g transform={`translate(${center.x} ${center.y})`}>
+        <g
+          className="finderVenue"
+          transform={`translate(${center.x} ${center.y})`}
+        >
           <circle r="9" fill={ink} stroke="#fff" strokeWidth="3" />
           <rect
             x={-venueWidth / 2}
@@ -486,20 +592,9 @@ export function Finder() {
         {spots.map((p, i) => {
           const s = p.row.s,
             n = searching ? (landed[i] ?? 0) : p.row.count;
+          if (lit(p)) return null;
           return (
-            <g
-              key={s.id}
-              className="finderPin"
-              role="button"
-              tabIndex={searching ? -1 : 0}
-              aria-label={`${s.name} ${p.row.count}명 ${confirmed.has(s.id) ? "확정" : "배정"}, 상세 보기`}
-              onClick={() => !searching && open("매장 상세", s)}
-              onKeyDown={(ev) => {
-                if (searching || (ev.key !== "Enter" && ev.key !== " ")) return;
-                ev.preventDefault();
-                open("매장 상세", s);
-              }}
-            >
+            <g key={s.id} {...pinProps(p)}>
               <circle
                 cx={p.x}
                 cy={p.y}
@@ -519,19 +614,14 @@ export function Finder() {
               >
                 {shortName(s)}
               </text>
-              {!searching && confirmed.has(s.id) && (
-                <g
-                  transform={`translate(${p.x + radius(n) * 0.6 + 8} ${p.y - radius(n) * 0.6 - 8})`}
-                >
-                  <g className="finderAgreed">
-                    <circle r="11" />
-                    <path d="M-4.5 .3l3.2 3.2L4.8-3.2" />
-                  </g>
-                </g>
-              )}
             </g>
           );
         })}
+        {spots.filter(lit).map((p) => (
+          <g key={p.row.s.id} {...pinProps(p)}>
+            <Shopfront spot={p} big={roomy(p)} />
+          </g>
+        ))}
       </svg>
       {searching ? (
         <div className="finderSide finderWait">
@@ -585,7 +675,11 @@ export function Finder() {
               </small>
               <div>
                 {g.rows.map(({ s, count }) => (
-                  <button key={s.id} onClick={() => open("매장 상세", s)}>
+                  <button
+                    key={s.id}
+                    className={confirmed.has(s.id) ? "lit" : undefined}
+                    onClick={() => open("매장 상세", s)}
+                  >
                     {shortName(s)} <b>{count}명</b>
                     {confirmed.has(s.id) && <em>확정</em>}
                   </button>

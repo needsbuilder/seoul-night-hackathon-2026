@@ -1407,35 +1407,98 @@ nav button {
   margin-left: auto;
   font-weight: 720;
 }
+.finderGroup button.lit,
+.finderGroup button.lit:hover {
+  padding: 0 10px;
+  border-radius: 8px;
+  background: #1b1645;
+  color: #ffd84a;
+  animation: finder-flick 0.75s steps(1) both;
+}
 .finderGroup em {
-  margin-left: 2px;
-  padding: 1px 7px;
-  border-radius: 7px;
-  background: #dff6ec;
-  color: #075f49;
-  font-size: 12px;
-  font-weight: 720;
-  font-style: normal;
-  animation: finder-agreed 0.36s cubic-bezier(0.3, 1.7, 0.5, 1);
+  color: white;
+  font-weight: 680;
 }
-.finderAgreed {
-  animation: finder-agreed 0.36s cubic-bezier(0.3, 1.7, 0.5, 1);
+/* 확정된 가게에만 불이 켜지는 밤 지도 */
+.finderMap,
+.finderMap circle,
+.finderMap rect,
+.finderMap text {
+  transition:
+    background-color 0.7s,
+    fill 0.7s,
+    stroke 0.7s;
 }
-.finderAgreed circle {
-  fill: #0f9d6b;
-  stroke: white;
-  stroke-width: 2.5;
+.finderNight .finderMap {
+  background: #1b1645;
 }
-.finderAgreed path {
+.finderNight .finderRing {
+  fill: #251f5a;
+  stroke: #463d8c;
+}
+.finderNight .finderRing[data-outer="true"] {
   fill: none;
-  stroke: white;
-  stroke-width: 2.6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
 }
-@keyframes finder-agreed {
-  from {
-    transform: scale(0);
+.finderNight .finderMeter {
+  fill: #a097de;
+}
+.finderNight .finderPin > circle {
+  fill: #39317a;
+  stroke: #544a9e;
+}
+.finderNight .finderCount,
+.finderNight .finderName,
+.finderNight .finderStation text {
+  fill: #b3abe6;
+}
+.finderNight .finderName {
+  stroke: #1b1645;
+}
+.finderNight .finderStation rect {
+  fill: #251f5a;
+  stroke: #5b50aa;
+}
+.finderNight .finderVenue rect,
+.finderNight .finderVenue circle {
+  fill: white;
+  stroke: #463d8c;
+}
+.finderNight .finderVenue rect {
+  stroke: none;
+}
+.finderNight .finderVenue text {
+  fill: #1b1645;
+}
+.finderNight .finderLitCount {
+  font-size: 20px;
+  fill: var(--ink);
+}
+.finderNight .finderLitName {
+  font-size: 21px;
+  fill: #ffe27a;
+}
+.finderLit {
+  animation: finder-flick 0.75s steps(1) both;
+}
+@keyframes finder-flick {
+  0% {
+    opacity: 0.15;
+  }
+  18% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 0.2;
+  }
+  46% {
+    opacity: 1;
+  }
+  56% {
+    opacity: 0.35;
+  }
+  68%,
+  100% {
+    opacity: 1;
   }
 }
 .finderGroup > div {
