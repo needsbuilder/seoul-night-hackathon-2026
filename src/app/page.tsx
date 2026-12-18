@@ -63,12 +63,12 @@ export default function Home() {
     if (started.current) return;
     started.current = true;
     const q = new URLSearchParams(location.search);
-    const id = q.get("space") || localStorage.getItem("voucher-space-v2");
+    const id = q.get("space") || localStorage.getItem("voucher-space-v3");
     const init = id ? api(undefined, id) : api({ action: "start" });
     init
       .then((data) => {
         if (!data) return;
-        localStorage.setItem("voucher-space-v2", data.id);
+        localStorage.setItem("voucher-space-v3", data.id);
         const event =
           data.events.find(
             (x) =>
@@ -128,7 +128,7 @@ export default function Home() {
             <button
               className="btn"
               onClick={() => {
-                localStorage.removeItem("voucher-space-v2");
+                localStorage.removeItem("voucher-space-v3");
                 location.href = "/";
               }}
             >

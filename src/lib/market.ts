@@ -76,8 +76,21 @@ export const kinds = [
 ];
 export const amount = (n: number) => n.toLocaleString("ko-KR") + "원";
 export const pad = (n: number) => String(n).padStart(2, "0");
-export const clock = (n: number) =>
-  pad(Math.floor(n / 60) % 24) + ":" + pad(n % 60);
+export const clock = (n: number) => {
+  const safe = ((Math.floor(n) % 1440) + 1440) % 1440;
+  return pad(Math.floor(safe / 60)) + ":" + pad(safe % 60);
+};
+export function nowKstMinutes() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Seoul",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date());
+  const h = Number(parts.find((p) => p.type === "hour")?.value || 0) % 24;
+  const m = Number(parts.find((p) => p.type === "minute")?.value || 0);
+  return h * 60 + m;
+}
 export const span = (a: number, b: number) =>
   clock(a) + " ~ " + (b >= 1440 && a < 1440 ? "다음 날 " : "") + clock(b);
 export function check(ok: unknown, msg: string): asserts ok {
@@ -244,7 +257,7 @@ export function payment(e: EventData) {
   );
 }
 export function log(e: EventData, text: string) {
-  e.logs.unshift({ time: e.now, text });
+  e.logs.unshift({ time: nowKstMinutes(), text });
 }
 export function invite(e: EventData, c: ReturnType<typeof rank>[number]) {
   const { s, from, until, count } = c;

@@ -11,6 +11,7 @@ import {
   kinds,
   log,
   minutes,
+  nowKstMinutes,
   rank,
   remaining,
   slots,
@@ -238,7 +239,7 @@ export async function mutate(space: Space, a: Payload) {
       "이 매장은 지금 사용할 수 없어요. 다른 가게를 선택해 주세요.",
     );
     check(str("code") === s.code, "매장 코드가 일치하지 않아요.");
-    e.uses.push({ ticket, shop: s.id, time: e.now });
+    e.uses.push({ ticket, shop: s.id, time: nowKstMinutes() });
     if (d.issue && countAt(e, d.id) === d.expected) {
       log(e, s.name + " 건수 일치 · 매장의 재확인 필요");
       d.messages.push({

@@ -492,7 +492,7 @@ export function Sheet({ error }: { error: string }) {
               <button
                 className="link"
                 onClick={() => {
-                  localStorage.removeItem("voucher-space-v2");
+                  localStorage.removeItem("voucher-space-v3");
                   location.href = "/";
                 }}
               >
