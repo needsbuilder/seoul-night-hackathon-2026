@@ -91,7 +91,7 @@ export default function OwnerChatPage() {
 
       <main className="mx-auto flex w-full max-w-5xl flex-1 items-start justify-center gap-10 lg:px-8 lg:py-8">
         {/* Phone: full-bleed on mobile, 9:19.5 frame on desktop */}
-        <div className="flex h-dvh w-full flex-col overflow-hidden bg-surface lg:aspect-[9/19.5] lg:h-auto lg:max-h-[820px] lg:w-[400px] lg:shrink-0 lg:rounded-[2rem] lg:border lg:border-line lg:shadow-xl">
+        <div className="flex h-dvh w-full flex-col overflow-hidden bg-surface lg:aspect-[9/19.5] lg:h-auto lg:max-h-[calc(100dvh-7rem)] lg:w-[400px] lg:shrink-0 lg:rounded-[2rem] lg:border lg:border-line lg:shadow-xl">
           <header className="flex items-center gap-3 border-b border-line px-4 py-3">
             <Link href="/" className="text-ink-3 hover:text-ink lg:hidden" aria-label="처음 화면으로">
               <ArrowLeft className="size-5" />
